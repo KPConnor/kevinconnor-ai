@@ -1,0 +1,32 @@
+{
+  "inputs_sha256_match_frozen_manifest": {
+    "DS1_Active_Employees.csv": "bb28e2962082e3497e8775c264ccbcadf81a948bdd24510aa8236758108f1c9c",
+    "DS2_Terminations.csv": "416986978503a3b06dcea1478b4fa5cf164a154f5fdac295ee99183d52c8197a",
+    "DS4_Annual_Survey.csv": "832447991c2cc6dd4879b09f817ab1c758842beb306a56e19547a137f88e62e2"
+  },
+  "manifest": "MANIFEST_SHA256_v9_3_1.txt",
+  "rows": {
+    "DS1": 48981,
+    "DS2": 6092,
+    "hr_json": 55073
+  },
+  "checks": {
+    "flagged_managers": 429,
+    "matches_flagged_managers_v931_csv": true,
+    "fy_start_headcount": 50042,
+    "fy_end_headcount": 48981,
+    "company_turnover_pct": 12.3
+  },
+  "removed_fields": [
+    "Employee_ID",
+    "Manager_ID",
+    "Hire_Date",
+    "Termination_Date (kept as month)",
+    "all DS4/DS5/DS6 values"
+  ],
+  "output": {
+    "path": "dashboard/public/data/hr.json",
+    "sha256": "c458d6188e734d56a261d47f36db7436825e2d35fab9215c1d2243cb5640b499",
+    "bytes": 7090969
+  }
+}
