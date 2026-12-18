@@ -1,0 +1,1615 @@
+{
+ "source": "prep/oracle_expected.py (pandas on frozen CSVs)",
+ "cases": [
+  {
+   "name": "enterprise baseline",
+   "filters": {},
+   "expected": {
+    "WF-HC": 48981,
+    "WF-SEP": 6092,
+    "WF-TO": 12.304212152732193,
+    "WF-REG": 59.11197853134911,
+    "MG-FLAG": 429,
+    "MG-RPT": 9.830342377656642
+   }
+  },
+  {
+   "name": "BU Corporate",
+   "filters": {
+    "BU_Name": [
+     "Corporate"
+    ]
+   },
+   "expected": {
+    "WF-HC": 1,
+    "WF-SEP": 0,
+    "WF-TO": 0.0,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "BU Customer Service",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ]
+   },
+   "expected": {
+    "WF-HC": 14600,
+    "WF-SEP": 2401,
+    "WF-TO": 15.997601359229769,
+    "WF-REG": 40.65656565656566,
+    "MG-FLAG": 228,
+    "MG-RPT": 17.60958904109589
+   }
+  },
+  {
+   "name": "BU Finance",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ]
+   },
+   "expected": {
+    "WF-HC": 1881,
+    "WF-SEP": 94,
+    "WF-TO": 5.105920695274308,
+    "WF-REG": 37.142857142857146,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "BU Human Resources",
+   "filters": {
+    "BU_Name": [
+     "Human Resources"
+    ]
+   },
+   "expected": {
+    "WF-HC": 2000,
+    "WF-SEP": 112,
+    "WF-TO": 5.707006369426751,
+    "WF-REG": 38.095238095238095,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "BU IT",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ]
+   },
+   "expected": {
+    "WF-HC": 11651,
+    "WF-SEP": 1530,
+    "WF-TO": 12.955122777307366,
+    "WF-REG": 77.70069375619426,
+    "MG-FLAG": 125,
+    "MG-RPT": 11.792979143421165
+   }
+  },
+  {
+   "name": "BU Legal & Compliance",
+   "filters": {
+    "BU_Name": [
+     "Legal & Compliance"
+    ]
+   },
+   "expected": {
+    "WF-HC": 1278,
+    "WF-SEP": 89,
+    "WF-TO": 7.046714172604909,
+    "WF-REG": 38.095238095238095,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "BU Marketing",
+   "filters": {
+    "BU_Name": [
+     "Marketing"
+    ]
+   },
+   "expected": {
+    "WF-HC": 3196,
+    "WF-SEP": 251,
+    "WF-TO": 7.917981072555205,
+    "WF-REG": 44.32432432432433,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "BU Operations",
+   "filters": {
+    "BU_Name": [
+     "Operations"
+    ]
+   },
+   "expected": {
+    "WF-HC": 3465,
+    "WF-SEP": 286,
+    "WF-TO": 8.322421067947039,
+    "WF-REG": 43.925233644859816,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "BU Sales",
+   "filters": {
+    "BU_Name": [
+     "Sales"
+    ]
+   },
+   "expected": {
+    "WF-HC": 10909,
+    "WF-SEP": 1329,
+    "WF-TO": 12.060985570378437,
+    "WF-REG": 82.80898876404494,
+    "MG-FLAG": 76,
+    "MG-RPT": 7.975066458887158
+   }
+  },
+  {
+   "name": "Dept Accounting",
+   "filters": {
+    "Dept_Name": [
+     "Accounting"
+    ]
+   },
+   "expected": {
+    "WF-HC": 741,
+    "WF-SEP": 22,
+    "WF-TO": 3.053435114503817,
+    "WF-REG": 23.52941176470588,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Administration",
+   "filters": {
+    "Dept_Name": [
+     "Administration"
+    ]
+   },
+   "expected": {
+    "WF-HC": 170,
+    "WF-SEP": 15,
+    "WF-TO": 8.849557522123893,
+    "WF-REG": 33.33333333333333,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Applications",
+   "filters": {
+    "Dept_Name": [
+     "Applications"
+    ]
+   },
+   "expected": {
+    "WF-HC": 1694,
+    "WF-SEP": 114,
+    "WF-TO": 6.822262118491921,
+    "WF-REG": 43.42105263157895,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Audit",
+   "filters": {
+    "Dept_Name": [
+     "Audit"
+    ]
+   },
+   "expected": {
+    "WF-HC": 119,
+    "WF-SEP": 5,
+    "WF-TO": 4.310344827586207,
+    "WF-REG": 0.0,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Benefits",
+   "filters": {
+    "Dept_Name": [
+     "Benefits"
+    ]
+   },
+   "expected": {
+    "WF-HC": 299,
+    "WF-SEP": 9,
+    "WF-TO": 3.1088082901554404,
+    "WF-REG": 25.0,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Brand & Communications",
+   "filters": {
+    "Dept_Name": [
+     "Brand & Communications"
+    ]
+   },
+   "expected": {
+    "WF-HC": 438,
+    "WF-SEP": 42,
+    "WF-TO": 9.58904109589041,
+    "WF-REG": 45.16129032258064,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Call Center",
+   "filters": {
+    "Dept_Name": [
+     "Call Center"
+    ]
+   },
+   "expected": {
+    "WF-HC": 6723,
+    "WF-SEP": 1319,
+    "WF-TO": 18.82134703196347,
+    "WF-REG": 39.75460122699386,
+    "MG-FLAG": 146,
+    "MG-RPT": 24.438494719619218
+   }
+  },
+  {
+   "name": "Dept Campaigns",
+   "filters": {
+    "Dept_Name": [
+     "Campaigns"
+    ]
+   },
+   "expected": {
+    "WF-HC": 1178,
+    "WF-SEP": 80,
+    "WF-TO": 6.890611541774333,
+    "WF-REG": 41.269841269841265,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Channel Sales",
+   "filters": {
+    "Dept_Name": [
+     "Channel Sales"
+    ]
+   },
+   "expected": {
+    "WF-HC": 759,
+    "WF-SEP": 73,
+    "WF-TO": 9.656084656084657,
+    "WF-REG": 76.78571428571429,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Compensation",
+   "filters": {
+    "Dept_Name": [
+     "Compensation"
+    ]
+   },
+   "expected": {
+    "WF-HC": 200,
+    "WF-SEP": 13,
+    "WF-TO": 6.598984771573604,
+    "WF-REG": 55.55555555555556,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Compliance",
+   "filters": {
+    "Dept_Name": [
+     "Compliance"
+    ]
+   },
+   "expected": {
+    "WF-HC": 341,
+    "WF-SEP": 18,
+    "WF-TO": 5.389221556886228,
+    "WF-REG": 43.75,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Content",
+   "filters": {
+    "Dept_Name": [
+     "Content"
+    ]
+   },
+   "expected": {
+    "WF-HC": 823,
+    "WF-SEP": 64,
+    "WF-TO": 7.82874617737003,
+    "WF-REG": 31.914893617021278,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Customer Onboarding",
+   "filters": {
+    "Dept_Name": [
+     "Customer Onboarding"
+    ]
+   },
+   "expected": {
+    "WF-HC": 1463,
+    "WF-SEP": 137,
+    "WF-TO": 9.399656946826758,
+    "WF-REG": 47.31182795698925,
+    "MG-FLAG": 1,
+    "MG-RPT": 0.683526999316473
+   }
+  },
+  {
+   "name": "Dept Customer Service - Executive Office",
+   "filters": {
+    "Dept_Name": [
+     "Customer Service - Executive Office"
+    ]
+   },
+   "expected": {
+    "WF-HC": 3,
+    "WF-SEP": 0,
+    "WF-TO": 0.0,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Customer Success",
+   "filters": {
+    "Dept_Name": [
+     "Customer Success"
+    ]
+   },
+   "expected": {
+    "WF-HC": 2241,
+    "WF-SEP": 204,
+    "WF-TO": 9.12751677852349,
+    "WF-REG": 38.513513513513516,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Customer Training",
+   "filters": {
+    "Dept_Name": [
+     "Customer Training"
+    ]
+   },
+   "expected": {
+    "WF-HC": 1499,
+    "WF-SEP": 138,
+    "WF-TO": 9.233857477417196,
+    "WF-REG": 38.613861386138616,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Cybersecurity",
+   "filters": {
+    "Dept_Name": [
+     "Cybersecurity"
+    ]
+   },
+   "expected": {
+    "WF-HC": 365,
+    "WF-SEP": 18,
+    "WF-TO": 5.034965034965035,
+    "WF-REG": 100.0,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Data/Analytics",
+   "filters": {
+    "Dept_Name": [
+     "Data/Analytics"
+    ]
+   },
+   "expected": {
+    "WF-HC": 903,
+    "WF-SEP": 63,
+    "WF-TO": 7.062780269058296,
+    "WF-REG": 86.04651162790698,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Digital",
+   "filters": {
+    "Dept_Name": [
+     "Digital"
+    ]
+   },
+   "expected": {
+    "WF-HC": 790,
+    "WF-SEP": 51,
+    "WF-TO": 6.5552699228791775,
+    "WF-REG": 94.73684210526315,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Employee Relations",
+   "filters": {
+    "Dept_Name": [
+     "Employee Relations"
+    ]
+   },
+   "expected": {
+    "WF-HC": 400,
+    "WF-SEP": 42,
+    "WF-TO": 10.447761194029852,
+    "WF-REG": 40.625,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Engineering",
+   "filters": {
+    "Dept_Name": [
+     "Engineering"
+    ]
+   },
+   "expected": {
+    "WF-HC": 3378,
+    "WF-SEP": 532,
+    "WF-TO": 15.391291769130623,
+    "WF-REG": 88.88888888888889,
+    "MG-FLAG": 45,
+    "MG-RPT": 14.742451154529308
+   }
+  },
+  {
+   "name": "Dept Enterprise PMO",
+   "filters": {
+    "Dept_Name": [
+     "Enterprise PMO"
+    ]
+   },
+   "expected": {
+    "WF-HC": 565,
+    "WF-SEP": 37,
+    "WF-TO": 6.654676258992806,
+    "WF-REG": 48.148148148148145,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Escalations",
+   "filters": {
+    "Dept_Name": [
+     "Escalations"
+    ]
+   },
+   "expected": {
+    "WF-HC": 1177,
+    "WF-SEP": 324,
+    "WF-TO": 25.673534072900157,
+    "WF-REG": 44.39252336448598,
+    "MG-FLAG": 54,
+    "MG-RPT": 51.57179269328802
+   }
+  },
+  {
+   "name": "Dept FP&A",
+   "filters": {
+    "Dept_Name": [
+     "FP&A"
+    ]
+   },
+   "expected": {
+    "WF-HC": 558,
+    "WF-SEP": 44,
+    "WF-TO": 7.978241160471441,
+    "WF-REG": 45.45454545454545,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Facilities",
+   "filters": {
+    "Dept_Name": [
+     "Facilities"
+    ]
+   },
+   "expected": {
+    "WF-HC": 350,
+    "WF-SEP": 20,
+    "WF-TO": 5.797101449275362,
+    "WF-REG": 40.0,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Field Sales",
+   "filters": {
+    "Dept_Name": [
+     "Field Sales"
+    ]
+   },
+   "expected": {
+    "WF-HC": 4881,
+    "WF-SEP": 412,
+    "WF-TO": 8.494845360824742,
+    "WF-REG": 90.25974025974025,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Finance - Executive Office",
+   "filters": {
+    "Dept_Name": [
+     "Finance - Executive Office"
+    ]
+   },
+   "expected": {
+    "WF-HC": 3,
+    "WF-SEP": 0,
+    "WF-TO": 0.0,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept HR Operations",
+   "filters": {
+    "Dept_Name": [
+     "HR Operations"
+    ]
+   },
+   "expected": {
+    "WF-HC": 600,
+    "WF-SEP": 18,
+    "WF-TO": 3.098106712564544,
+    "WF-REG": 28.57142857142857,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Human Resources - Executive Office",
+   "filters": {
+    "Dept_Name": [
+     "Human Resources - Executive Office"
+    ]
+   },
+   "expected": {
+    "WF-HC": 3,
+    "WF-SEP": 0,
+    "WF-TO": 0.0,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept IT - Executive Office",
+   "filters": {
+    "Dept_Name": [
+     "IT - Executive Office"
+    ]
+   },
+   "expected": {
+    "WF-HC": 4,
+    "WF-SEP": 0,
+    "WF-TO": 0.0,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Infrastructure",
+   "filters": {
+    "Dept_Name": [
+     "Infrastructure"
+    ]
+   },
+   "expected": {
+    "WF-HC": 2823,
+    "WF-SEP": 632,
+    "WF-TO": 21.23299176885604,
+    "WF-REG": 70.29177718832891,
+    "MG-FLAG": 80,
+    "MG-RPT": 31.0308182784272
+   }
+  },
+  {
+   "name": "Dept Inside Sales",
+   "filters": {
+    "Dept_Name": [
+     "Inside Sales"
+    ]
+   },
+   "expected": {
+    "WF-HC": 3801,
+    "WF-SEP": 708,
+    "WF-TO": 17.933130699088146,
+    "WF-REG": 87.87878787878788,
+    "MG-FLAG": 76,
+    "MG-RPT": 22.888713496448304
+   }
+  },
+  {
+   "name": "Dept Learning & Development",
+   "filters": {
+    "Dept_Name": [
+     "Learning & Development"
+    ]
+   },
+   "expected": {
+    "WF-HC": 60,
+    "WF-SEP": 3,
+    "WF-TO": 5.128205128205129,
+    "WF-REG": 66.66666666666666,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Legal",
+   "filters": {
+    "Dept_Name": [
+     "Legal"
+    ]
+   },
+   "expected": {
+    "WF-HC": 818,
+    "WF-SEP": 65,
+    "WF-TO": 8.004926108374384,
+    "WF-REG": 39.53488372093023,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Legal & Compliance - Executive Office",
+   "filters": {
+    "Dept_Name": [
+     "Legal & Compliance - Executive Office"
+    ]
+   },
+   "expected": {
+    "WF-HC": 2,
+    "WF-SEP": 0,
+    "WF-TO": 0.0,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Logistics",
+   "filters": {
+    "Dept_Name": [
+     "Logistics"
+    ]
+   },
+   "expected": {
+    "WF-HC": 1382,
+    "WF-SEP": 98,
+    "WF-TO": 7.192660550458716,
+    "WF-REG": 46.42857142857143,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Manufacturing",
+   "filters": {
+    "Dept_Name": [
+     "Manufacturing"
+    ]
+   },
+   "expected": {
+    "WF-HC": 696,
+    "WF-SEP": 70,
+    "WF-TO": 10.079193664506839,
+    "WF-REG": 45.28301886792453,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Market Research",
+   "filters": {
+    "Dept_Name": [
+     "Market Research"
+    ]
+   },
+   "expected": {
+    "WF-HC": 146,
+    "WF-SEP": 14,
+    "WF-TO": 9.58904109589041,
+    "WF-REG": 22.22222222222222,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Marketing - Executive Office",
+   "filters": {
+    "Dept_Name": [
+     "Marketing - Executive Office"
+    ]
+   },
+   "expected": {
+    "WF-HC": 3,
+    "WF-SEP": 0,
+    "WF-TO": 0.0,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Office of the CEO",
+   "filters": {
+    "Dept_Name": [
+     "Office of the CEO"
+    ]
+   },
+   "expected": {
+    "WF-HC": 1,
+    "WF-SEP": 0,
+    "WF-TO": 0.0,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Operations - Executive Office",
+   "filters": {
+    "Dept_Name": [
+     "Operations - Executive Office"
+    ]
+   },
+   "expected": {
+    "WF-HC": 3,
+    "WF-SEP": 0,
+    "WF-TO": 0.0,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Payroll",
+   "filters": {
+    "Dept_Name": [
+     "Payroll"
+    ]
+   },
+   "expected": {
+    "WF-HC": 299,
+    "WF-SEP": 19,
+    "WF-TO": 6.462585034013605,
+    "WF-REG": 23.076923076923077,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Procurement",
+   "filters": {
+    "Dept_Name": [
+     "Procurement"
+    ]
+   },
+   "expected": {
+    "WF-HC": 368,
+    "WF-SEP": 20,
+    "WF-TO": 5.547850208044383,
+    "WF-REG": 37.5,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Product",
+   "filters": {
+    "Dept_Name": [
+     "Product"
+    ]
+   },
+   "expected": {
+    "WF-HC": 1129,
+    "WF-SEP": 83,
+    "WF-TO": 7.420652659812249,
+    "WF-REG": 89.65517241379311,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Product Marketing",
+   "filters": {
+    "Dept_Name": [
+     "Product Marketing"
+    ]
+   },
+   "expected": {
+    "WF-HC": 608,
+    "WF-SEP": 51,
+    "WF-TO": 8.436724565756824,
+    "WF-REG": 71.42857142857143,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Retention",
+   "filters": {
+    "Dept_Name": [
+     "Retention"
+    ]
+   },
+   "expected": {
+    "WF-HC": 448,
+    "WF-SEP": 38,
+    "WF-TO": 8.548931383577052,
+    "WF-REG": 55.55555555555556,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Risk Management",
+   "filters": {
+    "Dept_Name": [
+     "Risk Management"
+    ]
+   },
+   "expected": {
+    "WF-HC": 117,
+    "WF-SEP": 6,
+    "WF-TO": 5.217391304347826,
+    "WF-REG": 0.0,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Sales - Executive Office",
+   "filters": {
+    "Dept_Name": [
+     "Sales - Executive Office"
+    ]
+   },
+   "expected": {
+    "WF-HC": 3,
+    "WF-SEP": 0,
+    "WF-TO": 0.0,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Sales Enablement",
+   "filters": {
+    "Dept_Name": [
+     "Sales Enablement"
+    ]
+   },
+   "expected": {
+    "WF-HC": 321,
+    "WF-SEP": 34,
+    "WF-TO": 10.57542768273717,
+    "WF-REG": 42.857142857142854,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Sales Operations",
+   "filters": {
+    "Dept_Name": [
+     "Sales Operations"
+    ]
+   },
+   "expected": {
+    "WF-HC": 1144,
+    "WF-SEP": 102,
+    "WF-TO": 8.943445857080228,
+    "WF-REG": 39.130434782608695,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Supply Chain",
+   "filters": {
+    "Dept_Name": [
+     "Supply Chain"
+    ]
+   },
+   "expected": {
+    "WF-HC": 864,
+    "WF-SEP": 83,
+    "WF-TO": 9.62877030162413,
+    "WF-REG": 42.0,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Talent Acquisition",
+   "filters": {
+    "Dept_Name": [
+     "Talent Acquisition"
+    ]
+   },
+   "expected": {
+    "WF-HC": 139,
+    "WF-SEP": 8,
+    "WF-TO": 5.818181818181818,
+    "WF-REG": 60.0,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "Dept Technical Support",
+   "filters": {
+    "Dept_Name": [
+     "Technical Support"
+    ]
+   },
+   "expected": {
+    "WF-HC": 1046,
+    "WF-SEP": 241,
+    "WF-TO": 21.829710144927535,
+    "WF-REG": 37.634408602150536,
+    "MG-FLAG": 27,
+    "MG-RPT": 29.732313575525815
+   }
+  },
+  {
+   "name": "Dept Treasury",
+   "filters": {
+    "Dept_Name": [
+     "Treasury"
+    ]
+   },
+   "expected": {
+    "WF-HC": 92,
+    "WF-SEP": 3,
+    "WF-TO": 3.35195530726257,
+    "WF-REG": 50.0,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "random 0",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ],
+    "FT/PT": [
+     "PT",
+     "FT"
+    ],
+    "Gender": [
+     "Male",
+     "Other"
+    ],
+    "Hire_Source": [
+     "Campus",
+     "Referral"
+    ]
+   },
+   "rows": 2107,
+   "expected": {
+    "WF-HC": 1855,
+    "WF-SEP": 252,
+    "WF-TO": 13.350993377483444,
+    "WF-REG": 76.50602409638554,
+    "MG-FLAG": 14,
+    "MG-RPT": 12.183288409703504
+   }
+  },
+  {
+   "name": "random 1",
+   "filters": {
+    "Dept_Name": [
+     "Employee Relations",
+     "Content"
+    ]
+   },
+   "rows": 1329,
+   "expected": {
+    "WF-HC": 1223,
+    "WF-SEP": 106,
+    "WF-TO": 8.692086920869208,
+    "WF-REG": 35.44303797468354,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "random 2",
+   "filters": {
+    "Tenure_Band": [
+     "10+",
+     "<1"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Market_Position": [
+     "Salary >= P75",
+     "Salary < P25"
+    ]
+   },
+   "rows": 2326,
+   "expected": {
+    "WF-HC": 1866,
+    "WF-SEP": 460,
+    "WF-TO": 28.794992175273865,
+    "WF-REG": 51.89873417721519,
+    "MG-FLAG": 25,
+    "MG-RPT": 9.592711682743838
+   }
+  },
+  {
+   "name": "random 3",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ],
+    "Ethnic_Group": [
+     "Hispanic"
+    ],
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "rows": 1876,
+   "expected": {
+    "WF-HC": 1686,
+    "WF-SEP": 190,
+    "WF-TO": 11.272619400771285,
+    "WF-REG": 60.629921259842526,
+    "MG-FLAG": 18,
+    "MG-RPT": 9.845788849347569
+   }
+  },
+  {
+   "name": "random 4",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "rows": 19988,
+   "expected": {
+    "WF-HC": 17782,
+    "WF-SEP": 2206,
+    "WF-TO": 12.274990957905572,
+    "WF-REG": 59.95989304812834,
+    "MG-FLAG": 163,
+    "MG-RPT": 9.886401979529861
+   }
+  },
+  {
+   "name": "random 5",
+   "filters": {
+    "Hire_Source": [
+     "Referral",
+     "Rehire"
+    ]
+   },
+   "rows": 20295,
+   "expected": {
+    "WF-HC": 18053,
+    "WF-SEP": 2242,
+    "WF-TO": 12.269804350800383,
+    "WF-REG": 59.16611515552614,
+    "MG-FLAG": 143,
+    "MG-RPT": 9.865396333019442
+   }
+  },
+  {
+   "name": "random 6",
+   "filters": {
+    "Location": [
+     "Nashville"
+    ]
+   },
+   "rows": 1791,
+   "expected": {
+    "WF-HC": 1596,
+    "WF-SEP": 195,
+    "WF-TO": 12.115563839701771,
+    "WF-REG": 60.74074074074074,
+    "MG-FLAG": 18,
+    "MG-RPT": 10.338345864661653
+   }
+  },
+  {
+   "name": "random 7",
+   "filters": {
+    "FLSA_Status": [
+     "Non-Exempt"
+    ],
+    "Hire_Source": [
+     "Campus"
+    ],
+    "Market_Position": [
+     "P25 <= Salary < P50",
+     "P50 <= Salary < P75"
+    ]
+   },
+   "rows": 89,
+   "expected": {
+    "WF-HC": 76,
+    "WF-SEP": 13,
+    "WF-TO": 19.696969696969695,
+    "WF-REG": 50.0,
+    "MG-FLAG": 0,
+    "MG-RPT": 17.105263157894736
+   }
+  },
+  {
+   "name": "random 8",
+   "filters": {
+    "FLSA_Status": [
+     "Non-Exempt",
+     "Exempt"
+    ],
+    "Gender": [
+     "Female",
+     "Male"
+    ],
+    "Hire_Source": [
+     "Agency",
+     "Referral"
+    ]
+   },
+   "rows": 23009,
+   "expected": {
+    "WF-HC": 20518,
+    "WF-SEP": 2491,
+    "WF-TO": 12.00858100127751,
+    "WF-REG": 59.89110707803993,
+    "MG-FLAG": 160,
+    "MG-RPT": 9.957110829515548
+   }
+  },
+  {
+   "name": "random 9",
+   "filters": {
+    "Last_Performance_Rating": [
+     4
+    ],
+    "Division_Name": [
+     "Contact Operations"
+    ]
+   },
+   "rows": 2215,
+   "expected": {
+    "WF-HC": 1800,
+    "WF-SEP": 415,
+    "WF-TO": 21.73913043478261,
+    "WF-REG": 93.8953488372093,
+    "MG-FLAG": 52,
+    "MG-RPT": 28.944444444444446
+   }
+  },
+  {
+   "name": "random 10",
+   "filters": {
+    "FT/PT": [
+     "PT"
+    ]
+   },
+   "rows": 8903,
+   "expected": {
+    "WF-HC": 7923,
+    "WF-SEP": 980,
+    "WF-TO": 12.288401253918495,
+    "WF-REG": 57.80089153046062,
+    "MG-FLAG": 0,
+    "MG-RPT": 10.602044680045438
+   }
+  },
+  {
+   "name": "random 11",
+   "filters": {
+    "Division_Name": [
+     "Demand Generation",
+     "Sales Support"
+    ]
+   },
+   "rows": 3748,
+   "expected": {
+    "WF-HC": 3468,
+    "WF-SEP": 280,
+    "WF-TO": 8.133623819898329,
+    "WF-REG": 38.64734299516908,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "random 12",
+   "filters": {
+    "Ethnic_Group": [
+     "Multiple",
+     "Native American"
+    ],
+    "FLSA_Status": [
+     "Exempt"
+    ],
+    "Hire_Source": [
+     "Rehire"
+    ],
+    "Level_Band": [
+     6,
+     10
+    ]
+   },
+   "rows": 2,
+   "expected": {
+    "WF-HC": 2,
+    "WF-SEP": 0,
+    "WF-TO": 0.0,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "random 13",
+   "filters": {
+    "Dept_Name": [
+     "Field Sales"
+    ]
+   },
+   "rows": 5293,
+   "expected": {
+    "WF-HC": 4881,
+    "WF-SEP": 412,
+    "WF-TO": 8.494845360824742,
+    "WF-REG": 90.25974025974025,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "random 14",
+   "filters": {
+    "Market_Position": [
+     "Salary >= P75"
+    ],
+    "FT/PT": [
+     "FT",
+     "PT"
+    ],
+    "Gender": [
+     "Female"
+    ]
+   },
+   "rows": 4972,
+   "expected": {
+    "WF-HC": 4657,
+    "WF-SEP": 315,
+    "WF-TO": 6.879982527028503,
+    "WF-REG": 56.63265306122449,
+    "MG-FLAG": 39,
+    "MG-RPT": 10.371483787846254
+   }
+  },
+  {
+   "name": "random 15",
+   "filters": {
+    "Division_Name": [
+     "Infrastructure & Operations",
+     "Field Operations"
+    ]
+   },
+   "rows": 16282,
+   "expected": {
+    "WF-HC": 14325,
+    "WF-SEP": 1957,
+    "WF-TO": 13.4400109882563,
+    "WF-REG": 80.12718600953896,
+    "MG-FLAG": 156,
+    "MG-RPT": 12.188481675392671
+   }
+  },
+  {
+   "name": "random 16",
+   "filters": {
+    "Tenure_Band": [
+     "1-<2"
+    ],
+    "Dept_Name": [
+     "Talent Acquisition"
+    ],
+    "Division_Name": [
+     "Supply Chain & Logistics"
+    ],
+    "Gender": [
+     "Other"
+    ]
+   },
+   "rows": 0,
+   "expected": {
+    "WF-HC": 0,
+    "WF-SEP": 0,
+    "WF-TO": null,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": null
+   }
+  },
+  {
+   "name": "random 17",
+   "filters": {
+    "FT/PT": [
+     "PT",
+     "FT"
+    ],
+    "Location": [
+     "Columbus"
+    ],
+    "Market_Position": [
+     "Salary >= P75",
+     "Salary < P25"
+    ],
+    "Level_Band": [
+     6,
+     10
+    ]
+   },
+   "rows": 0,
+   "expected": {
+    "WF-HC": 0,
+    "WF-SEP": 0,
+    "WF-TO": null,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": null
+   }
+  },
+  {
+   "name": "random 18",
+   "filters": {
+    "Tenure_Band": [
+     "<1"
+    ],
+    "FT/PT": [
+     "PT"
+    ],
+    "Location": [
+     "Philadelphia",
+     "Tampa"
+    ],
+    "Dept_Name": [
+     "Logistics"
+    ]
+   },
+   "rows": 3,
+   "expected": {
+    "WF-HC": 3,
+    "WF-SEP": 0,
+    "WF-TO": 0.0,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "random 19",
+   "filters": {
+    "FT/PT": [
+     "FT",
+     "PT"
+    ],
+    "Gender": [
+     "Other"
+    ],
+    "BU_Name": [
+     "Operations",
+     "Finance"
+    ],
+    "Market_Position": [
+     "P50 <= Salary < P75",
+     "Salary >= P75"
+    ]
+   },
+   "rows": 42,
+   "expected": {
+    "WF-HC": 39,
+    "WF-SEP": 3,
+    "WF-TO": 7.792207792207792,
+    "WF-REG": 50.0,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "random 20",
+   "filters": {
+    "Reports_To_Flagged_Manager": [
+     "Yes",
+     "No"
+    ],
+    "Ethnic_Group": [
+     "Hispanic"
+    ]
+   },
+   "rows": 6145,
+   "expected": {
+    "WF-HC": 5473,
+    "WF-SEP": 672,
+    "WF-TO": 12.220403709765412,
+    "WF-REG": 58.69565217391305,
+    "MG-FLAG": 46,
+    "MG-RPT": 9.702174310250319
+   }
+  },
+  {
+   "name": "random 21",
+   "filters": {
+    "Ethnic_Group": [
+     "Hispanic"
+    ],
+    "Location": [
+     "Los Angeles",
+     "Portland"
+    ],
+    "Tenure_Band": [
+     "1-<2",
+     "<1"
+    ],
+    "Dept_Name": [
+     "Supply Chain",
+     "Employee Relations"
+    ]
+   },
+   "rows": 1,
+   "expected": {
+    "WF-HC": 1,
+    "WF-SEP": 0,
+    "WF-TO": 0.0,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "random 22",
+   "filters": {
+    "Location": [
+     "San Antonio"
+    ],
+    "BU_Name": [
+     "Corporate",
+     "Customer Service"
+    ],
+    "Tenure_Band": [
+     "2-<5",
+     "<1"
+    ],
+    "Reports_To_Flagged_Manager": [
+     "No",
+     "Yes"
+    ]
+   },
+   "rows": 302,
+   "expected": {
+    "WF-HC": 242,
+    "WF-SEP": 60,
+    "WF-TO": 24.04809619238477,
+    "WF-REG": 41.86046511627907,
+    "MG-FLAG": 4,
+    "MG-RPT": 16.528925619834713
+   }
+  },
+  {
+   "name": "random 23",
+   "filters": {
+    "Tenure_Band": [
+     "10+",
+     "5-<10"
+    ],
+    "Location": [
+     "Chicago",
+     "Denver"
+    ],
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "rows": 490,
+   "expected": {
+    "WF-HC": 468,
+    "WF-SEP": 22,
+    "WF-TO": 4.592901878914405,
+    "WF-REG": 37.5,
+    "MG-FLAG": 7,
+    "MG-RPT": 6.196581196581197
+   }
+  },
+  {
+   "name": "random 24",
+   "filters": {
+    "Tenure_Band": [
+     "10+"
+    ],
+    "Dept_Name": [
+     "IT - Executive Office",
+     "Learning & Development"
+    ],
+    "Ethnic_Group": [
+     "Multiple"
+    ]
+   },
+   "rows": 1,
+   "expected": {
+    "WF-HC": 1,
+    "WF-SEP": 0,
+    "WF-TO": 0.0,
+    "WF-REG": null,
+    "MG-FLAG": 0,
+    "MG-RPT": 0.0
+   }
+  },
+  {
+   "name": "empty population",
+   "filters": {
+    "Dept_Name": [
+     "Cybersecurity"
+    ],
+    "Level_Band": [
+     "L8"
+    ]
+   },
+   "expected": null
+  }
+ ]
+}
