@@ -29,7 +29,7 @@ export function applyFilters(t: Table, f: Filters): Uint8Array {
       }
       for (let i = 0; i < t.rows; i++) if (mask[i] && !codes.has(c.values[i])) mask[i] = 0;
     } else if (c.type === 'bool') {
-      const want = new Set(sel.map((v) => (v === 'Yes' || v === 1 || v === '1' ? 1 : 0)));
+      const want = new Set<number>(sel.map((v) => (v === 'Yes' || v === 1 || v === '1' ? 1 : 0)));
       for (let i = 0; i < t.rows; i++) if (mask[i] && !want.has(c.values[i])) mask[i] = 0;
     } else {
       const want = new Set(sel.map(Number));

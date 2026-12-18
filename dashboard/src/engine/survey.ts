@@ -20,7 +20,9 @@ export const SURVEY_INAPPLICABLE = ['Status', 'Termination_Type', 'Termination_R
 
 export class SurveyIndex {
   private byKey = new Map<string, SurveyCell>();
-  constructor(public file: SurveyFile, private deptIdByName: (name: string) => string | null = (n) => n) {
+  file: SurveyFile;
+  constructor(file: SurveyFile) {
+    this.file = file;
     for (const c of file.cells) this.byKey.set(key(c.org_level, c.org, c.attr, c.value), c);
   }
   /** Resolve the current filter state into exactly one published cell, or a non-valid state. */
@@ -35,7 +37,7 @@ export class SurveyIndex {
       const sel = f[field];
       if (sel && sel.length) {
         if (sel.length > 1) return blocked(id);
-        level = lvl; org = lvl === 'Department' ? (this.deptIdByName(String(sel[0])) ?? '?') : String(sel[0]);
+        level = lvl; org = String(sel[0]);
         break;   // the deepest selected org level wins; parent selections are implied by the hierarchy
       }
     }

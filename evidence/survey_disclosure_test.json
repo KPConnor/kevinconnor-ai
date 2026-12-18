@@ -13,48 +13,45 @@
       "respondents": 31377,
       "candidate_cells": 5215,
       "withheld_below_5": 419,
-      "withheld_complementary": 0,
-      "published": 4796,
-      "repair_rounds": 0,
-      "final_check": {
+      "withheld_complementary": 348,
+      "published": 4448,
+      "final_check_fresh_eigendecomposition": {
         "respondents_exactly_recoverable": 0,
         "withheld_cells_exactly_recoverable": 0
       },
-      "output_sha256": "7fb0bc8bf435ea825977b89aa5295ac1674ac72f17082b5edbb46be9cae94480",
-      "output_bytes": 1527084,
-      "seconds": 51.6
+      "output_sha256": "b311f4428c6c200ad03ae1ca148f37447f0d3d23b93ced4dd563b07832b778bf",
+      "output_bytes": 1436896,
+      "seconds": 543.1
     },
     "DS5": {
       "input_sha256": "54ed318878ac1431373c51767473d20916929c7cda0bcea2353fb3c95c9e7422",
       "respondents": 5052,
       "candidate_cells": 4462,
       "withheld_below_5": 1421,
-      "withheld_complementary": 57,
-      "published": 2984,
-      "repair_rounds": 47,
-      "final_check": {
+      "withheld_complementary": 571,
+      "published": 2470,
+      "final_check_fresh_eigendecomposition": {
         "respondents_exactly_recoverable": 0,
         "withheld_cells_exactly_recoverable": 0
       },
-      "output_sha256": "de4f75818d05369eb5893bcff188b3ef2570767fe4c5da1d1004b3a2a1d67431",
-      "output_bytes": 868566,
-      "seconds": 229.4
+      "output_sha256": "04dd56d74af0c8da37185b0163f03233bcd652cfd7b0aba212f963948f1d0967",
+      "output_bytes": 728253,
+      "seconds": 251.1
     },
     "DS6": {
       "input_sha256": "b7556e006201f53b9e692252955227cf7f47f7ca399687653164dd912dec7eff",
       "respondents": 1601,
       "candidate_cells": 3456,
       "withheld_below_5": 1663,
-      "withheld_complementary": 0,
-      "published": 1793,
-      "repair_rounds": 0,
-      "final_check": {
+      "withheld_complementary": 521,
+      "published": 1272,
+      "final_check_fresh_eigendecomposition": {
         "respondents_exactly_recoverable": 0,
         "withheld_cells_exactly_recoverable": 0
       },
-      "output_sha256": "efb1caa0171fb6e23e93bd658a8e478b0d8484f0fd8dbd86c52a6e80e31d6c37",
-      "output_bytes": 588698,
-      "seconds": 3.0
+      "output_sha256": "3847e12a0471f9e503afb5006886c2e65cb70938a431dcedded276c97cde1f07",
+      "output_bytes": 422063,
+      "seconds": 96.9
     }
   }
 }

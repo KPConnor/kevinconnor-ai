@@ -1,0 +1,82 @@
+{
+ "survey": "DS6",
+ "measure": "Manager_Relationship",
+ "respondents": 1601,
+ "published_cells": 1272,
+ "withheld_cells": 2184,
+ "model": "LP relaxation, answers in [1,5], published sums +/- rounding",
+ "summary": {
+  "withheld_cell": {
+   "tested": 3,
+   "min_width": 2.088,
+   "median_width": 2.499,
+   "width_lt_1.0": 0,
+   "width_lt_0.5": 0
+  },
+  "individual": {
+   "tested": 2,
+   "min_width": 1.494,
+   "median_width": 2.747,
+   "width_lt_1.0": 0,
+   "width_lt_0.5": 0
+  }
+ },
+ "seconds": 26.3,
+ "results": [
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.167,
+   "hi": 3.666,
+   "width": 2.499,
+   "cell": [
+    "BU",
+    "Finance",
+    "Level_Band",
+    "5"
+   ]
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 3.088,
+   "width": 2.088,
+   "cell": [
+    "BU",
+    "Marketing",
+    "Level_Band",
+    "5"
+   ]
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.506,
+   "hi": 5.0,
+   "width": 3.494,
+   "cell": [
+    "BU",
+    "Operations",
+    "Level_Band",
+    "5"
+   ]
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 2.494,
+   "width": 1.494,
+   "cell": null
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "cell": null
+  }
+ ]
+}

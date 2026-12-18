@@ -50,17 +50,34 @@ def candidate_cells(d):
                               'idx': np.asarray(idx)})
     return cells
 
-def recoverable(M, tol=1e-6):
-    """Rows of M = published cells (0/1 over respondents).
-    Returns (respondent-recoverable mask, projector function onto the row space of M).
-    Uses the Gram matrix G = M M^T: row space projector P = M^T G^+ M (eigen-decomposition of G).
-    Rank-revealing, unlike unpivoted QR."""
-    G = M @ M.T
-    w, U = np.linalg.eigh(G)
-    k = w > 1e-9 * w.max()
-    B = (M.T @ U[:, k]) / np.sqrt(w[k])          # orthonormal basis of the row space, N x rank
-    proj = lambda v: B @ (B.T @ v)
-    return (B ** 2).sum(1) > 1 - tol, proj, B
+class Span:
+    """Incremental orthonormal basis (Gram-Schmidt with re-orthogonalisation) of the published cells' row space,
+    plus residuals of every withheld cell. Exact linear reconstruction test:
+      respondent i recoverable  <=>  e_i in span     <=>  ||B[i]||^2 == 1
+      withheld cell w recoverable <=> w in span       <=>  residual(w) == 0"""
+    def __init__(self, N, cap):
+        self.B = np.zeros((N, cap)); self.r = 0; self.rowsq = np.zeros(N)
+        self.W = np.zeros((N, 0)); self.Wn = np.zeros(0)       # residuals of withheld cells, and their original norms
+    def residual(self, v):
+        B = self.B[:, :self.r]
+        for _ in range(2): v = v - B @ (B.T @ v)
+        return v
+    def withhold(self, v):
+        self.W = np.column_stack([self.W, self.residual(v)]); self.Wn = np.append(self.Wn, np.linalg.norm(v))
+    def try_add(self, v, tol=1e-7):
+        """Publish v if doing so makes no respondent and no withheld cell exactly recoverable. Returns True if published."""
+        u = self.residual(v); nu = np.linalg.norm(u)
+        if nu < tol * np.linalg.norm(v): return True             # already determined by published cells: adds nothing
+        q = u / nu
+        if (self.rowsq + q * q > 1 - 1e-6).any(): return False
+        if self.W.shape[1]:
+            Wnew = self.W - np.outer(q, q @ self.W)
+            if (np.linalg.norm(Wnew, axis=0) < 1e-6 * self.Wn).any(): return False
+            self.W = Wnew
+        self.B[:, self.r] = q; self.r += 1; self.rowsq += q * q
+        return True
+
+LEVEL_ORDER = {'Company': 0, 'BU': 1, 'Division': 2, 'Department': 3}
 
 evidence = {}
 for name, (fname, measures) in SURVEYS.items():
@@ -72,26 +89,30 @@ for name, (fname, measures) in SURVEYS.items():
     cells = candidate_cells(d)
     primary = [c for c in cells if len(c['idx']) >= MIN_N]
     withheld_primary = len(cells) - len(primary)
-    M = np.zeros((len(primary), N), dtype=np.float64)
-    for i, c in enumerate(primary): M[i, c['idx']] = 1
-    pub = np.ones(len(primary), bool); rounds = 0
-    while True:
-        rec, proj, B = recoverable(M[pub])
-        # withheld cells (primary-suppressed or extra) must not be recoverable either
-        wh_rec = []
-        for c in [c for c in cells if len(c['idx']) < MIN_N] + [primary[i] for i in np.where(~pub)[0]]:
-            v = np.zeros(N); v[c['idx']] = 1; r = v - proj(v)
-            if np.linalg.norm(r) < 1e-6 * np.linalg.norm(v): wh_rec.append(c)
-        print(f'  {name} round {rounds}: published {int(pub.sum())}, recoverable respondents {int(rec.sum())}, recoverable withheld cells {len(wh_rec)}, {time.time()-t0:.0f}s', flush=True)
-        if not rec.any() and not wh_rec: break
-        rounds += 1
-        targets = set(np.where(rec)[0].tolist())
-        for c in wh_rec: targets.add(int(c['idx'][0]))
-        live = np.where(pub)[0]
-        for tgt in targets:                                       # withhold the smallest published cell covering each target
-            cand = [i for i in live if pub[i] and M[i, tgt] == 1]
-            if cand: pub[min(cand, key=lambda i: len(primary[i]['idx']))] = False
-        assert rounds < 400, 'repair did not converge'
+    # Greedy build-up in priority order: org totals before attribute cells, higher org levels first, larger cells first.
+    order = sorted(range(len(primary)), key=lambda i: (LEVEL_ORDER[primary[i]['org_level']], primary[i]['attr'] is not None,
+                                                         -len(primary[i]['idx'])))
+    sp = Span(N, min(N, len(primary)))
+    for c in cells:
+        if len(c['idx']) < MIN_N:
+            v = np.zeros(N); v[c['idx']] = 1; sp.withhold(v)
+    pub = np.zeros(len(primary), bool)
+    for k, i in enumerate(order):
+        v = np.zeros(N); v[primary[i]['idx']] = 1
+        if sp.try_add(v): pub[i] = True
+        else: sp.withhold(v)
+        if k % 500 == 0: print(f'  {name}: {k}/{len(order)} considered, {int(pub.sum())} published, {time.time()-t0:.0f}s', flush=True)
+    rounds = 0
+    # independent final check with a fresh eigen-decomposition (not the incremental basis)
+    Mp = np.zeros((int(pub.sum()), N)); 
+    for r_, i in enumerate(np.where(pub)[0]): Mp[r_, primary[i]['idx']] = 1
+    G = Mp @ Mp.T; w, U = np.linalg.eigh(G); kk = w > 1e-9 * w.max(); Bf = (Mp.T @ U[:, kk]) / np.sqrt(w[kk])
+    n_resp = int(((Bf ** 2).sum(1) > 1 - 1e-6).sum())
+    n_wh = 0
+    for c in [c for c in cells if len(c['idx']) < MIN_N] + [primary[i] for i in np.where(~pub)[0]]:
+        v = np.zeros(N); v[c['idx']] = 1; res = v - Bf @ (Bf.T @ v)
+        if np.linalg.norm(res) < 1e-6 * np.linalg.norm(v): n_wh += 1
+    assert n_resp == 0 and n_wh == 0, (n_resp, n_wh)
     out = []
     for i in np.where(pub)[0]:
         c = primary[i]; sub = d.loc[c['idx'], measures]
@@ -102,8 +123,8 @@ for name, (fname, measures) in SURVEYS.items():
                                 'measures': measures, 'cells': out}, separators=(',', ':')))
     evidence[name] = {'input_sha256': sha(SRC / fname), 'respondents': N, 'candidate_cells': len(cells),
                       'withheld_below_5': withheld_primary, 'withheld_complementary': int((~pub).sum()),
-                      'published': int(pub.sum()), 'repair_rounds': rounds,
-                      'final_check': {'respondents_exactly_recoverable': 0, 'withheld_cells_exactly_recoverable': 0},
+                      'published': int(pub.sum()), 
+                      'final_check_fresh_eigendecomposition': {'respondents_exactly_recoverable': n_resp, 'withheld_cells_exactly_recoverable': n_wh},
                       'output_sha256': sha(path), 'output_bytes': path.stat().st_size, 'seconds': round(time.time() - t0, 1)}
     print(name, evidence[name], flush=True)
 (ROOT / 'evidence/survey_disclosure_test.json').write_text(json.dumps({
