@@ -1,0 +1,2840 @@
+{
+ "survey": "DS5",
+ "measure": "Manager_Support_First90Days",
+ "respondents": 5052,
+ "published_cells": 2470,
+ "withheld_cells": 1992,
+ "scale": [
+  1,
+  5
+ ],
+ "workers": 4,
+ "wall_seconds": 17.8,
+ "throughput_targets_per_min": 674.6,
+ "summary": {
+  "withheld_cell": {
+   "tested": 100,
+   "of": 1992,
+   "min_width": 0.1913,
+   "median_width": 4.0,
+   "width_lt_1.0": 16,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_0.5": 35,
+   "median_sec_per_target": 0.225
+  },
+  "individual": {
+   "tested": 100,
+   "of": 5052,
+   "min_width": 1.2475,
+   "median_width": 4.0,
+   "width_lt_1.0": 0,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_0.5": 22,
+   "median_sec_per_target": 0.083,
+   "integer_values_1_disclosed": 0,
+   "integer_values_2": 1
+  }
+ },
+ "results": [
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "BU",
+    "Customer Service",
+    "Level_Band",
+    "7"
+   ],
+   "sec": 7.474
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "BU",
+    "Legal & Compliance",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.499
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 1.0,
+   "above": 3.0,
+   "cell": [
+    "BU",
+    "Legal & Compliance",
+    "Level_Band",
+    "6"
+   ],
+   "sec": 0.335
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.33,
+   "hi": 5.0,
+   "width": 2.67,
+   "below": 1.67,
+   "above": 1.0,
+   "cell": [
+    "BU",
+    "Operations",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.401
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.33,
+   "hi": 5.0,
+   "width": 2.67,
+   "below": 2.67,
+   "above": 0.0,
+   "cell": [
+    "BU",
+    "Operations",
+    "Level_Band",
+    "7"
+   ],
+   "sec": 0.151
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "BU",
+    "Finance",
+    "Ethnic_Group",
+    "Native American"
+   ],
+   "sec": 0.369
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "BU",
+    "Finance",
+    "Location",
+    "Atlanta"
+   ],
+   "sec": 7.458
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": [
+    "BU",
+    "Human Resources",
+    "Location",
+    "Columbus"
+   ],
+   "sec": 0.446
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "BU",
+    "Legal & Compliance",
+    "Location",
+    "Phoenix"
+   ],
+   "sec": 0.205
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "BU",
+    "Marketing",
+    "Hire_Source",
+    "Campus"
+   ],
+   "sec": 0.37
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Division",
+    "Brand & Product Marketing",
+    "Level_Band",
+    "6"
+   ],
+   "sec": 0.208
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Customer Experience",
+    "Level_Band",
+    "7"
+   ],
+   "sec": 0.19
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Demand Generation",
+    "Level_Band",
+    "6"
+   ],
+   "sec": 7.942
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "Engineering & Data",
+    "Level_Band",
+    "6"
+   ],
+   "sec": 0.185
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Division",
+    "Infrastructure & Operations",
+    "Level_Band",
+    "6"
+   ],
+   "sec": 0.179
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Legal & Risk",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.342
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 1.0,
+   "above": 3.0,
+   "cell": [
+    "Division",
+    "Legal & Risk",
+    "Level_Band",
+    "6"
+   ],
+   "sec": 0.256
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.33,
+   "hi": 5.0,
+   "width": 2.67,
+   "below": 1.67,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Supply Chain & Logistics",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.191
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.33,
+   "hi": 5.0,
+   "width": 2.67,
+   "below": 2.67,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "Supply Chain & Logistics",
+    "Level_Band",
+    "7"
+   ],
+   "sec": 7.07
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Procurement & Audit",
+    "Last_Performance_Rating",
+    "1"
+   ],
+   "sec": 0.542
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 4.795,
+   "hi": 5.0,
+   "width": 0.205,
+   "below": 0.205,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "Talent Management",
+    "Last_Performance_Rating",
+    "2"
+   ],
+   "sec": 0.175
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.975,
+   "hi": 5.0,
+   "width": 2.025,
+   "below": 1.025,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Product & Strategy",
+    "Gender",
+    "Other"
+   ],
+   "sec": 0.12
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 4.563,
+   "hi": 5.0,
+   "width": 0.437,
+   "below": 0.437,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "Talent Management",
+    "Gender",
+    "Other"
+   ],
+   "sec": 0.235
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.975,
+   "hi": 5.0,
+   "width": 3.025,
+   "below": 2.025,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Accounting & Treasury",
+    "Ethnic_Group",
+    "Multiple"
+   ],
+   "sec": 0.37
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Division",
+    "Accounting & Treasury",
+    "Ethnic_Group",
+    "Native American"
+   ],
+   "sec": 0.404
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 3.565,
+   "hi": 5.0,
+   "width": 1.435,
+   "below": 1.435,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "Brand & Product Marketing",
+    "Ethnic_Group",
+    "Native American"
+   ],
+   "sec": 0.187
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 4.733,
+   "hi": 5.0,
+   "width": 0.267,
+   "below": 0.267,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "Corporate Services",
+    "Ethnic_Group",
+    "Multiple"
+   ],
+   "sec": 0.145
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Division",
+    "Accounting & Treasury",
+    "Location",
+    "Atlanta"
+   ],
+   "sec": 0.362
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Division",
+    "Accounting & Treasury",
+    "Location",
+    "Memphis"
+   ],
+   "sec": 0.183
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.96,
+   "hi": 5.0,
+   "width": 3.04,
+   "below": 2.04,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Brand & Product Marketing",
+    "Location",
+    "Philadelphia"
+   ],
+   "sec": 0.178
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Division",
+    "Corporate Services",
+    "Location",
+    "Atlanta"
+   ],
+   "sec": 0.34
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Division",
+    "Corporate Services",
+    "Location",
+    "Boston"
+   ],
+   "sec": 0.433
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 3.9,
+   "hi": 5.0,
+   "width": 1.1,
+   "below": 1.1,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "Corporate Services",
+    "Location",
+    "Charlotte"
+   ],
+   "sec": 0.207
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Division",
+    "Corporate Services",
+    "Location",
+    "Detroit"
+   ],
+   "sec": 0.164
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Corporate Services",
+    "Location",
+    "Fort Worth"
+   ],
+   "sec": 0.282
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.86,
+   "hi": 3.185,
+   "width": 1.325,
+   "below": 1.14,
+   "above": 0.185,
+   "cell": [
+    "Division",
+    "Corporate Services",
+    "Location",
+    "Indianapolis"
+   ],
+   "sec": 0.141
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 3.93,
+   "hi": 4.314,
+   "width": 0.384,
+   "below": 0.07,
+   "above": 0.314,
+   "cell": [
+    "Division",
+    "Corporate Services",
+    "Location",
+    "Jacksonville"
+   ],
+   "sec": 0.096
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 3.815,
+   "hi": 5.0,
+   "width": 1.185,
+   "below": 0.185,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Corporate Services",
+    "Location",
+    "Los Angeles"
+   ],
+   "sec": 0.133
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "Corporate Services",
+    "Location",
+    "Memphis"
+   ],
+   "sec": 0.164
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.795,
+   "hi": 5.0,
+   "width": 3.205,
+   "below": 2.205,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Corporate Services",
+    "Location",
+    "New York"
+   ],
+   "sec": 0.316
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Division",
+    "Corporate Services",
+    "Location",
+    "Phoenix"
+   ],
+   "sec": 0.3
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "HR Services",
+    "Location",
+    "Columbus"
+   ],
+   "sec": 0.394
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Division",
+    "Legal & Risk",
+    "Location",
+    "Phoenix"
+   ],
+   "sec": 0.135
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Procurement & Audit",
+    "Location",
+    "Charlotte"
+   ],
+   "sec": 0.222
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 4.4967,
+   "width": 3.4967,
+   "below": 1.0,
+   "above": 2.4967,
+   "cell": [
+    "Division",
+    "Procurement & Audit",
+    "Location",
+    "Detroit"
+   ],
+   "sec": 0.318
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.94,
+   "hi": 5.0,
+   "width": 2.06,
+   "below": 2.06,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "Procurement & Audit",
+    "Location",
+    "Houston"
+   ],
+   "sec": 0.255
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Division",
+    "Procurement & Audit",
+    "Location",
+    "Indianapolis"
+   ],
+   "sec": 0.175
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.94,
+   "hi": 5.0,
+   "width": 2.06,
+   "below": 2.06,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "Procurement & Audit",
+    "Location",
+    "Los Angeles"
+   ],
+   "sec": 0.219
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Procurement & Audit",
+    "Location",
+    "Memphis"
+   ],
+   "sec": 0.306
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Division",
+    "Procurement & Audit",
+    "Location",
+    "Phoenix"
+   ],
+   "sec": 0.232
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.2616,
+   "hi": 5.0,
+   "width": 3.7384,
+   "below": 2.7384,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Procurement & Audit",
+    "Location",
+    "Tampa"
+   ],
+   "sec": 0.501
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.7,
+   "hi": 5.0,
+   "width": 2.3,
+   "below": 1.3,
+   "above": 1.0,
+   "cell": [
+    "Division",
+    "Sales Support",
+    "Location",
+    "Miami"
+   ],
+   "sec": 0.136
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.842,
+   "hi": 3.2771,
+   "width": 0.4351,
+   "below": 0.158,
+   "above": 0.2771,
+   "cell": [
+    "Division",
+    "Talent Management",
+    "Location",
+    "Atlanta"
+   ],
+   "sec": 0.19
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.865,
+   "hi": 2.589,
+   "width": 0.724,
+   "below": 0.135,
+   "above": 0.589,
+   "cell": [
+    "Division",
+    "Talent Management",
+    "Location",
+    "Baltimore"
+   ],
+   "sec": 0.155
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.643,
+   "hi": 3.08,
+   "width": 0.437,
+   "below": 0.357,
+   "above": 0.08,
+   "cell": [
+    "Division",
+    "Talent Management",
+    "Location",
+    "Cleveland"
+   ],
+   "sec": 0.143
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 3.8142,
+   "hi": 4.165,
+   "width": 0.3508,
+   "below": 0.1858,
+   "above": 0.165,
+   "cell": [
+    "Division",
+    "Talent Management",
+    "Location",
+    "Jacksonville"
+   ],
+   "sec": 0.138
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 3.7525,
+   "hi": 4.295,
+   "width": 0.5425,
+   "below": 0.2475,
+   "above": 0.295,
+   "cell": [
+    "Division",
+    "Talent Management",
+    "Location",
+    "Memphis"
+   ],
+   "sec": 0.132
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 4.795,
+   "hi": 5.0,
+   "width": 0.205,
+   "below": 0.205,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "Talent Management",
+    "Location",
+    "Nashville"
+   ],
+   "sec": 0.107
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 4.8087,
+   "hi": 5.0,
+   "width": 0.1913,
+   "below": 0.1913,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "Talent Management",
+    "Location",
+    "Philadelphia"
+   ],
+   "sec": 0.058
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.5991,
+   "hi": 3.3028,
+   "width": 0.7037,
+   "below": 0.4009,
+   "above": 0.3028,
+   "cell": [
+    "Division",
+    "Talent Management",
+    "Location",
+    "Portland"
+   ],
+   "sec": 0.145
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 3.725,
+   "hi": 4.3657,
+   "width": 0.6407,
+   "below": 0.275,
+   "above": 0.3657,
+   "cell": [
+    "Division",
+    "Talent Management",
+    "Location",
+    "San Antonio"
+   ],
+   "sec": 0.151
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 4.7485,
+   "hi": 5.0,
+   "width": 0.2515,
+   "below": 0.2515,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "Talent Management",
+    "Location",
+    "Tampa"
+   ],
+   "sec": 0.115
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Division",
+    "Demand Generation",
+    "Hire_Source",
+    "Campus"
+   ],
+   "sec": 0.346
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 4.4967,
+   "width": 3.4967,
+   "below": 1.0,
+   "above": 2.4967,
+   "cell": [
+    "Division",
+    "Procurement & Audit",
+    "Hire_Source",
+    "Campus"
+   ],
+   "sec": 0.345
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 3.5567,
+   "hi": 4.1392,
+   "width": 0.5825,
+   "below": 0.4433,
+   "above": 0.1392,
+   "cell": [
+    "Division",
+    "Talent Management",
+    "Hire_Source",
+    "Agency"
+   ],
+   "sec": 0.195
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 4.8087,
+   "hi": 5.0,
+   "width": 0.1913,
+   "below": 0.1913,
+   "above": 0.0,
+   "cell": [
+    "Division",
+    "Talent Management",
+    "Hire_Source",
+    "Rehire"
+   ],
+   "sec": 0.118
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 3.108,
+   "hi": 4.19,
+   "width": 1.082,
+   "below": 0.892,
+   "above": 0.19,
+   "cell": [
+    "Department",
+    "Administration",
+    "Level_Band",
+    "4"
+   ],
+   "sec": 0.25
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 3.565,
+   "width": 2.565,
+   "below": 1.0,
+   "above": 1.565,
+   "cell": [
+    "Department",
+    "Audit",
+    "Level_Band",
+    "3"
+   ],
+   "sec": 0.251
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Department",
+    "Benefits",
+    "Level_Band",
+    "4"
+   ],
+   "sec": 0.618
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Department",
+    "Brand & Communications",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.374
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Campaigns",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.368
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.55,
+   "hi": 5.0,
+   "width": 2.45,
+   "below": 1.45,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Compensation",
+    "Level_Band",
+    "2"
+   ],
+   "sec": 0.28
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.975,
+   "hi": 5.0,
+   "width": 3.025,
+   "below": 3.025,
+   "above": 0.0,
+   "cell": [
+    "Department",
+    "Compensation",
+    "Level_Band",
+    "4"
+   ],
+   "sec": 0.498
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 3.17,
+   "hi": 5.0,
+   "width": 1.83,
+   "below": 0.83,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Compliance",
+    "Level_Band",
+    "4"
+   ],
+   "sec": 0.412
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Content",
+    "Level_Band",
+    "4"
+   ],
+   "sec": 0.228
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Department",
+    "Content",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.112
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Content",
+    "Level_Band",
+    "6"
+   ],
+   "sec": 0.204
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": [
+    "Department",
+    "Customer Onboarding",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.307
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Customer Onboarding",
+    "Level_Band",
+    "6"
+   ],
+   "sec": 0.197
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Customer Onboarding",
+    "Level_Band",
+    "7"
+   ],
+   "sec": 0.143
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Customer Success",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.123
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 0.0,
+   "above": 4.0,
+   "cell": [
+    "Department",
+    "Customer Training",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.156
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Cybersecurity",
+    "Level_Band",
+    "4"
+   ],
+   "sec": 0.3
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.27,
+   "hi": 5.0,
+   "width": 2.73,
+   "below": 1.73,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Data/Analytics",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.201
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.27,
+   "hi": 5.0,
+   "width": 2.73,
+   "below": 1.73,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Digital",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.211
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": [
+    "Department",
+    "Engineering",
+    "Level_Band",
+    "6"
+   ],
+   "sec": 0.213
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Enterprise PMO",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.276
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.95,
+   "hi": 5.0,
+   "width": 2.05,
+   "below": 1.05,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Escalations",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.12
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.95,
+   "hi": 5.0,
+   "width": 2.05,
+   "below": 1.05,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Escalations",
+    "Level_Band",
+    "6"
+   ],
+   "sec": 0.098
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Department",
+    "Infrastructure",
+    "Level_Band",
+    "6"
+   ],
+   "sec": 0.21
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Legal",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.402
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 1.0,
+   "above": 3.0,
+   "cell": [
+    "Department",
+    "Legal",
+    "Level_Band",
+    "6"
+   ],
+   "sec": 0.203
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.33,
+   "hi": 5.0,
+   "width": 2.67,
+   "below": 1.67,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Logistics",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.382
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 2.33,
+   "hi": 5.0,
+   "width": 2.67,
+   "below": 2.67,
+   "above": 0.0,
+   "cell": [
+    "Department",
+    "Logistics",
+    "Level_Band",
+    "7"
+   ],
+   "sec": 0.17
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 4.125,
+   "width": 3.125,
+   "below": 2.0,
+   "above": 1.125,
+   "cell": [
+    "Department",
+    "Market Research",
+    "Level_Band",
+    "4"
+   ],
+   "sec": 0.336
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": [
+    "Department",
+    "Product Marketing",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.279
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Department",
+    "Product Marketing",
+    "Level_Band",
+    "6"
+   ],
+   "sec": 0.407
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": [
+    "Department",
+    "Retention",
+    "Level_Band",
+    "5"
+   ],
+   "sec": 0.289
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 1.205,
+   "hi": 4.125,
+   "width": 2.92,
+   "below": 1.795,
+   "above": 1.125,
+   "cell": [
+    "Department",
+    "Risk Management",
+    "Level_Band",
+    "3"
+   ],
+   "sec": 0.701
+  },
+  {
+   "kind": "withheld_cell",
+   "n": 1,
+   "lo": 3.9723,
+   "hi": 5.0,
+   "width": 1.0277,
+   "below": 1.0277,
+   "above": 0.0,
+   "cell": [
+    "Department",
+    "Risk Management",
+    "Level_Band",
+    "4"
+   ],
+   "sec": 0.506
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 1.0,
+   "above": 3.0,
+   "cell": null,
+   "sec": 0.063,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.158,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.052,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 2.9,
+   "hi": 5.0,
+   "width": 2.1,
+   "below": 2.1,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.304,
+   "integer_values_in_range": 3
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.04,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.153,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.136,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.111,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.121,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.043,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.351,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.102,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.083,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.082,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.051,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.032,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.05,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.042,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.129,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.062,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.039,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.024,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.071,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.085,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.179,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.096,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.067,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.085,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.083,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.302,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 1.0,
+   "above": 3.0,
+   "cell": null,
+   "sec": 0.049,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.975,
+   "hi": 5.0,
+   "width": 3.025,
+   "below": 2.025,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.136,
+   "integer_values_in_range": 4
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.073,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.041,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.047,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.077,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.036,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.079,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.505,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.168,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.075,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.058,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 1.0,
+   "above": 3.0,
+   "cell": null,
+   "sec": 0.045,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.096,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.875,
+   "hi": 5.0,
+   "width": 3.125,
+   "below": 1.125,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.112,
+   "integer_values_in_range": 4
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.038,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.058,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.039,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.069,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.043,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.184,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 1.0,
+   "above": 3.0,
+   "cell": null,
+   "sec": 0.051,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.041,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.092,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.047,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.164,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.35,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 2.855,
+   "hi": 4.1025,
+   "width": 1.2475,
+   "below": 1.145,
+   "above": 0.1025,
+   "cell": null,
+   "sec": 0.226,
+   "integer_values_in_range": 2
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.204,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.224,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.132,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.049,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.054,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.042,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.083,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.058,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.039,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.032,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.049,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.074,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.105,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.042,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.064,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.184,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.051,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.095,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.456,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.047,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.072,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.122,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.056,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.187,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.09,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.114,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.042,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.084,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.11,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 4.0,
+   "above": 0.0,
+   "cell": null,
+   "sec": 0.162,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.098,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.113,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 1.0,
+   "above": 3.0,
+   "cell": null,
+   "sec": 0.031,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.058,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.205,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.25,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.168,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 3.565,
+   "width": 2.565,
+   "below": 1.0,
+   "above": 1.565,
+   "cell": null,
+   "sec": 0.262,
+   "integer_values_in_range": 3
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.086,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 2.0,
+   "above": 2.0,
+   "cell": null,
+   "sec": 0.089,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.142,
+   "integer_values_in_range": 5
+  },
+  {
+   "kind": "individual",
+   "n": 1,
+   "lo": 1.0,
+   "hi": 5.0,
+   "width": 4.0,
+   "below": 3.0,
+   "above": 1.0,
+   "cell": null,
+   "sec": 0.111,
+   "integer_values_in_range": 5
+  }
+ ]
+}

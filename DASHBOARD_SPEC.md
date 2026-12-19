@@ -134,21 +134,30 @@ Static files under `dashboard/dist`, served from the portfolio site's own origin
 
 Supporting finding (`CLAUDE_SURVEY_COMBINATIONS_FINDING.md`): publishing org × 2 attributes made nearly every respondent exactly recoverable in the tested divisions. That is why the published set is org × at most one attribute.
 
-### 5.3 Interval-bound test (incomplete)
-**Model:** two linear programs per target, finding the smallest and largest value of the target's mean, given:
-- every published n and mean (±0.005 rounding);
-- answers bounded to [1, 5].
+### 5.3 Interval-bound test (feasibility done 2026-12-19; full run not yet approved)
+**Method.** `prep/interval_test.py` v2 uses the full model, with no decomposition. For each target it solves two linear programs (HiGHS primal simplex, warm-started) for the smallest and largest feasible value. The constraints are:
+- every published cell's n and mean (±0.005 × n for rounding);
+- each answer bounded to its scale: 1–5, or 0–10 for DS6 Likelihood_to_Recommend.
 
-This is the LP relaxation. Integer answers could narrow the bounds further, and that isn't tested.
+**This is a linear relaxation, so it reads asymmetrically:**
+- **Fail findings are sound.** If even the relaxation pins a value, an integer-aware attacker does too.
+- **Pass findings are not proof.** Integer constraints can only narrow the range further.
 
-**Status:**
-- 5 targets tested on DS6 Manager_Relationship: minimum width 1.49 points, none under 1.0.
-- That is not enough evidence.
-- Runtime is 2–9 s per target, so the full run (about 2,200 DS6 + 2,000 DS5 + 770 DS4 withheld cells, plus sampled individuals) would take hours.
+**Targets:**
+- withheld cells, using the cell mean;
+- individual respondents, counting how many integer answers fall inside the feasible range.
 
-**Open:**
-- the acceptance threshold (proposed: no withheld cell or individual narrower than 1.0 point);
-- the run approach (see the checkpoint report).
+**Benchmarks (measured, 4 workers, 100–120 smallest withheld cells plus 100–120 random individuals per survey):**
+
+| Survey | Throughput (targets/min) | Withheld cells: min width | Cells narrower than 1.0 | Individuals pinned to one value |
+|---|---:|---|---|---|
+| DS6 | ~935 | 0.21 | 5 of 120 | 1 of 120 |
+| DS5 | ~675 | 0.19 | 16 of 100 | 0 of 100 |
+| DS4 | ~157 | 0.22 | 2 of 100 | 0 of 100 |
+
+**Implication.** The published files pass the exact test but fail an interval criterion for some of the smallest withheld cells, and for at least one DS6 respondent. Meeting an interval criterion will require further suppression, pending approval.
+
+**Acceptance criteria:** proposed in checkpoint 2, pending owner approval.
 
 ### 5.4 Not covered by the disclosure testing
 - Outside knowledge.

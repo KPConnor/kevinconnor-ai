@@ -1,0 +1,548 @@
+{
+ "DS4": {
+  "by_level": [
+   {
+    "level_0": "Company",
+    "level_1": "org only",
+    "candidates": 1,
+    "published": 1,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   },
+   {
+    "level_0": "Company",
+    "level_1": "org + 1 attribute",
+    "candidates": 76,
+    "published": 76,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   },
+   {
+    "level_0": "BU",
+    "level_1": "org only",
+    "candidates": 8,
+    "published": 8,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   },
+   {
+    "level_0": "BU",
+    "level_1": "org + 1 attribute",
+    "candidates": 600,
+    "published": 586,
+    "withheld_threshold": 11,
+    "withheld_reconstruction": 3,
+    "published_pct": 97.7
+   },
+   {
+    "level_0": "Division",
+    "level_1": "org only",
+    "candidates": 16,
+    "published": 16,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   },
+   {
+    "level_0": "Division",
+    "level_1": "org + 1 attribute",
+    "candidates": 1190,
+    "published": 1080,
+    "withheld_threshold": 52,
+    "withheld_reconstruction": 58,
+    "published_pct": 90.8
+   },
+   {
+    "level_0": "Department",
+    "level_1": "org only",
+    "candidates": 45,
+    "published": 45,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   },
+   {
+    "level_0": "Department",
+    "level_1": "org + 1 attribute",
+    "candidates": 3279,
+    "published": 2636,
+    "withheld_threshold": 356,
+    "withheld_reconstruction": 287,
+    "published_pct": 80.4
+   }
+  ],
+  "by_attribute": [
+   {
+    "attr": "Level_Band",
+    "candidates": 452,
+    "published": 303,
+    "withheld_threshold": 103,
+    "withheld_reconstruction": 46,
+    "published_pct": 67.0
+   },
+   {
+    "attr": "Gender",
+    "candidates": 209,
+    "published": 161,
+    "withheld_threshold": 17,
+    "withheld_reconstruction": 31,
+    "published_pct": 77.0
+   },
+   {
+    "attr": "Hire_Source",
+    "candidates": 407,
+    "published": 326,
+    "withheld_threshold": 38,
+    "withheld_reconstruction": 43,
+    "published_pct": 80.1
+   },
+   {
+    "attr": "Location",
+    "candidates": 2086,
+    "published": 1697,
+    "withheld_threshold": 220,
+    "withheld_reconstruction": 169,
+    "published_pct": 81.4
+   },
+   {
+    "attr": "Ethnic_Group",
+    "candidates": 415,
+    "published": 359,
+    "withheld_threshold": 27,
+    "withheld_reconstruction": 29,
+    "published_pct": 86.5
+   },
+   {
+    "attr": "Last_Performance_Rating",
+    "candidates": 349,
+    "published": 317,
+    "withheld_threshold": 12,
+    "withheld_reconstruction": 20,
+    "published_pct": 90.8
+   },
+   {
+    "attr": "FLSA_Status",
+    "candidates": 140,
+    "published": 132,
+    "withheld_threshold": 1,
+    "withheld_reconstruction": 7,
+    "published_pct": 94.3
+   },
+   {
+    "attr": "Tenure_Band",
+    "candidates": 350,
+    "published": 346,
+    "withheld_threshold": 1,
+    "withheld_reconstruction": 3,
+    "published_pct": 98.9
+   },
+   {
+    "attr": "Geo_Tier",
+    "candidates": 210,
+    "published": 210,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   },
+   {
+    "attr": "FT/PT",
+    "candidates": 140,
+    "published": 140,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   },
+   {
+    "attr": "(none)",
+    "candidates": 70,
+    "published": 70,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   },
+   {
+    "attr": "Market_Demand",
+    "candidates": 107,
+    "published": 107,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   },
+   {
+    "attr": "Market_Position",
+    "candidates": 280,
+    "published": 280,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   }
+  ]
+ },
+ "DS5": {
+  "by_level": [
+   {
+    "level_0": "Company",
+    "level_1": "org only",
+    "candidates": 1,
+    "published": 1,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   },
+   {
+    "level_0": "Company",
+    "level_1": "org + 1 attribute",
+    "candidates": 73,
+    "published": 71,
+    "withheld_threshold": 1,
+    "withheld_reconstruction": 1,
+    "published_pct": 97.3
+   },
+   {
+    "level_0": "BU",
+    "level_1": "org only",
+    "candidates": 8,
+    "published": 8,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   },
+   {
+    "level_0": "BU",
+    "level_1": "org + 1 attribute",
+    "candidates": 565,
+    "published": 472,
+    "withheld_threshold": 62,
+    "withheld_reconstruction": 31,
+    "published_pct": 83.5
+   },
+   {
+    "level_0": "Division",
+    "level_1": "org only",
+    "candidates": 16,
+    "published": 16,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   },
+   {
+    "level_0": "Division",
+    "level_1": "org + 1 attribute",
+    "candidates": 1071,
+    "published": 676,
+    "withheld_threshold": 228,
+    "withheld_reconstruction": 167,
+    "published_pct": 63.1
+   },
+   {
+    "level_0": "Department",
+    "level_1": "org only",
+    "candidates": 45,
+    "published": 43,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 2,
+    "published_pct": 95.6
+   },
+   {
+    "level_0": "Department",
+    "level_1": "org + 1 attribute",
+    "candidates": 2683,
+    "published": 1183,
+    "withheld_threshold": 1130,
+    "withheld_reconstruction": 370,
+    "published_pct": 44.1
+   }
+  ],
+  "by_attribute": [
+   {
+    "attr": "Location",
+    "candidates": 1766,
+    "published": 656,
+    "withheld_threshold": 913,
+    "withheld_reconstruction": 197,
+    "published_pct": 37.1
+   },
+   {
+    "attr": "Level_Band",
+    "candidates": 343,
+    "published": 182,
+    "withheld_threshold": 106,
+    "withheld_reconstruction": 55,
+    "published_pct": 53.1
+   },
+   {
+    "attr": "Gender",
+    "candidates": 190,
+    "published": 105,
+    "withheld_threshold": 35,
+    "withheld_reconstruction": 50,
+    "published_pct": 55.3
+   },
+   {
+    "attr": "Ethnic_Group",
+    "candidates": 368,
+    "published": 213,
+    "withheld_threshold": 110,
+    "withheld_reconstruction": 45,
+    "published_pct": 57.9
+   },
+   {
+    "attr": "FLSA_Status",
+    "candidates": 138,
+    "published": 86,
+    "withheld_threshold": 13,
+    "withheld_reconstruction": 39,
+    "published_pct": 62.3
+   },
+   {
+    "attr": "Hire_Source",
+    "candidates": 382,
+    "published": 241,
+    "withheld_threshold": 92,
+    "withheld_reconstruction": 49,
+    "published_pct": 63.1
+   },
+   {
+    "attr": "Last_Performance_Rating",
+    "candidates": 331,
+    "published": 221,
+    "withheld_threshold": 76,
+    "withheld_reconstruction": 34,
+    "published_pct": 66.8
+   },
+   {
+    "attr": "Market_Position",
+    "candidates": 280,
+    "published": 213,
+    "withheld_threshold": 34,
+    "withheld_reconstruction": 33,
+    "published_pct": 76.1
+   },
+   {
+    "attr": "FT/PT",
+    "candidates": 139,
+    "published": 106,
+    "withheld_threshold": 12,
+    "withheld_reconstruction": 21,
+    "published_pct": 76.3
+   },
+   {
+    "attr": "Tenure_Band",
+    "candidates": 140,
+    "published": 114,
+    "withheld_threshold": 9,
+    "withheld_reconstruction": 17,
+    "published_pct": 81.4
+   },
+   {
+    "attr": "Geo_Tier",
+    "candidates": 209,
+    "published": 173,
+    "withheld_threshold": 17,
+    "withheld_reconstruction": 19,
+    "published_pct": 82.8
+   },
+   {
+    "attr": "Market_Demand",
+    "candidates": 106,
+    "published": 92,
+    "withheld_threshold": 4,
+    "withheld_reconstruction": 10,
+    "published_pct": 86.8
+   },
+   {
+    "attr": "(none)",
+    "candidates": 70,
+    "published": 68,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 2,
+    "published_pct": 97.1
+   }
+  ]
+ },
+ "DS6": {
+  "by_level": [
+   {
+    "level_0": "Company",
+    "level_1": "org only",
+    "candidates": 1,
+    "published": 1,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   },
+   {
+    "level_0": "Company",
+    "level_1": "org + 1 attribute",
+    "candidates": 76,
+    "published": 74,
+    "withheld_threshold": 2,
+    "withheld_reconstruction": 0,
+    "published_pct": 97.4
+   },
+   {
+    "level_0": "BU",
+    "level_1": "org only",
+    "candidates": 8,
+    "published": 8,
+    "withheld_threshold": 0,
+    "withheld_reconstruction": 0,
+    "published_pct": 100.0
+   },
+   {
+    "level_0": "BU",
+    "level_1": "org + 1 attribute",
+    "candidates": 517,
+    "published": 307,
+    "withheld_threshold": 175,
+    "withheld_reconstruction": 35,
+    "published_pct": 59.4
+   },
+   {
+    "level_0": "Division",
+    "level_1": "org only",
+    "candidates": 16,
+    "published": 14,
+    "withheld_threshold": 1,
+    "withheld_reconstruction": 1,
+    "published_pct": 87.5
+   },
+   {
+    "level_0": "Division",
+    "level_1": "org + 1 attribute",
+    "candidates": 904,
+    "published": 356,
+    "withheld_threshold": 373,
+    "withheld_reconstruction": 175,
+    "published_pct": 39.4
+   },
+   {
+    "level_0": "Department",
+    "level_1": "org only",
+    "candidates": 42,
+    "published": 25,
+    "withheld_threshold": 8,
+    "withheld_reconstruction": 9,
+    "published_pct": 59.5
+   },
+   {
+    "level_0": "Department",
+    "level_1": "org + 1 attribute",
+    "candidates": 1892,
+    "published": 487,
+    "withheld_threshold": 1104,
+    "withheld_reconstruction": 301,
+    "published_pct": 25.7
+   }
+  ],
+  "by_attribute": [
+   {
+    "attr": "Location",
+    "candidates": 1109,
+    "published": 261,
+    "withheld_threshold": 749,
+    "withheld_reconstruction": 99,
+    "published_pct": 23.5
+   },
+   {
+    "attr": "Level_Band",
+    "candidates": 275,
+    "published": 96,
+    "withheld_threshold": 127,
+    "withheld_reconstruction": 52,
+    "published_pct": 34.9
+   },
+   {
+    "attr": "FT/PT",
+    "candidates": 127,
+    "published": 47,
+    "withheld_threshold": 40,
+    "withheld_reconstruction": 40,
+    "published_pct": 37.0
+   },
+   {
+    "attr": "Last_Performance_Rating",
+    "candidates": 221,
+    "published": 82,
+    "withheld_threshold": 94,
+    "withheld_reconstruction": 45,
+    "published_pct": 37.1
+   },
+   {
+    "attr": "Ethnic_Group",
+    "candidates": 274,
+    "published": 106,
+    "withheld_threshold": 134,
+    "withheld_reconstruction": 34,
+    "published_pct": 38.7
+   },
+   {
+    "attr": "Gender",
+    "candidates": 167,
+    "published": 67,
+    "withheld_threshold": 57,
+    "withheld_reconstruction": 43,
+    "published_pct": 40.1
+   },
+   {
+    "attr": "Tenure_Band",
+    "candidates": 289,
+    "published": 117,
+    "withheld_threshold": 126,
+    "withheld_reconstruction": 46,
+    "published_pct": 40.5
+   },
+   {
+    "attr": "Hire_Source",
+    "candidates": 289,
+    "published": 126,
+    "withheld_threshold": 127,
+    "withheld_reconstruction": 36,
+    "published_pct": 43.6
+   },
+   {
+    "attr": "Geo_Tier",
+    "candidates": 185,
+    "published": 86,
+    "withheld_threshold": 59,
+    "withheld_reconstruction": 40,
+    "published_pct": 46.5
+   },
+   {
+    "attr": "Market_Position",
+    "candidates": 237,
+    "published": 117,
+    "withheld_threshold": 95,
+    "withheld_reconstruction": 25,
+    "published_pct": 49.4
+   },
+   {
+    "attr": "FLSA_Status",
+    "candidates": 119,
+    "published": 59,
+    "withheld_threshold": 29,
+    "withheld_reconstruction": 31,
+    "published_pct": 49.6
+   },
+   {
+    "attr": "Market_Demand",
+    "candidates": 97,
+    "published": 60,
+    "withheld_threshold": 17,
+    "withheld_reconstruction": 20,
+    "published_pct": 61.9
+   },
+   {
+    "attr": "(none)",
+    "candidates": 67,
+    "published": 48,
+    "withheld_threshold": 9,
+    "withheld_reconstruction": 10,
+    "published_pct": 71.6
+   }
+  ]
+ }
+}

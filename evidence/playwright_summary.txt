@@ -1,0 +1,2 @@
+{"wallLoadMs":1073,"dataLoadMs":710,"filterRecalcs":9,"medianMs":39.3,"maxMs":59.1,"externalRequests":[]}
+  1 passed (7.2s)
