@@ -1,0 +1,122 @@
+{
+ "survey": "DS6",
+ "measure": "Manager_Relationship",
+ "source": "evidence/interval/ds6_Manager_Relationship_30_30.jsonl",
+ "time_limit_sec_per_check": 60.0,
+ "wall_seconds": 241.3,
+ "summary": {
+  "elevated": {
+   "tested": 1,
+   "verdicts": {
+    "FAIL": 1,
+    "PASS_INTEGER": 0,
+    "UNRESOLVED": 0
+   }
+  },
+  "provisional_sample": {
+   "tested": 4,
+   "verdicts": {
+    "FAIL": 1,
+    "PASS_INTEGER": 1,
+    "UNRESOLVED": 2
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "ind:972",
+   "lp_status": "ELEVATED",
+   "lp_candidates": [
+    2,
+    3
+   ],
+   "checks": {
+    "2": "INFEASIBLE"
+   },
+   "values_proven_attainable": 1,
+   "any_unresolved": false,
+   "verdict": "FAIL",
+   "sec": 1.6
+  },
+  {
+   "id": "ind:671",
+   "lp_status": "PROVISIONAL_PASS",
+   "lp_candidates": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "checks": {
+    "1": "INFEASIBLE",
+    "3": "UNRESOLVED",
+    "4": "INFEASIBLE"
+   },
+   "values_proven_attainable": 1,
+   "any_unresolved": true,
+   "verdict": "UNRESOLVED",
+   "sec": 63.6
+  },
+  {
+   "id": "ind:650",
+   "lp_status": "PROVISIONAL_PASS",
+   "lp_candidates": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "checks": {
+    "1": "INFEASIBLE",
+    "2": "INFEASIBLE",
+    "4": "INFEASIBLE"
+   },
+   "values_proven_attainable": 1,
+   "any_unresolved": false,
+   "verdict": "FAIL",
+   "sec": 3.5
+  },
+  {
+   "id": "ind:1022",
+   "lp_status": "PROVISIONAL_PASS",
+   "lp_candidates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checks": {
+    "1": "UNRESOLVED",
+    "3": "UNRESOLVED",
+    "4": "UNRESOLVED",
+    "5": "UNRESOLVED"
+   },
+   "values_proven_attainable": 1,
+   "any_unresolved": true,
+   "verdict": "UNRESOLVED",
+   "sec": 240.5
+  },
+  {
+   "id": "ind:1046",
+   "lp_status": "PROVISIONAL_PASS",
+   "lp_candidates": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checks": {
+    "2": "UNRESOLVED",
+    "3": "UNRESOLVED",
+    "4": "FEASIBLE",
+    "5": "UNRESOLVED"
+   },
+   "values_proven_attainable": 2,
+   "any_unresolved": true,
+   "verdict": "PASS_INTEGER",
+   "sec": 225.5
+  }
+ ]
+}
