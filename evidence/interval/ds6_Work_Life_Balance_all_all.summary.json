@@ -1,0 +1,46 @@
+{
+ "survey": "DS6",
+ "measure": "Work_Life_Balance",
+ "scale": [
+  1,
+  5
+ ],
+ "respondents": 1601,
+ "published_cells": 1272,
+ "withheld_cells": 2184,
+ "cells_selected": "all",
+ "individuals_selected": "all",
+ "selection": null,
+ "workers": 4,
+ "wall_seconds_this_run": 234.7,
+ "targets": 3785,
+ "throughput_targets_per_min_this_run": 967.8,
+ "tolerance": 1e-06,
+ "summary": {
+  "withheld_cell": {
+   "tested": 2184,
+   "status_counts": {
+    "PASS_LP": 1632,
+    "FAIL": 552
+   },
+   "min_width": 0.006176470589238647,
+   "median_width": 2.2994666667389323,
+   "cell_threshold": 1.0,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_half_threshold": 692
+  },
+  "individual": {
+   "tested": 1601,
+   "status_counts": {
+    "PROVISIONAL_PASS": 1535,
+    "FAIL": 38,
+    "ELEVATED": 28
+   },
+   "min_width": 0.039999999997450075,
+   "median_width": 4.0,
+   "cell_threshold": 1.0,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_half_threshold": 325
+  }
+ }
+}

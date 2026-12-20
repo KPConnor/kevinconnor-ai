@@ -1,0 +1,161 @@
+{
+ "survey": "DS6",
+ "measure": "Manager_Relationship",
+ "source": "evidence/interval/ds6_Manager_Relationship_all_all_dp1_noattrDepartment.jsonl",
+ "time_limit_sec_per_check": 45.0,
+ "wall_seconds": 182.2,
+ "summary": {
+  "elevated": {
+   "tested": 1,
+   "verdicts": {
+    "FAIL": 1,
+    "PASS_INTEGER": 0,
+    "UNRESOLVED": 0
+   }
+  },
+  "provisional_sample": {
+   "tested": 7,
+   "verdicts": {
+    "FAIL": 0,
+    "PASS_INTEGER": 0,
+    "UNRESOLVED": 7
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "ind:185",
+   "lp_status": "ELEVATED",
+   "lp_candidates": [
+    1,
+    2
+   ],
+   "checks": {
+    "2": "INFEASIBLE"
+   },
+   "values_proven_attainable": 1,
+   "any_unresolved": false,
+   "verdict": "FAIL",
+   "sec": 0.8
+  },
+  {
+   "id": "ind:1592",
+   "lp_status": "PROVISIONAL_PASS",
+   "lp_candidates": [
+    1,
+    2,
+    3
+   ],
+   "checks": {
+    "2": "UNRESOLVED",
+    "3": "UNRESOLVED"
+   },
+   "values_proven_attainable": 1,
+   "any_unresolved": true,
+   "verdict": "UNRESOLVED",
+   "sec": 90.1
+  },
+  {
+   "id": "ind:1505",
+   "lp_status": "PROVISIONAL_PASS",
+   "lp_candidates": [
+    1,
+    2,
+    3
+   ],
+   "checks": {
+    "1": "UNRESOLVED",
+    "3": "UNRESOLVED"
+   },
+   "values_proven_attainable": 1,
+   "any_unresolved": true,
+   "verdict": "UNRESOLVED",
+   "sec": 90.3
+  },
+  {
+   "id": "ind:10",
+   "lp_status": "PROVISIONAL_PASS",
+   "lp_candidates": [
+    1,
+    2,
+    3
+   ],
+   "checks": {
+    "2": "UNRESOLVED",
+    "3": "UNRESOLVED"
+   },
+   "values_proven_attainable": 1,
+   "any_unresolved": true,
+   "verdict": "UNRESOLVED",
+   "sec": 90.3
+  },
+  {
+   "id": "ind:1539",
+   "lp_status": "PROVISIONAL_PASS",
+   "lp_candidates": [
+    1,
+    2,
+    3
+   ],
+   "checks": {
+    "2": "UNRESOLVED",
+    "3": "UNRESOLVED"
+   },
+   "values_proven_attainable": 1,
+   "any_unresolved": true,
+   "verdict": "UNRESOLVED",
+   "sec": 90.3
+  },
+  {
+   "id": "ind:1475",
+   "lp_status": "PROVISIONAL_PASS",
+   "lp_candidates": [
+    1,
+    2,
+    3
+   ],
+   "checks": {
+    "1": "UNRESOLVED",
+    "3": "UNRESOLVED"
+   },
+   "values_proven_attainable": 1,
+   "any_unresolved": true,
+   "verdict": "UNRESOLVED",
+   "sec": 90.1
+  },
+  {
+   "id": "ind:1508",
+   "lp_status": "PROVISIONAL_PASS",
+   "lp_candidates": [
+    1,
+    2,
+    3
+   ],
+   "checks": {
+    "2": "UNRESOLVED",
+    "3": "UNRESOLVED"
+   },
+   "values_proven_attainable": 1,
+   "any_unresolved": true,
+   "verdict": "UNRESOLVED",
+   "sec": 90.1
+  },
+  {
+   "id": "ind:143",
+   "lp_status": "PROVISIONAL_PASS",
+   "lp_candidates": [
+    1,
+    2,
+    3
+   ],
+   "checks": {
+    "2": "UNRESOLVED",
+    "3": "UNRESOLVED"
+   },
+   "values_proven_attainable": 1,
+   "any_unresolved": true,
+   "verdict": "UNRESOLVED",
+   "sec": 90.1
+  }
+ ]
+}

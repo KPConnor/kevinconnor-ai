@@ -1,2 +1,5 @@
 node_modules/
 dist/
+evidence/interval/*.jsonl
+evidence/interval/invalid_double_rounding/*.jsonl
+__pycache__/

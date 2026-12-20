@@ -1,0 +1,46 @@
+{
+ "survey": "DS6",
+ "measure": "Likelihood_to_Recommend_Company",
+ "scale": [
+  0,
+  10
+ ],
+ "respondents": 1601,
+ "published_cells": 1272,
+ "withheld_cells": 2184,
+ "cells_selected": "all",
+ "individuals_selected": "all",
+ "selection": null,
+ "workers": 4,
+ "wall_seconds_this_run": 317.6,
+ "targets": 3785,
+ "throughput_targets_per_min_this_run": 715.1,
+ "tolerance": 1e-06,
+ "summary": {
+  "withheld_cell": {
+   "tested": 2184,
+   "status_counts": {
+    "PASS_LP": 1620,
+    "FAIL": 564
+   },
+   "min_width": 0.0320693419578264,
+   "median_width": 5.205714278577568,
+   "cell_threshold": 2.5,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_half_threshold": 669
+  },
+  "individual": {
+   "tested": 1601,
+   "status_counts": {
+    "PROVISIONAL_PASS": 1591,
+    "ELEVATED": 7,
+    "FAIL": 3
+   },
+   "min_width": 0.6432899901868137,
+   "median_width": 10.0,
+   "cell_threshold": 2.5,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_half_threshold": 239
+  }
+ }
+}

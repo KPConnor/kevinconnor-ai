@@ -68,9 +68,29 @@ def load(frozen, survey, measure):
     lv = os.environ.get('KPC_EXP_LEVELS')
     if lv:
         keep = set(lv.split(',')); wh = wh + [c for c in pub if c['org_level'] not in keep]; pub = [c for c in pub if c['org_level'] in keep]
+    #   KPC_EXP_NOATTR=Department,Division   at these levels publish org totals only (attribute cells treated as withheld)
+    #   KPC_EXP_NOATTRORGS=<path>             one org name per line: publish only totals for these orgs (targeted option)
+    na = os.environ.get('KPC_EXP_NOATTR')
+    if na:
+        lvls = set(na.split(',')); drop = [c for c in pub if c['org_level'] in lvls and c['attr'] is not None]
+        wh = wh + drop; pub = [c for c in pub if not (c['org_level'] in lvls and c['attr'] is not None)]
+    nao = os.environ.get('KPC_EXP_NOATTRORGS')
+    if nao:
+        orgs = set(pathlib.Path(nao).read_text().split('\n')) - {''}
+        drop = [c for c in pub if c['org'] in orgs and c['attr'] is not None]
+        wh = wh + drop; pub = [c for c in pub if not (c['org'] in orgs and c['attr'] is not None)]
     dp = int(os.environ.get('KPC_EXP_DP', '2'))
     if dp != 2:
-        pk = {k: {**v, 'mean': {m: round(x, dp) for m, x in v['mean'].items()}} for k, v in pk.items()}
+        # Re-round from the unrounded source means (rounding the shipped 2-dp values again would double-round and
+        # produce constraints the true data violates; found 2026-12-20 by the truth-feasibility control below).
+        pk = dict(pk)
+        for c in pub:
+            k = key(c); pk[k] = {**pk[k], 'mean': {m: round(float(d.loc[c['idx'], m].mean()), dp) for m in measures}}
+    # Control: the true answers must satisfy every published constraint, or the model is wrong.
+    x = d[measure].to_numpy(float)
+    for c in pub:
+        n = len(c['idx']); tsum = float(x[c['idx']].sum()); msum = pk[key(c)]['mean'][measure] * n
+        assert abs(tsum - msum) <= 0.5 * 10 ** -dp * n + 1e-9, f'model error: true data violates published cell {key(c)}'
     return d, pub, wh, pk, key
 
 def select_risk(N, pub, wh):
@@ -116,7 +136,12 @@ def bounds(idx):
     for sense in (hs.ObjSense.kMinimize, hs.ObjSense.kMaximize):
         h.changeObjectiveSense(sense); h.run()
         st = h.getModelStatus()
-        if st != hs.HighsModelStatus.kOptimal: return None, str(st)
+        if st != hs.HighsModelStatus.kOptimal:
+            # Fallback: cold restart with presolve and dual simplex, then restore fast settings. Same model, same constraints.
+            h.clearSolver(); h.setOptionValue('presolve', 'on'); h.setOptionValue('simplex_strategy', 1); h.run()
+            st = h.getModelStatus(); h.setOptionValue('presolve', 'off'); h.setOptionValue('simplex_strategy', 4)
+            if st != hs.HighsModelStatus.kOptimal: return None, str(st)
+            G['fallbacks'] = G.get('fallbacks', 0) + 1
         out.append(h.getInfo().objective_function_value)
     return out, None
 
@@ -156,17 +181,23 @@ if __name__ == '__main__':
     sel_meta = None
     if nind == 'all': ind = list(range(N))
     elif nind == 'risk': ind, sel_meta = select_risk(N, pub, wh)
+    elif nind.startswith('risk:'):
+        ind, sel_meta = select_risk(N, pub, wh); k = int(nind.split(':')[1]); ind = ind[:k]
+        sel_meta = {**sel_meta, 'truncated_to_top_risk': k, 'final': len(ind)}
     elif nind == 'none': ind = []
     else: ind = random.Random(20261219).sample(range(N), int(nind))
     jobs += [(f'ind:{i}', 'individual', [i], None) for i in ind]
     import os
-    tag = f'{survey.lower()}_{measure}_{ncell}_{nind}' + ''.join(f'_{k[8:].lower()}{v.replace(",", "-")}' for k, v in sorted(os.environ.items()) if k.startswith('KPC_EXP_'))
+    tag = f'{survey.lower()}_{measure}_{ncell}_{nind.replace(":", "")}' + ''.join(f'_{k[8:].lower()}{pathlib.Path(v).stem.replace(",", "-")}' for k, v in sorted(os.environ.items()) if k.startswith('KPC_EXP_'))
     outdir = ROOT / 'evidence/interval'; outdir.mkdir(parents=True, exist_ok=True)
     jl = outdir / f'{tag}.jsonl'
     done = {}
     if jl.exists():
         for line in jl.read_text().splitlines():
-            r = json.loads(line); done[r['id']] = r
+            try: r = json.loads(line)
+            except json.JSONDecodeError: continue          # partial last line after an interrupted slice
+            if r.get('status') == 'SOLVER_ERROR': continue   # retried on the next run with the fallback solver
+            done[r['id']] = r
     todo = [j for j in jobs if j[0] not in done]
     print(f'{tag}: {len(jobs)} targets, {len(done)} already done, {len(todo)} to run', flush=True)
     t0 = time.time()

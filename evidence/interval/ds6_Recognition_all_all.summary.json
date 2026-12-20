@@ -1,0 +1,46 @@
+{
+ "survey": "DS6",
+ "measure": "Recognition",
+ "scale": [
+  1,
+  5
+ ],
+ "respondents": 1601,
+ "published_cells": 1272,
+ "withheld_cells": 2184,
+ "cells_selected": "all",
+ "individuals_selected": "all",
+ "selection": null,
+ "workers": 4,
+ "wall_seconds_this_run": 248.2,
+ "targets": 3785,
+ "throughput_targets_per_min_this_run": 915.0,
+ "tolerance": 1e-06,
+ "summary": {
+  "withheld_cell": {
+   "tested": 2184,
+   "status_counts": {
+    "PASS_LP": 1681,
+    "FAIL": 503
+   },
+   "min_width": 0.016300683404042005,
+   "median_width": 2.5025,
+   "cell_threshold": 1.0,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_half_threshold": 598
+  },
+  "individual": {
+   "tested": 1601,
+   "status_counts": {
+    "PROVISIONAL_PASS": 1554,
+    "ELEVATED": 29,
+    "FAIL": 18
+   },
+   "min_width": 0.024999999992986188,
+   "median_width": 4.0,
+   "cell_threshold": 1.0,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_half_threshold": 436
+  }
+ }
+}

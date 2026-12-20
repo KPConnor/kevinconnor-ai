@@ -1,0 +1,41 @@
+{
+ "survey": "DS4",
+ "measure": "Job_Satisfaction",
+ "scale": [
+  1,
+  5
+ ],
+ "respondents": 31377,
+ "published_cells": 4448,
+ "withheld_cells": 767,
+ "cells_selected": "none",
+ "individuals_selected": "risk:1000",
+ "selection": {
+  "high_risk": 13284,
+  "random_supplement": 2000,
+  "overlap": 0,
+  "final": 1000,
+  "cap": 8000,
+  "cap_exceeded_by_high_risk_alone": true,
+  "rule": "members of any withheld cell or any published cell with n<=9; plus 2000 seeded random others",
+  "truncated_to_top_risk": 1000
+ },
+ "workers": 4,
+ "wall_seconds_this_run": 124.8,
+ "targets": 1000,
+ "throughput_targets_per_min_this_run": 480.8,
+ "tolerance": 1e-06,
+ "summary": {
+  "individual": {
+   "tested": 1000,
+   "status_counts": {
+    "PROVISIONAL_PASS": 1000
+   },
+   "min_width": 2.0299999999999976,
+   "median_width": 4.0,
+   "cell_threshold": 1.0,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_half_threshold": 110
+  }
+ }
+}

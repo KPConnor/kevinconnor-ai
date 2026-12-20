@@ -1,0 +1,46 @@
+{
+ "survey": "DS6",
+ "measure": "Pay_Benefits",
+ "scale": [
+  1,
+  5
+ ],
+ "respondents": 1601,
+ "published_cells": 1272,
+ "withheld_cells": 2184,
+ "cells_selected": "all",
+ "individuals_selected": "all",
+ "selection": null,
+ "workers": 4,
+ "wall_seconds_this_run": 5.5,
+ "targets": 3785,
+ "throughput_targets_per_min_this_run": 2002.8,
+ "tolerance": 1e-06,
+ "summary": {
+  "withheld_cell": {
+   "tested": 2184,
+   "status_counts": {
+    "PASS_LP": 1656,
+    "FAIL": 528
+   },
+   "min_width": 0.010294117647118739,
+   "median_width": 2.3629109312682157,
+   "cell_threshold": 1.0,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_half_threshold": 668
+  },
+  "individual": {
+   "tested": 1601,
+   "status_counts": {
+    "PROVISIONAL_PASS": 1535,
+    "ELEVATED": 40,
+    "FAIL": 26
+   },
+   "min_width": 0.03999999999976467,
+   "median_width": 4.0,
+   "cell_threshold": 1.0,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_half_threshold": 274
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "survey": "DS5",
+ "measure": "Onboarding_Experience",
+ "scale": [
+  1,
+  5
+ ],
+ "respondents": 5052,
+ "published_cells": 2470,
+ "withheld_cells": 1992,
+ "cells_selected": "all",
+ "individuals_selected": "all",
+ "selection": null,
+ "workers": 4,
+ "wall_seconds_this_run": 6.1,
+ "targets": 7044,
+ "throughput_targets_per_min_this_run": 48.9,
+ "tolerance": 1e-06,
+ "summary": {
+  "withheld_cell": {
+   "tested": 1992,
+   "status_counts": {
+    "PASS_LP": 1429,
+    "FAIL": 563
+   },
+   "min_width": 0.01059639389976974,
+   "median_width": 1.8937878786246574,
+   "cell_threshold": 1.0,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_half_threshold": 885
+  },
+  "individual": {
+   "tested": 5052,
+   "status_counts": {
+    "PROVISIONAL_PASS": 4972,
+    "ELEVATED": 57,
+    "FAIL": 23
+   },
+   "min_width": 0.29499999713694436,
+   "median_width": 4.0,
+   "cell_threshold": 1.0,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_half_threshold": 1218
+  }
+ }
+}

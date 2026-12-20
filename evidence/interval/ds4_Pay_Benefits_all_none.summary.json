@@ -1,0 +1,33 @@
+{
+ "survey": "DS4",
+ "measure": "Pay_Benefits",
+ "scale": [
+  1,
+  5
+ ],
+ "respondents": 31377,
+ "published_cells": 4448,
+ "withheld_cells": 767,
+ "cells_selected": "all",
+ "individuals_selected": "none",
+ "selection": null,
+ "workers": 4,
+ "wall_seconds_this_run": 37.2,
+ "targets": 767,
+ "throughput_targets_per_min_this_run": 1.6,
+ "tolerance": 1e-06,
+ "summary": {
+  "withheld_cell": {
+   "tested": 767,
+   "status_counts": {
+    "PASS_LP": 541,
+    "FAIL": 226
+   },
+   "min_width": 0.006021505373361435,
+   "median_width": 2.6833333333179383,
+   "cell_threshold": 1.0,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_half_threshold": 268
+  }
+ }
+}

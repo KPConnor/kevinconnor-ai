@@ -1,0 +1,45 @@
+{
+ "survey": "DS5",
+ "measure": "Manager_Support_First90Days",
+ "scale": [
+  1,
+  5
+ ],
+ "respondents": 5052,
+ "published_cells": 1287,
+ "withheld_cells": 3175,
+ "cells_selected": "all",
+ "individuals_selected": "all",
+ "selection": null,
+ "workers": 4,
+ "wall_seconds_this_run": 58.1,
+ "targets": 8227,
+ "throughput_targets_per_min_this_run": 5555.4,
+ "tolerance": 1e-06,
+ "summary": {
+  "withheld_cell": {
+   "tested": 3175,
+   "status_counts": {
+    "PASS_LP": 2755,
+    "FAIL": 420
+   },
+   "min_width": 0.006785714285717059,
+   "median_width": 3.008076923219664,
+   "cell_threshold": 1.0,
+   "min_one_sided_margin": -2.3105961588498758e-11,
+   "one_sided_margin_lt_half_threshold": 763
+  },
+  "individual": {
+   "tested": 5052,
+   "status_counts": {
+    "PROVISIONAL_PASS": 5045,
+    "ELEVATED": 7
+   },
+   "min_width": 1.3749999999999183,
+   "median_width": 4.0,
+   "cell_threshold": 1.0,
+   "min_one_sided_margin": 0.0,
+   "one_sided_margin_lt_half_threshold": 1064
+  }
+ }
+}
