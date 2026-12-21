@@ -3,6 +3,7 @@
 // Suppressed and other non-valid results are written as text, never as numbers.
 import type { MetricResult } from '../engine/metrics';
 import { STATE_LABEL } from '../ui/format';
+import writeXlsxFile from 'write-excel-file/browser';
 
 export type Fmt = 'count' | 'pct' | 'ratio' | 'mean' | 'currency' | 'pp' | 'text';
 export interface Column { key: string; label: string; fmt: Fmt; width?: number }
@@ -99,9 +100,9 @@ export function workbookSheets(scope: Scope, tables: ReportTable[], definitions:
 
 export const fileName = (view: string) => `KPC_${view.replace(/[^A-Za-z0-9]+/g, '_').replace(/_+$/, '')}_v9.3.1.xlsx`;
 
-/** Builds and downloads the workbook in the browser (no network). Loaded on demand so the main bundle stays lean. */
+/** Builds and downloads the workbook in the browser (no network). Bundled statically (about 20 KB gzipped) so the
+ *  single-file desktop copy works without a second script file. */
 export async function downloadWorkbook(scope: Scope, tables: ReportTable[], definitions: [string, string][]) {
-  const { default: writeXlsxFile } = await import('write-excel-file/browser');
   const blob: Blob = await (writeXlsxFile as any)(workbookSheets(scope, tables, definitions)).toBlob();
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName(scope.view);
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
