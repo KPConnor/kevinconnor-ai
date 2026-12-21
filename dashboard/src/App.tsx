@@ -1,138 +1,117 @@
-// Technical proof of concept (not the final UI): shared engine, filters, drill-down, chart-to-filter,
-// survey panel computed from synthetic survey rows with the 5+ display threshold (OD-09). Visual design comes from the approved renders later.
-import { useEffect, useMemo, useRef, useState } from 'react';
-import * as echarts from 'echarts/core';
-import { BarChart } from 'echarts/charts';
-import { GridComponent, TooltipComponent } from 'echarts/components';
-import { CanvasRenderer } from 'echarts/renderers';
+// KPC Workforce Intelligence: app shell (header, view tabs, filter sidebar, URL-hash state, once-per-load survey notice).
+// Only the Executive Overview is built at this checkpoint; the other three tabs keep filters and say so.
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { parseTable, type Table } from './engine/data';
-import { applyFilters, type Filters } from './engine/filters';
-import { evaluate, type MetricResult } from './engine/metrics';
-import { parseSurvey, evaluateSurvey, formatSurveyMean, OnceNotice, INSUFFICIENT_TITLE, INSUFFICIENT_MESSAGE, type RawSurvey, type SurveyTable, type SurveyMetric } from './engine/survey';
-echarts.use([BarChart, GridComponent, TooltipComponent, CanvasRenderer]);
+import { applyFilters, FilterError, type Filters } from './engine/filters';
+import { parseSurvey, OnceNotice, INSUFFICIENT_TITLE, INSUFFICIENT_MESSAGE, type RawSurvey, type SurveyTable } from './engine/survey';
+import { parseHash, toHash, VIEWS, VIEW_NAMES, type AppState, type ViewId } from './state/url';
+import { ATTR_GROUPS, ORG_FIELDS, FilterSidebar, OrgBreadcrumb, FilterChips } from './ui/filters';
+import { Dialog } from './ui/components';
+import { Overview } from './views/Overview';
 
 declare global { interface Window { __perf: { loadMs?: number; filterMs: number[] } } }
 window.__perf = { filterMs: [] };
 
-const FILTER_FIELDS = ['Gender', 'Ethnic_Group', 'Level_Band', 'Tenure_Band', 'Last_Performance_Rating', 'Market_Position'];
+/** Filters the Executive Overview uses. Others in the URL are shown as "not applicable", never silently applied or dropped. */
+const OVERVIEW_FIELDS = new Set<string>([...ORG_FIELDS, ...ATTR_GROUPS.flatMap(([, f]) => f)]);
 
-function labels(t: Table, f: string): string[] {
-  const c = t.columns[f];
-  if (c.type === 'cat') return [...c.dict].sort();
-  if (c.type === 'num') return [...new Set(Array.from(c.values).filter((v) => !Number.isNaN(v)))].sort((a, b) => a - b).map(String);
-  return ['Yes', 'No'];
+function useHashState(): [AppState, (s: AppState) => void] {
+  const [s, setS] = useState(() => parseHash(location.hash));
+  useEffect(() => { const h = () => setS(parseHash(location.hash)); addEventListener('hashchange', h); return () => removeEventListener('hashchange', h); }, []);
+  // update state synchronously (controlled inputs must not flicker), then the URL; hashchange re-parses the same state
+  const set = useCallback((n: AppState) => { setS(n); const h = toHash(n); if (h !== location.hash) location.hash = h; }, []);
+  return [s, set];
 }
-const fmt = (r: MetricResult, unit: string) =>
-  r.state === 'valid' || r.state === 'zero' ? (unit === 'pct' ? `${r.value!.toFixed(1)}%` : r.value!.toLocaleString())
-  : ({ no_data: 'No data', undefined: 'Not calculable', not_applicable: 'N/A', suppressed: 'Protected', invalid: 'Invalid', unsupported: 'Unsupported' } as Record<string, string>)[r.state];
 
 export default function App() {
   const [t, setT] = useState<Table | null>(null);
-  const [sv, setSv] = useState<SurveyTable[] | null>(null);
-  const notice = useRef(new OnceNotice());
-  const [f, setF] = useState<Filters>({});
-  const [popup, setPopup] = useState(false);
-  const chartEl = useRef<HTMLDivElement>(null);
+  const [ds4, setDs4] = useState<SurveyTable | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [state, setState] = useHashState();
+  const [sidebar, setSidebar] = useState(() => matchMedia('(min-width: 1024px)').matches);
+  const [about, setAbout] = useState(false);
+  const [notice, setNotice] = useState(false);
+  const once = useRef(new OnceNotice());
 
   useEffect(() => {
     const t0 = performance.now();
-    Promise.all(['hr', 'survey_rows_ds4', 'survey_rows_ds5', 'survey_rows_ds6'].map((n) => fetch(`data/${n}.json`).then((r) => r.json())))
-      .then(([hr, ...s]) => {
-        const ht = parseTable(hr); setT(ht); setSv((s as RawSurvey[]).map((r) => parseSurvey(r, ht, hr.build)));
-        window.__perf.loadMs = performance.now() - t0;
-      });
+    Promise.all(['hr', 'survey_rows_ds4'].map((n) => fetch(`data/${n}.json`).then((r) => { if (!r.ok) throw new Error(`${n}: HTTP ${r.status}`); return r.json(); })))
+      .then(([hr, s4]) => { const ht = parseTable(hr); setDs4(parseSurvey(s4 as RawSurvey, ht, hr.build)); setT(ht); window.__perf.loadMs = performance.now() - t0; })
+      .catch((e) => setErr(String(e)));
   }, []);
 
-  const view = useMemo(() => {
-    if (!t || !sv) return null;
-    const t0 = performance.now();
-    const k = ['WF-HC', 'WF-SEP', 'WF-TO', 'WF-REG', 'MG-FLAG', 'MG-RPT'].map((id) => [id, evaluate(t, id, f)] as const);
-    // department turnover for the bar chart, within current filters except the department itself
-    const base = { ...f }; delete base.Dept_Name;
-    const mask = applyFilters(t, base); const dc = t.columns['Dept_Name']; const depts = new Set<string>();
-    if (dc.type === 'cat') for (let i = 0; i < t.rows; i++) if (mask[i] && dc.values[i] >= 0) depts.add(dc.dict[dc.values[i]]);
-    const bars = [...depts].map((d) => [d, evaluate(t, 'WF-TO', { ...base, Dept_Name: [d] })] as const)
-      .filter(([, r]) => r.state === 'valid' || r.state === 'zero').sort((a, b) => b[1].value! - a[1].value!).slice(0, 15);
-    const hrMask = applyFilters(t, f);   // one workforce filter pass shared by every survey metric
-    const panel: [string, number, SurveyMetric, string | null][] = [
-      ['DS4 Intent to stay (mean, 1–5)', 0, 'mean', 'Intent_to_Stay_12mo'], ['DS4 Engagement (mean, 1–5)', 0, 'mean', 'Engagement_Score'],
-      ['DS4 Low intent to stay (answered 1–2)', 0, 'lit_n', null], ['DS4 Low intent to stay %', 0, 'lit_pct', null],
-      ['DS5 First-year intent to stay (mean)', 1, 'mean', 'First_Year_Intent_to_Stay'], ['DS6 Manager relationship (exit, mean)', 2, 'mean', 'Manager_Relationship']];
-    const survey = panel.map(([label, i, m, meas]) => [label, m, evaluateSurvey(t, sv[i], m, meas, f, hrMask)] as const);
-    window.__perf.filterMs.push(performance.now() - t0);
-    return { k, bars, survey };
-  }, [t, sv, f]);
+  // Split URL filters: applied (valid and used by this view), not applicable here, invalid (unknown field/value).
+  const split = useMemo(() => {
+    const applied: Filters = {}; const invalid = new Set<string>();
+    if (!t) return { applied, invalid };
+    for (const [k, v] of Object.entries(state.filters)) {
+      if (!v?.length) continue;
+      try { applyFilters(t, { [k]: v }); } catch (e) { if (e instanceof FilterError) { invalid.add(k); continue; } throw e; }
+      if (OVERVIEW_FIELDS.has(k)) applied[k] = v;
+    }
+    return { applied, invalid };
+  }, [t, state.filters]);
 
-  const blocked = !!view?.survey.some(([, , r]) => r.state === 'suppressed');
-  useEffect(() => { if (notice.current.shouldShow(blocked)) setPopup(true); }, [blocked]);
+  const valid = useMemo(() => Object.fromEntries(Object.entries(state.filters).filter(([k]) => !split.invalid.has(k))), [state.filters, split]);
+  const setFilters = useCallback((f: Filters) => setState({ ...state, filters: f }), [state, setState]);
+  const go = useCallback((v: ViewId) => setState({ ...state, view: v }), [state, setState]);
+  const onSurveyState = useCallback((s: boolean) => { if (once.current.shouldShow(s)) setNotice(true); }, []);
 
-  useEffect(() => {
-    if (!chartEl.current || !view) return;
-    const ch = echarts.getInstanceByDom(chartEl.current) ?? echarts.init(chartEl.current);
-    ch.setOption({ grid: { left: 220, right: 20, top: 10, bottom: 20 }, tooltip: {},
-      xAxis: { type: 'value', name: '%' }, yAxis: { type: 'category', inverse: true, data: view.bars.map(([d]) => d) },
-      series: [{ type: 'bar', data: view.bars.map(([, r]) => +r.value!.toFixed(1)) }] }, true);
-    ch.off('click'); ch.on('click', (p) => setF((o) => ({ ...o, Dept_Name: [String(p.name)] })));
-  }, [view]);
+  if (err) return <p role="alert" className="p-6 text-sm">Couldn't load the data: {err}</p>;
+  if (!t || !ds4) return <p className="p-6 text-sm text-muted" aria-live="polite">Loading synthetic workforce data…</p>;
 
-  if (!t || !view) return <p className="p-6">Loading…</p>;
-  const set = (k: string, v: string) => setF((o) => {
-    const n = { ...o };
-    if (!v) delete n[k]; else n[k] = [isNaN(Number(v)) || k.endsWith('_Name') ? v : Number(v)];
-    if (k === 'BU_Name') { delete n.Division_Name; delete n.Dept_Name; }
-    if (k === 'Division_Name') delete n.Dept_Name;
-    return n;
-  });
-  const orgOptions = (field: string, parent?: string) => {
-    const m = applyFilters(t, parent && f[parent] ? { [parent]: f[parent] } : {}); const c = t.columns[field]; const s = new Set<string>();
-    if (c.type === 'cat') for (let i = 0; i < t.rows; i++) if (m[i] && c.values[i] >= 0) s.add(c.dict[c.values[i]]);
-    return [...s].sort();
-  };
-  const units: Record<string, string> = { 'WF-TO': 'pct', 'WF-REG': 'pct', 'MG-RPT': 'pct' };
-  const names: Record<string, string> = { 'WF-HC': 'Headcount', 'WF-SEP': 'Separations', 'WF-TO': 'Turnover', 'WF-REG': 'Regrettable (of voluntary)', 'MG-FLAG': 'Flagged managers', 'MG-RPT': 'Reporting to flagged mgr' };
   return (
-    <div className="p-6 font-sans text-slate-800 max-w-6xl mx-auto">
-      <h1 className="text-xl font-semibold">KPC Workforce Intelligence: technical proof of concept</h1>
-      <p className="text-sm text-slate-500 mb-4">Synthetic data (KPC v9.3.1). Not the final design.</p>
-      <div className="flex flex-wrap gap-2 mb-4 text-sm">
-        {([['BU_Name', undefined], ['Division_Name', 'BU_Name'], ['Dept_Name', 'Division_Name']] as const).map(([k, p]) => (
-          <select key={k} aria-label={k} className="border rounded p-1" value={String(f[k]?.[0] ?? '')} onChange={(e) => set(k, e.target.value)}>
-            <option value="">All {k.replace('_Name', '')}</option>{orgOptions(k, p).map((v) => <option key={v}>{v}</option>)}
-          </select>))}
-        {FILTER_FIELDS.map((k) => (
-          <select key={k} aria-label={k} className="border rounded p-1" value={String(f[k]?.[0] ?? '')} onChange={(e) => set(k, e.target.value)}>
-            <option value="">All {k}</option>{labels(t, k).map((v) => <option key={v}>{v}</option>)}
-          </select>))}
-        <button className="border rounded px-2" onClick={() => setF({})}>Reset</button>
-      </div>
-      <div className="grid grid-cols-3 md:grid-cols-6 gap-2 mb-4">
-        {view.k.map(([id, r]) => (
-          <div key={id} data-testid={id} className="border rounded p-2">
-            <div className="text-xs text-slate-500">{names[id]}</div>
-            <div className="text-lg font-semibold">{fmt(r, units[id] ?? 'count')}</div>
-            {r.message && <div className="text-xs text-amber-700">{r.message}</div>}
-          </div>))}
-      </div>
-      <div className="grid md:grid-cols-3 gap-4">
-        <div className="md:col-span-2 border rounded p-2"><div className="text-sm font-medium">Turnover by department (click a bar to filter)</div>
-          <div ref={chartEl} style={{ height: 420 }} /></div>
-        <div className="border rounded p-2" data-testid="survey-panel"><div className="text-sm font-medium mb-2">Survey results (synthetic; shown for 5+ respondents)</div>
-          {view.survey.map(([label, m, r]) => (
-            <div key={label} className="mb-2"><div className="text-xs text-slate-500">{label}</div>
-              {r.state === 'valid' || r.state === 'zero'
-                ? <div className="text-lg font-semibold">{m === 'mean' ? formatSurveyMean(r.value!) : m === 'lit_pct' ? `${r.value!.toFixed(1)}%` : r.value!.toLocaleString()}
-                    {r.denominator !== undefined && <span className="text-xs text-slate-500"> n={r.denominator.toLocaleString()}</span>}</div>
-                : <div className="text-sm text-amber-800" data-testid="survey-state" data-state={r.state}>{r.state === 'suppressed' ? 'Fewer than 5 respondents' : r.message}</div>}
-            </div>))}
-        </div>
-      </div>
-      {popup && (
-        <div role="dialog" aria-modal="true" aria-labelledby="ct" className="fixed inset-0 bg-black/30 flex items-center justify-center">
-          <div className="bg-white rounded p-4 max-w-md shadow">
-            <h2 id="ct" className="font-semibold mb-2">{INSUFFICIENT_TITLE}</h2>
-            {INSUFFICIENT_MESSAGE.split('\n').map((l) => <p key={l} className="text-sm mb-2">{l}</p>)}
-            <button className="border rounded px-3 py-1" onClick={() => setPopup(false)} autoFocus>OK</button>
+    <div className="flex min-h-screen flex-col">
+      <header className="bg-navy-900 text-white">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+          <button type="button" onClick={() => setSidebar((o) => !o)} aria-expanded={sidebar} aria-controls="sidebar"
+            aria-label={sidebar ? 'Hide filters' : 'Show filters'} className="rounded border border-navy-700 px-2 py-1 text-xs text-navy-200 hover:text-white">
+            {sidebar ? '‹ Filters' : 'Filters ›'}
+          </button>
+          <div className="mr-auto">
+            <p className="text-base font-semibold leading-tight">KPC Workforce Intelligence</p>
+            <p className="text-[11px] text-navy-300">Human-Led. AI-Enabled.</p>
           </div>
-        </div>)}
+          <button type="button" onClick={() => setAbout(true)} className="text-xs text-navy-200 underline-offset-2 hover:text-white hover:underline">Methodology</button>
+        </div>
+        <nav aria-label="Views" className="flex gap-1 overflow-x-auto px-4">
+          {VIEWS.map((v) => (
+            <a key={v} href={toHash({ view: v, filters: state.filters })} aria-current={state.view === v ? 'page' : undefined}
+              className={`whitespace-nowrap border-b-2 px-3 py-2 text-[13px] font-medium ${state.view === v ? 'border-teal-600 text-white' : 'border-transparent text-navy-300 hover:text-white'}`}>
+              {VIEW_NAMES[v]}</a>))}
+        </nav>
+      </header>
+      <div className="border-b border-line bg-surface px-4 py-1.5 text-[11px] text-muted">
+        <strong className="font-semibold text-ink-2">Synthetic data.</strong> KPC v9.3.1 · FY26 (1 Jul 2025 to 30 Jun 2026) · No real employees are represented.
+      </div>
+      <div className="flex flex-1">
+        {sidebar && (
+          <aside id="sidebar" className="fixed inset-y-0 left-0 z-40 w-72 shrink-0 bg-navy-900 shadow-xl lg:static lg:z-auto lg:w-64 lg:shadow-none">
+            <div className="flex justify-end px-2 pt-2 lg:hidden"><button type="button" onClick={() => setSidebar(false)} className="px-2 text-lg text-navy-200" aria-label="Close filters">×</button></div>
+            <FilterSidebar t={t} filters={valid} applicable={OVERVIEW_FIELDS} onChange={setFilters} onReset={() => setFilters({})} />
+          </aside>)}
+        <main className="min-w-0 flex-1 space-y-3 p-4 lg:p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h1 className="text-xl font-semibold text-ink">{VIEW_NAMES[state.view]}</h1>
+            <OrgBreadcrumb filters={valid} onChange={setFilters} />
+          </div>
+          <FilterChips filters={state.filters} applicable={state.view === 'overview' ? OVERVIEW_FIELDS : new Set()} invalid={split.invalid} onChange={setFilters} />
+          {state.view === 'overview'
+            ? <Overview t={t} ds4={ds4} filters={split.applied} onFilters={setFilters} go={go} onSurveyState={onSurveyState} />
+            : <section data-testid="view-pending" className="rounded-card border border-dashed border-line bg-surface p-8 text-sm text-ink-2">
+                <p className="font-medium text-ink">{VIEW_NAMES[state.view]} isn't built yet.</p>
+                <p className="mt-1">This checkpoint covers the Executive Overview. Your filters are kept in the address bar and carry over when this view is built.</p>
+                <button type="button" onClick={() => go('overview')} className="mt-3 text-blue-600 hover:underline">Back to the Executive Overview</button>
+              </section>}
+        </main>
+      </div>
+      {notice && <Dialog title={INSUFFICIENT_TITLE} onClose={() => setNotice(false)}>{INSUFFICIENT_MESSAGE.split('\n').map((l) => <p key={l}>{l}</p>)}</Dialog>}
+      {about && (
+        <Dialog title="Methodology" onClose={() => setAbout(false)} closeLabel="Close">
+          <p>All workforce records in this application are synthetic and do not represent actual employees. Workforce analytics are intentionally available without minimum population thresholds to demonstrate unrestricted analytical exploration. In a production environment containing actual employee information, appropriate authorization, access controls and disclosure safeguards would be required.</p>
+          <p>Survey results are shown only for groups of five or more respondents, which mirrors common enterprise HR practice. In this demonstration the threshold is a display rule only, not protection: the synthetic records are intended to be published as a downloadable resource. In a production system the threshold would be enforced server-side, with access controls and audit logging.</p>
+          <p>Turnover = FY26 separations ÷ average headcount, where average headcount = (beginning + ending) ÷ 2. Attributes that change over time use the last recorded value. Department colours use the frozen Table 8 bands (author-set and illustrative, not industry benchmarks).</p>
+          <p>Flagged managers are a fixed screening classification (429), never recomputed by filters: a reason to look, not a finding about the manager. Findings describe the synthetic data and are not causal conclusions.</p>
+        </Dialog>)}
     </div>);
 }

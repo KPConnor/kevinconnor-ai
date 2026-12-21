@@ -1,0 +1,799 @@
+{
+ "source": "prep/oracle_overview.py (pandas on frozen CSVs + frozen DS3 Table 8 flags)",
+ "cases": [
+  {
+   "name": "enterprise",
+   "filters": {},
+   "expected": {
+    "WF-OBS": 55073,
+    "WF-BHC": 50042,
+    "WF-AHC": 49511.5,
+    "WF-VSEP": 4099,
+    "WF-REGN": 2423,
+    "CP-CR-MED": 0.98,
+    "CP-BELOW-P50": 53.510544905167315
+   }
+  },
+  {
+   "name": "BU Corporate",
+   "filters": {
+    "BU_Name": [
+     "Corporate"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 1,
+    "WF-BHC": 1,
+    "WF-AHC": 1.0,
+    "WF-VSEP": 0,
+    "WF-REGN": 0,
+    "CP-CR-MED": 1.05,
+    "CP-BELOW-P50": 0.0
+   }
+  },
+  {
+   "name": "BU Customer Service",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 17001,
+    "WF-BHC": 15417,
+    "WF-AHC": 15008.5,
+    "WF-VSEP": 1584,
+    "WF-REGN": 644,
+    "CP-CR-MED": 0.98,
+    "CP-BELOW-P50": 53.58219178082192
+   }
+  },
+  {
+   "name": "BU Finance",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 1975,
+    "WF-BHC": 1801,
+    "WF-AHC": 1841.0,
+    "WF-VSEP": 70,
+    "WF-REGN": 26,
+    "CP-CR-MED": 0.98,
+    "CP-BELOW-P50": 52.52525252525253
+   }
+  },
+  {
+   "name": "BU Human Resources",
+   "filters": {
+    "BU_Name": [
+     "Human Resources"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 2112,
+    "WF-BHC": 1925,
+    "WF-AHC": 1962.5,
+    "WF-VSEP": 84,
+    "WF-REGN": 32,
+    "CP-CR-MED": 0.99,
+    "CP-BELOW-P50": 53.2
+   }
+  },
+  {
+   "name": "BU IT",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 13181,
+    "WF-BHC": 11969,
+    "WF-AHC": 11810.0,
+    "WF-VSEP": 1009,
+    "WF-REGN": 784,
+    "CP-CR-MED": 0.98,
+    "CP-BELOW-P50": 53.4117243155094
+   }
+  },
+  {
+   "name": "BU Legal & Compliance",
+   "filters": {
+    "BU_Name": [
+     "Legal & Compliance"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 1367,
+    "WF-BHC": 1248,
+    "WF-AHC": 1263.0,
+    "WF-VSEP": 63,
+    "WF-REGN": 24,
+    "CP-CR-MED": 0.98,
+    "CP-BELOW-P50": 53.36463223787168
+   }
+  },
+  {
+   "name": "BU Marketing",
+   "filters": {
+    "BU_Name": [
+     "Marketing"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 3447,
+    "WF-BHC": 3144,
+    "WF-AHC": 3170.0,
+    "WF-VSEP": 185,
+    "WF-REGN": 82,
+    "CP-CR-MED": 0.98,
+    "CP-BELOW-P50": 52.78473091364205
+   }
+  },
+  {
+   "name": "BU Operations",
+   "filters": {
+    "BU_Name": [
+     "Operations"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 3751,
+    "WF-BHC": 3408,
+    "WF-AHC": 3436.5,
+    "WF-VSEP": 214,
+    "WF-REGN": 94,
+    "CP-CR-MED": 0.98,
+    "CP-BELOW-P50": 53.73737373737374
+   }
+  },
+  {
+   "name": "BU Sales",
+   "filters": {
+    "BU_Name": [
+     "Sales"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 12238,
+    "WF-BHC": 11129,
+    "WF-AHC": 11019.0,
+    "WF-VSEP": 890,
+    "WF-REGN": 737,
+    "CP-CR-MED": 0.98,
+    "CP-BELOW-P50": 53.90961591346595
+   }
+  },
+  {
+   "name": "random 0",
+   "filters": {
+    "Division_Name": [
+     "Contact Operations",
+     "Corporate Services"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 11387,
+    "WF-BHC": 10313,
+    "WF-AHC": 9890.5,
+    "WF-VSEP": 1242,
+    "WF-REGN": 499,
+    "CP-CR-MED": 0.98,
+    "CP-BELOW-P50": 53.591043514997885
+   }
+  },
+  {
+   "name": "random 1",
+   "filters": {
+    "Level_Band": [
+     3
+    ]
+   },
+   "expected": {
+    "WF-OBS": 15935,
+    "WF-BHC": 15048,
+    "WF-AHC": 14557.0,
+    "WF-VSEP": 1263,
+    "WF-REGN": 782,
+    "CP-CR-MED": 0.98,
+    "CP-BELOW-P50": 54.61396274704963
+   }
+  },
+  {
+   "name": "random 2",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ],
+    "Location": [
+     "San Diego"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 1533,
+    "WF-BHC": 1389,
+    "WF-AHC": 1371.0,
+    "WF-VSEP": 107,
+    "WF-REGN": 62,
+    "CP-CR-MED": 0.98,
+    "CP-BELOW-P50": 52.84552845528455
+   }
+  },
+  {
+   "name": "random 3",
+   "filters": {
+    "Market_Position": [
+     "P50 <= Salary < P75",
+     "Salary < P25"
+    ],
+    "BU_Name": [
+     "Finance"
+    ],
+    "Location": [
+     "Chicago",
+     "New York"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 78,
+    "WF-BHC": 68,
+    "WF-AHC": 69.5,
+    "WF-VSEP": 4,
+    "WF-REGN": 1,
+    "CP-CR-MED": 1.0,
+    "CP-BELOW-P50": 46.478873239436616
+   }
+  },
+  {
+   "name": "random 4",
+   "filters": {
+    "Market_Position": [
+     "P50 <= Salary < P75"
+    ],
+    "FT/PT": [
+     "FT"
+    ],
+    "Level_Band": [
+     2,
+     10
+    ]
+   },
+   "expected": {
+    "WF-OBS": 2802,
+    "WF-BHC": 2495,
+    "WF-AHC": 2533.5,
+    "WF-VSEP": 148,
+    "WF-REGN": 92,
+    "CP-CR-MED": 1.06,
+    "CP-BELOW-P50": 0.0
+   }
+  },
+  {
+   "name": "random 5",
+   "filters": {
+    "Gender": [
+     "Female",
+     "Other"
+    ],
+    "Tenure_Band": [
+     "5-<10"
+    ],
+    "Level_Band": [
+     4,
+     5
+    ]
+   },
+   "expected": {
+    "WF-OBS": 806,
+    "WF-BHC": 806,
+    "WF-AHC": 795.0,
+    "WF-VSEP": 17,
+    "WF-REGN": 11,
+    "CP-CR-MED": 0.99,
+    "CP-BELOW-P50": 51.91326530612245
+   }
+  },
+  {
+   "name": "random 6",
+   "filters": {
+    "Ethnic_Group": [
+     "White",
+     "Multiple"
+    ],
+    "Level_Band": [
+     8,
+     7
+    ]
+   },
+   "expected": {
+    "WF-OBS": 39,
+    "WF-BHC": 38,
+    "WF-AHC": 37.0,
+    "WF-VSEP": 3,
+    "WF-REGN": 3,
+    "CP-CR-MED": 1.04,
+    "CP-BELOW-P50": 27.77777777777778
+   }
+  },
+  {
+   "name": "random 7",
+   "filters": {
+    "Level_Band": [
+     8,
+     9
+    ],
+    "Location": [
+     "Austin"
+    ],
+    "Market_Position": [
+     "Salary >= P75"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 0,
+    "WF-BHC": 0,
+    "WF-AHC": 0.0,
+    "WF-VSEP": 0,
+    "WF-REGN": 0,
+    "CP-CR-MED": null,
+    "CP-BELOW-P50": null
+   }
+  },
+  {
+   "name": "random 8",
+   "filters": {
+    "Division_Name": [
+     "Supply Chain & Logistics"
+    ],
+    "FT/PT": [
+     "PT"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 517,
+    "WF-BHC": 471,
+    "WF-AHC": 473.5,
+    "WF-VSEP": 33,
+    "WF-REGN": 15,
+    "CP-CR-MED": 0.97,
+    "CP-BELOW-P50": 56.30252100840336
+   }
+  },
+  {
+   "name": "random 9",
+   "filters": {
+    "Level_Band": [
+     4
+    ]
+   },
+   "expected": {
+    "WF-OBS": 4358,
+    "WF-BHC": 4123,
+    "WF-AHC": 3998.5,
+    "WF-VSEP": 345,
+    "WF-REGN": 193,
+    "CP-CR-MED": 0.99,
+    "CP-BELOW-P50": 51.910170366546204
+   }
+  },
+  {
+   "name": "random 10",
+   "filters": {
+    "Gender": [
+     "Other"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 1027,
+    "WF-BHC": 928,
+    "WF-AHC": 908.5,
+    "WF-VSEP": 92,
+    "WF-REGN": 53,
+    "CP-CR-MED": 0.97,
+    "CP-BELOW-P50": 55.34308211473565
+   }
+  },
+  {
+   "name": "random 11",
+   "filters": {
+    "Gender": [
+     "Male",
+     "Female"
+    ],
+    "Ethnic_Group": [
+     "Asian/Pacific Islander"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 4378,
+    "WF-BHC": 3997,
+    "WF-AHC": 3957.0,
+    "WF-VSEP": 297,
+    "WF-REGN": 180,
+    "CP-CR-MED": 0.98,
+    "CP-BELOW-P50": 53.96987490426347
+   }
+  },
+  {
+   "name": "random 12",
+   "filters": {
+    "FT/PT": [
+     "FT",
+     "PT"
+    ],
+    "Level_Band": [
+     1
+    ],
+    "Division_Name": [
+     "Sales Support"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 600,
+    "WF-BHC": 539,
+    "WF-AHC": 542.5,
+    "WF-VSEP": 36,
+    "WF-REGN": 19,
+    "CP-CR-MED": 0.97,
+    "CP-BELOW-P50": 55.494505494505496
+   }
+  },
+  {
+   "name": "random 13",
+   "filters": {
+    "Division_Name": [
+     "Procurement & Audit"
+    ],
+    "Location": [
+     "Austin"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 17,
+    "WF-BHC": 15,
+    "WF-AHC": 16.0,
+    "WF-VSEP": 0,
+    "WF-REGN": 0,
+    "CP-CR-MED": 1.03,
+    "CP-BELOW-P50": 41.17647058823529
+   }
+  },
+  {
+   "name": "random 14",
+   "filters": {
+    "Location": [
+     "New York"
+    ]
+   },
+   "expected": {
+    "WF-OBS": 1851,
+    "WF-BHC": 1644,
+    "WF-AHC": 1645.0,
+    "WF-VSEP": 128,
+    "WF-REGN": 81,
+    "CP-CR-MED": 0.98,
+    "CP-BELOW-P50": 55.1640340218712
+   }
+  }
+ ],
+ "departments": [
+  {
+   "bu": "Customer Service",
+   "dept": "Call Center",
+   "rate": 18.82134703196347,
+   "band": "High",
+   "problem": true
+  },
+  {
+   "bu": "Customer Service",
+   "dept": "Customer Onboarding",
+   "rate": 9.399656946826758,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Customer Service",
+   "dept": "Customer Success",
+   "rate": 9.12751677852349,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Customer Service",
+   "dept": "Customer Training",
+   "rate": 9.233857477417196,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Customer Service",
+   "dept": "Escalations",
+   "rate": 25.673534072900157,
+   "band": "High",
+   "problem": true
+  },
+  {
+   "bu": "Customer Service",
+   "dept": "Retention",
+   "rate": 8.548931383577052,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Customer Service",
+   "dept": "Technical Support",
+   "rate": 21.829710144927535,
+   "band": "High",
+   "problem": true
+  },
+  {
+   "bu": "Finance",
+   "dept": "Accounting",
+   "rate": 3.053435114503817,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Finance",
+   "dept": "Audit",
+   "rate": 4.310344827586207,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Finance",
+   "dept": "FP&A",
+   "rate": 7.978241160471441,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Finance",
+   "dept": "Procurement",
+   "rate": 5.547850208044383,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Finance",
+   "dept": "Treasury",
+   "rate": 3.35195530726257,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Human Resources",
+   "dept": "Benefits",
+   "rate": 3.1088082901554404,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Human Resources",
+   "dept": "Compensation",
+   "rate": 6.598984771573604,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Human Resources",
+   "dept": "Employee Relations",
+   "rate": 10.447761194029852,
+   "band": "Medium",
+   "problem": false
+  },
+  {
+   "bu": "Human Resources",
+   "dept": "HR Operations",
+   "rate": 3.098106712564544,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Human Resources",
+   "dept": "Learning & Development",
+   "rate": 5.128205128205129,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Human Resources",
+   "dept": "Payroll",
+   "rate": 6.462585034013605,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Human Resources",
+   "dept": "Talent Acquisition",
+   "rate": 5.818181818181818,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "IT",
+   "dept": "Applications",
+   "rate": 6.822262118491921,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "IT",
+   "dept": "Data/Analytics",
+   "rate": 7.062780269058296,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "IT",
+   "dept": "Digital",
+   "rate": 6.5552699228791775,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "IT",
+   "dept": "Engineering",
+   "rate": 15.391291769130623,
+   "band": "High",
+   "problem": true
+  },
+  {
+   "bu": "IT",
+   "dept": "Enterprise PMO",
+   "rate": 6.654676258992806,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "IT",
+   "dept": "Infrastructure",
+   "rate": 21.23299176885604,
+   "band": "High",
+   "problem": true
+  },
+  {
+   "bu": "IT",
+   "dept": "Product",
+   "rate": 7.420652659812249,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Legal & Compliance",
+   "dept": "Compliance",
+   "rate": 5.389221556886228,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Legal & Compliance",
+   "dept": "Legal",
+   "rate": 8.004926108374384,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Legal & Compliance",
+   "dept": "Risk Management",
+   "rate": 5.217391304347826,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Marketing",
+   "dept": "Brand & Communications",
+   "rate": 9.58904109589041,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Marketing",
+   "dept": "Campaigns",
+   "rate": 6.890611541774333,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Marketing",
+   "dept": "Content",
+   "rate": 7.82874617737003,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Marketing",
+   "dept": "Product Marketing",
+   "rate": 8.436724565756824,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Operations",
+   "dept": "Administration",
+   "rate": 8.849557522123893,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Operations",
+   "dept": "Facilities",
+   "rate": 5.797101449275362,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Operations",
+   "dept": "Logistics",
+   "rate": 7.192660550458716,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Operations",
+   "dept": "Manufacturing",
+   "rate": 10.079193664506839,
+   "band": "Medium",
+   "problem": false
+  },
+  {
+   "bu": "Operations",
+   "dept": "Supply Chain",
+   "rate": 9.62877030162413,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Sales",
+   "dept": "Channel Sales",
+   "rate": 9.656084656084657,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Sales",
+   "dept": "Field Sales",
+   "rate": 8.494845360824742,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Sales",
+   "dept": "Inside Sales",
+   "rate": 17.933130699088146,
+   "band": "High",
+   "problem": true
+  },
+  {
+   "bu": "Sales",
+   "dept": "Sales Enablement",
+   "rate": 10.57542768273717,
+   "band": "Medium",
+   "problem": false
+  },
+  {
+   "bu": "Sales",
+   "dept": "Sales Operations",
+   "rate": 8.943445857080228,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "IT",
+   "dept": "Cybersecurity",
+   "rate": 5.034965034965035,
+   "band": "Low",
+   "problem": false
+  },
+  {
+   "bu": "Marketing",
+   "dept": "Market Research",
+   "rate": 9.58904109589041,
+   "band": "Low",
+   "problem": false
+  }
+ ]
+}

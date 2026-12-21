@@ -10,7 +10,8 @@ const TOL = 1e-9; // calculated metrics: same formula, float tolerance only
 describe('reconciliation vs pandas developer oracle (frozen CSVs)', () => {
   for (const c of exp) {
     it(c.name, () => {
-      for (const id of Object.keys(METRICS)) {
+      // metrics this oracle covers (the 6 original ones; overview metrics are in overview.test.ts)
+      for (const id of ['WF-HC', 'WF-SEP', 'WF-TO', 'WF-REG', 'MG-FLAG', 'MG-RPT']) {
         const r = evaluate(t, id, c.filters);
         if (c.expected === null || c.rows === 0) { expect(r.state).toBe('no_data'); continue; }
         const e = c.expected[id];
