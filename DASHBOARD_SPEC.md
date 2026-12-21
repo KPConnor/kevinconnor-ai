@@ -40,7 +40,17 @@ Metrics implemented in the POC (`dashboard/src/engine/metrics.ts`, one definitio
 | WF-REG | Regrettable share of voluntary exits | DS2, Termination_Type = Vol | Regrettable ÷ Vol | Sheet1: Regrettable_Flag | 59.1% |
 | MG-FLAG | Flagged managers, fixed classification | People flagged in v9.3.1 | count; filtering counts it, never recomputes it | Global Rules: Flagged manager | 429 (CS 228, IT 125, Sales 76) |
 | MG-RPT | Share of selected actives who report to a flagged manager | Active | reports to flagged ÷ active | Derived from fixed flag | 9.83% |
-| SV-* | Survey means (DS4, DS5, DS6 measures) | Respondents | published cell lookup only | Global Rules: Survey reporting | — |
+| SV-* | Survey means (DS4, DS5, DS6 measures) | Respondents | computed from survey score rows (OD-09); 5+ display threshold | Global Rules: Survey reporting | — |
+| WF-OBS | People observed in FY26 | DS1 + DS2 | count of rows | — | 55,073 |
+| WF-BHC | Beginning headcount | Hired before 2025-07-01 | count | Global Rules: Turnover rate | 50,042 |
+| WF-AHC | Average headcount | — | (beginning + ending) ÷ 2 | Global Rules: Turnover rate | 49,511.5 |
+| WF-VSEP | Voluntary separations | DS2 Vol | count | DS2 | 4,099 |
+| WF-REGN | Regrettable voluntary separations | DS2 Vol | count Regrettable | DS2 | 2,423 |
+| CP-CR-MED | Median compa-ratio (Market pay position card) | Active | median of Compa_Ratio = FTE_Base_Salary ÷ P50 | DS1 Compa_Ratio | 0.98 (*definition pending owner approval*) |
+| CP-BELOW-P50 | Share of actives paid below market P50 | Active | Market_Position below P50 ÷ actives | DS1 Market_Position | 53.5% (*pending owner approval*) |
+| SV-DS4-lit_n / lit_pct | Low stated intent to stay | DS4 valid respondents | answered 1–2 on Intent_to_Stay_12mo (÷ valid respondents) | ChatGPT architecture GO §7 | 8,115 / 25.9% |
+| SV-DS4-mean-Engagement_Score | Employee engagement (card) | DS4 valid respondents | mean, shown to 1 dp | Survey reporting | 3.16 → "3.2" |
+| Table 8 band | Department turnover band | per department | Low < 10, Medium 10–<15, High ≥ 15 on unrounded rate; problem-area flag per function policy | frozen Table 8; reproduces DS3 Turnover_Band and Problem_Area_Flag for all 45 DS3 departments | — |
 
 ## Part 3: Visual and interaction requirements
 *Pending: ChatGPT renders, Kevin approves.* No final UI is built until then.
