@@ -27,6 +27,12 @@ Owner decisions already fixed (2026-12-18):
   - This supersedes "no raw survey records in public assets" (consolidated direction §3.5; v9.3.1 release addendum §4 dashboard requirement) for this synthetic application. It is not a recommendation for production HR systems.
   - Confidentiality workstream: **closed for the public synthetic-data demonstration.**
 
+- **Executive Overview decisions (Kevin + ChatGPT, 2026-12-21):**
+  - D-1: private interactive preview approved (no public deployment).
+  - D-2: Market pay position = median FTE compa-ratio + % of actives below market P50. Neither alone establishes underpayment.
+  - D-3: concentration finding by number of departments N with average headcount > 0 in the selection. N >= 7: top 6 vs the rest (a tie at the cut-off is stated and broken alphabetically). N 2-6: the highest-turnover department (all tied departments named), its share of separations vs its share of average headcount. N = 1: its rate vs the enterprise rate. N = 0: no selection-specific finding. No separations: stated; no concentration claim. Zero-denominator departments are excluded and counted. Implemented in `engine/findings.ts`, tested in `tests/findings.test.ts`.
+  - D-4: methodology says the synthetic datasets are *intended to be published* as a downloadable resource.
+
 ## Part 2: Metric registry
 *Pending: ChatGPT drafts.*
 
@@ -46,8 +52,8 @@ Metrics implemented in the POC (`dashboard/src/engine/metrics.ts`, one definitio
 | WF-AHC | Average headcount | — | (beginning + ending) ÷ 2 | Global Rules: Turnover rate | 49,511.5 |
 | WF-VSEP | Voluntary separations | DS2 Vol | count | DS2 | 4,099 |
 | WF-REGN | Regrettable voluntary separations | DS2 Vol | count Regrettable | DS2 | 2,423 |
-| CP-CR-MED | Median compa-ratio (Market pay position card) | Active | median of Compa_Ratio = FTE_Base_Salary ÷ P50 | DS1 Compa_Ratio | 0.98 (*definition pending owner approval*) |
-| CP-BELOW-P50 | Share of actives paid below market P50 | Active | Market_Position below P50 ÷ actives | DS1 Market_Position | 53.5% (*pending owner approval*) |
+| CP-CR-MED | Median compa-ratio (Market pay position card) | Active | median of Compa_Ratio = FTE_Base_Salary ÷ P50 | DS1 Compa_Ratio | 0.98 (approved D-2) |
+| CP-BELOW-P50 | Share of actives paid below market P50 | Active | Market_Position below P50 ÷ actives | DS1 Market_Position | 53.5% (approved D-2) |
 | SV-DS4-lit_n / lit_pct | Low stated intent to stay | DS4 valid respondents | answered 1–2 on Intent_to_Stay_12mo (÷ valid respondents) | ChatGPT architecture GO §7 | 8,115 / 25.9% |
 | SV-DS4-mean-Engagement_Score | Employee engagement (card) | DS4 valid respondents | mean, shown to 1 dp | Survey reporting | 3.16 → "3.2" |
 | Table 8 band | Department turnover band | per department | Low < 10, Medium 10–<15, High ≥ 15 on unrounded rate; problem-area flag per function policy | frozen Table 8; reproduces DS3 Turnover_Band and Problem_Area_Flag for all 45 DS3 departments | — |

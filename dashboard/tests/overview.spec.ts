@@ -25,7 +25,8 @@ test('instant filters, URL state, reload and back', async ({ page }) => {
   await expect(kpi(page, 'KPI-TO')).toContainText('13.0%');
   await expect(page.getByRole('navigation', { name: 'Organization' })).toContainText('IT');
   await expect(page.getByTestId('F-REG')).toHaveAttribute('data-scope', 'selection');
-  await expect(page.getByTestId('F-CONC')).toHaveAttribute('data-scope', 'enterprise');   // 9 departments < 10: labelled fallback
+  await expect(page.getByTestId('F-CONC')).toHaveAttribute('data-scope', 'selection');    // D-3: 9 departments -> top 6 vs rest
+  await expect(page.getByTestId('F-CONC')).toContainText('of 9 account for 95.5%');
   await page.reload(); await expect(kpi(page, 'KPI-TO')).toContainText('13.0%');
   await page.goBack(); await expect(kpi(page, 'KPI-TO')).toContainText('12.3%');
 });
@@ -109,7 +110,7 @@ test('empty selection', async ({ page }) => {
   await ready(page, '#/overview?Dept_Name=Engineering&Gender=Female&Last_Performance_Rating=5&Level_Band=6');
   await expect(page.getByTestId('empty-selection')).toBeVisible();
   for (const id of ['KPI-TO', 'KPI-REG', 'KPI-MGR', 'KPI-PAY', 'KPI-LIT']) await expect(kpi(page, id)).toHaveAttribute('data-state', 'no_data');
-  await expect(page.getByTestId('F-CONC')).toHaveAttribute('data-scope', 'enterprise');
+  await expect(page.getByTestId('F-CONC')).toContainText('no selection-specific concentration finding');
 });
 
 test('methodology dialog', async ({ page }) => {
