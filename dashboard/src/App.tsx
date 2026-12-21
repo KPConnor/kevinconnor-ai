@@ -10,7 +10,8 @@ import { IconBuilding, IconInfo, IconMenu, IconChevronDown } from './ui/icons';
 import { Dialog } from './ui/components';
 import { Overview } from './views/Overview';
 
-declare global { interface Window { __perf: { loadMs?: number; filterMs: number[] } } }
+// __KPC_DATA: data inlined by prep/make_standalone.py for the single-file desktop copy (no fetch from file://).
+declare global { interface Window { __perf: { loadMs?: number; filterMs: number[] }; __KPC_DATA?: Record<string, any> } }
 window.__perf = { filterMs: [] };
 
 /** Filters the Executive Overview uses. Others in the URL are shown as "not applicable", never silently applied or dropped. */
@@ -37,7 +38,7 @@ export default function App() {
 
   useEffect(() => {
     const t0 = performance.now();
-    Promise.all(['hr', 'survey_rows_ds4'].map((n) => fetch(`data/${n}.json`).then((r) => { if (!r.ok) throw new Error(`${n}: HTTP ${r.status}`); return r.json(); })))
+    Promise.all(['hr', 'survey_rows_ds4'].map((n) => window.__KPC_DATA?.[n] ? Promise.resolve(window.__KPC_DATA[n]) : fetch(`data/${n}.json`).then((r) => { if (!r.ok) throw new Error(`${n}: HTTP ${r.status}`); return r.json(); })))
       .then(([hr, s4]) => { const ht = parseTable(hr); setDs4(parseSurvey(s4 as RawSurvey, ht, hr.build)); setT(ht); window.__perf.loadMs = performance.now() - t0; })
       .catch((e) => setErr(String(e)));
   }, []);
