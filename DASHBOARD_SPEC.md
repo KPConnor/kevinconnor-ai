@@ -2,7 +2,7 @@
 
 Single authoritative spec. Owner: Kevin (final authority). Status: **draft**. Parts 4 and 5 drafted by Claude on 2026-12-18 and updated for OD-09 on 2026-12-21. Other parts are pending from ChatGPT or Kevin as marked.
 
-Frozen source: KPC v9.3.1 (`capstone/v9_3_1_final/`, hashes in `v9_3_1_audit/MANIFEST_SHA256_v9_3_1.txt`). This spec references the frozen File_Specifications_v9_3_1.xlsx and does not restate it.
+Frozen source: **KPC v9.3.2** (`capstone/v9_3_2_final/`, hashes in `v9_3_2_audit/MANIFEST_SHA256_v9_3_2_RELEASE.txt`), from 2026-12-21. v9.3.2 differs from v9.3.1 only in the title text of three job codes (200003 Senior Call Center Representative, 200031 Senior Escalations Specialist, 200038 Senior Support Specialist); every other value, the 429 flagged managers and all analytical results are unchanged. v9.3.1 remains an immutable release. This spec references the frozen File_Specifications_v9_3_2.xlsx and does not restate it.
 
 ## Part 1: Business requirements
 *Pending: ChatGPT drafts, Kevin approves.*
@@ -44,7 +44,7 @@ Metrics implemented in the POC (`dashboard/src/engine/metrics.ts`, one definitio
 | WF-SEP | Separations FY26 | DS2 | count | DS2 | 6,092 |
 | WF-TO | Turnover rate | Average headcount | separations ÷ ((FY-start + FY-end) ÷ 2) × 100; FY-start = hired before 2025-07-01 | Global Rules: Turnover rate | 12.30% |
 | WF-REG | Regrettable share of voluntary exits | DS2, Termination_Type = Vol | Regrettable ÷ Vol | Sheet1: Regrettable_Flag | 59.1% |
-| MG-FLAG | Flagged managers, fixed classification | People flagged in v9.3.1 | count; filtering counts it, never recomputes it | Global Rules: Flagged manager | 429 (CS 228, IT 125, Sales 76) |
+| MG-FLAG | Flagged managers, fixed classification | People flagged in the frozen release (same 429 IDs in v9.3.1 and v9.3.2) | count; filtering counts it, never recomputes it | Global Rules: Flagged manager | 429 (CS 228, IT 125, Sales 76) |
 | MG-RPT | Share of selected actives who report to a flagged manager | Active | reports to flagged ÷ active | Derived from fixed flag | 9.83% |
 | SV-* | Survey means (DS4, DS5, DS6 measures) | Respondents | computed from survey score rows (OD-09); 5+ display threshold | Global Rules: Survey reporting | — |
 | WF-OBS | People observed in FY26 | DS1 + DS2 | count of rows | — | 55,073 |

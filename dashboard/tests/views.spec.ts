@@ -1,4 +1,4 @@
-// Views 2-4, active-filters strip, Excel export and print. Expected numbers are reconciled v9.3.1 values
+// Views 2-4, active-filters strip, Excel export and print. Expected numbers are reconciled v9.3.2 values
 // (same values as the pandas oracle in prep/oracle_views.py and the independent cases).
 import { test, expect, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
@@ -82,7 +82,7 @@ for (const view of ['overview', 'turnover', 'experience', 'workforce']) {
     await expect(page.getByTestId('active-filters')).toBeVisible();
     const dialog = page.getByRole('dialog'); if (await dialog.isVisible().catch(() => false)) await page.getByRole('button', { name: 'OK' }).click();
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-xlsx').click()]);
-    expect(dl.suggestedFilename()).toMatch(/^KPC_.*_v9\.3\.1\.xlsx$/);
+    expect(dl.suggestedFilename()).toMatch(/^KPC_.*_v9\.3\.2\.xlsx$/);
     await dl.saveAs(`${OUT}/${view}.xlsx`);
   });
 

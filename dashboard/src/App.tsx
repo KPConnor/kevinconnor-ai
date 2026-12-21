@@ -133,7 +133,7 @@ export default function App() {
           </aside>)}
         <main className="min-w-0 flex-1 space-y-2.5 p-3 lg:px-4 lg:py-3 print:p-0">
           <p className="rounded-lg border border-tint-line bg-tint px-4 py-1.5 text-[13px] text-ink-2 print:hidden">
-            <strong className="font-semibold text-ink">Synthetic data.</strong> KPC v9.3.1 · FY26 (1 Jul 2025 to 30 Jun 2026) · No real employees are represented.
+            <strong className="font-semibold text-ink">Synthetic data.</strong> KPC v9.3.2 · FY26 (1 Jul 2025 to 30 Jun 2026) · No real employees are represented.
           </p>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
             <h1 className="flex items-center gap-3 text-[26px] font-bold leading-tight tracking-tight text-ink sm:text-[34px]">

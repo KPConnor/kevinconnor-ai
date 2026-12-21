@@ -74,7 +74,7 @@ export function Overview({ t, ds4, filters, onFilters, go, onSurveyState, report
   useEffect(() => { if (report) report.current = { tables, definitions: [
     ['Turnover rate', 'FY26 separations ÷ average headcount × 100; average headcount = (beginning + ending headcount) ÷ 2.'],
     ['Low stated intent to stay', 'DS4 respondents answering 1 or 2 on intent to stay (12 months) ÷ valid respondents. Not a prediction of who will leave.'],
-    ['Managers flagged for review', 'Fixed v9.3.1 classification (429) of managers whose teams meet the five-part retention-risk screen. Not a measure of managerial effectiveness.'],
+    ['Managers flagged for review', 'Fixed classification (429) of managers whose teams meet the five-part retention-risk screen. Not a measure of managerial effectiveness.'],
     ['Compa-ratio', 'FTE-equivalent base salary ÷ market P50 for the job.']] }; }, [tables, report]);
 
   const pick = useCallback((d: DeptRow) => {
@@ -127,7 +127,7 @@ export function Overview({ t, ds4, filters, onFilters, go, onSurveyState, report
         <KpiCard id="KPI-MGR" icon={<IconUsers />} title="Managers flagged for review" result={K['MG-FLAG']} value={fmtCount}
           sub={<>Teams meet the 5-part screen{shown(K['MG-RPT']) ? <> · {fmtPct(K['MG-RPT'].value!)} of actives report to one</> : null}</>}
           note={attrFiltered ? 'Counted on the managers’ own attributes; the screen is not recomputed for filtered teams.' : undefined}
-          info={<>Flagged for review because the manager's <b>team</b> meets all five parts of the approved retention-risk screen: active manager; at least 5 distinct direct reports in FY26; at least 5 annual-survey respondents on the team; team turnover above 20%; team mean intent to stay below 2.8. Fixed v9.3.1 classification (429), never recomputed by filters.
+          info={<>Flagged for review because the manager's <b>team</b> meets all five parts of the approved retention-risk screen: active manager; at least 5 distinct direct reports in FY26; at least 5 annual-survey respondents on the team; team turnover above 20%; team mean intent to stay below 2.8. Fixed classification (429), never recomputed by filters.
             <br /><br />Three different things: the managers whose teams meet the screen (the count); the active employees who report to them (the sub-line, out of active employees in the selection); and actual managerial effectiveness, which this screen does not measure. A flag is a reason to look, not evidence of poor management or a cause of turnover.</>}
           drill={{ to: 'Employee Experience', onGo: () => go('experience') }} />
         <KpiCard id="KPI-ENG" icon={<IconStar />} title="Employee engagement" result={v.eng} value={fmtMean}

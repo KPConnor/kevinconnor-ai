@@ -44,7 +44,7 @@ export function Experience({ t, sv, filters, onSurveyState, report }: ViewProps)
       columns: [{ key: 'group', label: 'Exit reason', fmt: 'text' }, { key: 'mean', label: 'Mean', fmt: 'mean' }, { key: 'n', label: 'Valid respondents', fmt: 'count' }],
       rows: reasons.map((g) => ({ g, r: sres(t, S6, 'mean', exitMeasure, { ...filters, Termination_Reason: [g] }) }))
         .filter((x) => x.r.state !== 'no_data').map(({ g, r }) => ({ group: String(g), mean: r, n: shown(r) ? r.denominator! : r })) };
-    const mgrBu: ReportTable = { id: 'mgr-bu', title: 'Managers flagged for review, by business unit', note: 'Fixed v9.3.1 classification (429), counted on the managers’ own attributes; share = flagged ÷ active people managers in the group.',
+    const mgrBu: ReportTable = { id: 'mgr-bu', title: 'Managers flagged for review, by business unit', note: 'Fixed classification (429), counted on the managers’ own attributes; share = flagged ÷ active people managers in the group.',
       columns: [{ key: 'group', label: 'Business unit', fmt: 'text' }, { key: 'n', label: 'Flagged managers', fmt: 'count' }, { key: 'share', label: 'Share of active people managers', fmt: 'pct' }],
       rows: breakdown(t, 'BU_Name', filters, { n: 'MG-FLAG', share: 'MG-FLAG-SHARE' }).filter((r: any) => r.n.state !== 'no_data').sort((a: any, b: any) => (b.n.value ?? 0) - (a.n.value ?? 0)) };
     const teams = groupsOf(t, 'Reports_To_Flagged_Manager', filters);
@@ -69,7 +69,7 @@ export function Experience({ t, sv, filters, onSurveyState, report }: ViewProps)
       ['Survey means', `Mean of valid responses (missing responses excluded); displayed to one decimal, calculated unrounded. Shown only for ${MIN_RESPONDENTS}+ respondents; this is a display rule for the synthetic demonstration, not protection.`],
       ['Low stated intent to stay', 'DS4 respondents answering 1 or 2 on intent to stay (12 months) ÷ valid respondents. Stated intent, not a prediction of who will leave.'],
       ['Annual-survey participation', 'DS4 respondents ÷ active employees in the selection. Not a score, so no respondent threshold.'],
-      ['Flagged managers', 'Fixed v9.3.1 screening classification (429) of managers whose teams meet the five-part retention-risk screen; never recomputed by filters. A reason to look, not a finding about the manager.'],
+      ['Flagged managers', 'Fixed screening classification (429) of managers whose teams meet the five-part retention-risk screen; never recomputed by filters. A reason to look, not a finding about the manager.'],
       ['Teams comparison', D_M1]] };
   }, [v, report]);
 

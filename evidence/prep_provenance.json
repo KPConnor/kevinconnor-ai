@@ -1,12 +1,12 @@
 {
   "inputs_sha256_match_frozen_manifest": {
-    "DS1_Active_Employees.csv": "bb28e2962082e3497e8775c264ccbcadf81a948bdd24510aa8236758108f1c9c",
-    "DS2_Terminations.csv": "416986978503a3b06dcea1478b4fa5cf164a154f5fdac295ee99183d52c8197a",
+    "DS1_Active_Employees.csv": "674f068af8014c385a06cd5c8a156cbd6fb6cf7d9b8c28d9e2a6c6e4f72b5eb0",
+    "DS2_Terminations.csv": "dcdf7db4b6febb81374d984cc6c1ad42f296d94129728731a3f5ebc02f82211a",
     "DS4_Annual_Survey.csv": "832447991c2cc6dd4879b09f817ab1c758842beb306a56e19547a137f88e62e2",
     "DS5_New_Hire_Survey.csv": "54ed318878ac1431373c51767473d20916929c7cda0bcea2353fb3c95c9e7422",
     "DS6_Exit_Survey.csv": "b7556e006201f53b9e692252955227cf7f47f7ca399687653164dd912dec7eff"
   },
-  "manifest": "MANIFEST_SHA256_v9_3_1_RELEASE.txt",
+  "manifest": "MANIFEST_SHA256_v9_3_2_RELEASE.txt",
   "rows": {
     "DS1": 48981,
     "DS2": 6092,
@@ -14,7 +14,8 @@
   },
   "checks": {
     "flagged_managers": 429,
-    "matches_flagged_managers_v931_csv": true,
+    "matches_frozen_flagged_list": true,
+    "release": "v9.3.2",
     "fy_start_headcount": 50042,
     "fy_end_headcount": 48981,
     "company_turnover_pct": 12.3
@@ -26,29 +27,29 @@
     "Termination_Date (kept as month)",
     "survey comments and all non-score survey columns"
   ],
-  "build": "2a3dc119e88fdac6",
+  "build": "54dce259f4fddbc1",
   "output": {
     "path": "dashboard/public/data/hr.json",
-    "sha256": "49bf5a0431f7e6a5e70cbccbebc712ec0edf6efde364c4462ae50c2f10c1ffb0",
-    "bytes": 7090996
+    "sha256": "f16b47ae4117a40743aabc4854bd20eba1d1d7eebf26af236e0f7c6218cf4df0",
+    "bytes": 7093298
   },
   "survey_outputs": {
     "ds4": {
       "path": "dashboard/public/data/survey_rows_ds4.json",
       "rows": 31377,
-      "sha256": "474cc5df4a7b9714f2c351a6777143df7909a9e04f2928d7a855c6a8e9e07ab9",
+      "sha256": "2202448b373e449ae69d9fb2ca7fc870c3c98aba98fcd0cdc7ffd8ebe2756407",
       "bytes": 747455
     },
     "ds5": {
       "path": "dashboard/public/data/survey_rows_ds5.json",
       "rows": 5052,
-      "sha256": "5a9ae234ae5c4a0779537d79579dad22aa28358daa987146a7ee92bcef804f74",
+      "sha256": "833431434fb5be90573abe0c644efa8dc6c8c15904f5890e39d0f66fc54be6c2",
       "bytes": 100708
     },
     "ds6": {
       "path": "dashboard/public/data/survey_rows_ds6.json",
       "rows": 1601,
-      "sha256": "e22c814f578f7805787bc27ccaded62bf46fa91670d138e7d521ff1bb27540c8",
+      "sha256": "4872af3bd1aa95976bd62d58dc1337da5f4166e2624289d70cb6df0ab62bb369",
       "bytes": 38909
     }
   }

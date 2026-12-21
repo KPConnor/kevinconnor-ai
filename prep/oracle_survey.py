@@ -9,7 +9,7 @@ import numpy as np, pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[1]; SRC = pathlib.Path(sys.argv[1]); MIN_N = 5
 a = pd.read_csv(SRC / 'data/DS1_Active_Employees.csv', low_memory=False).assign(Status='Active')
 t = pd.read_csv(SRC / 'data/DS2_Terminations.csv', low_memory=False).assign(Status='Terminated')
-flag = set(pd.read_csv(SRC.parent / 'v9_3_1_audit/change_logs/flagged_managers_v931.csv').Manager_ID)
+flag = set(pd.read_csv((SRC.parent / 'v9_3_2_audit/results/flagged_managers_v932.csv' if SRC.name == 'v9_3_2_final' else SRC.parent / 'v9_3_1_audit/change_logs/flagged_managers_v931.csv')).Manager_ID)
 p = pd.concat([a, t], ignore_index=True)
 p['Tenure_Band'] = pd.cut(p.Years_of_Service, [-np.inf, 1, 2, 5, 10, np.inf], right=False,
                           labels=['<1', '1-<2', '2-<5', '5-<10', '10+']).astype(str)

@@ -1,6 +1,6 @@
 """Independent join-integrity check for OD-09 survey rows (does not import build_hr.py).
 
-Reads the frozen v9.3.1 CSVs and the published runtime assets, and verifies:
+Reads the frozen release CSVs (v9.3.2; v9.3.1 still works) and the published runtime assets, and verifies:
   J1 every survey row maps to the correct workforce record (attribute fingerprint vs. source record)
   J2 every hr_row index is a valid integer row of hr.json
   J3 no respondent dropped: published rows == frozen source rows, per survey

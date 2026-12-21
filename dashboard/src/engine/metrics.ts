@@ -153,7 +153,7 @@ export const METRICS: Record<string, MetricDef> = {
   },
   'MG-FLAG': {
     term: 'active',
-    id: 'MG-FLAG', name: 'Flagged managers (fixed v9.3.1 classification)', unit: 'count', population: 'active',
+    id: 'MG-FLAG', name: 'Flagged managers (fixed classification, 429)', unit: 'count', population: 'active',
     specRef: 'Global Rules: Flagged manager (429). Filtering counts the fixed classification; it is never recomputed.',
     compute(t, m) { const f = col(t, 'Is_Flagged_Manager'); let n = 0; for (let i = 0; i < t.rows; i++) if (m[i] && f[i]) n++; return { num: n }; },
   },

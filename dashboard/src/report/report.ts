@@ -21,7 +21,7 @@ export interface ReportTable { id: string; title: string; note?: string; columns
 export interface Scope { view: string; filters: string[]; notApplicable: string[]; generated: string }
 
 export const PERIOD = 'FY26: 1 Jul 2025 to 30 Jun 2026 (snapshot 30 Jun 2026)';
-export const DATASET = 'KPC v9.3.1 (frozen synthetic release)';
+export const DATASET = 'KPC v9.3.2 (frozen synthetic release)';
 export const DISCLOSURE = 'Synthetic data. All records are synthetic and do not represent actual employees. Survey results are displayed only for groups of five or more respondents.';
 
 const isResult = (c: Cell): c is MetricResult => typeof c === 'object' && c !== null && 'state' in c;
@@ -98,7 +98,7 @@ export function workbookSheets(scope: Scope, tables: ReportTable[], definitions:
   return sheets;
 }
 
-export const fileName = (view: string) => `KPC_${view.replace(/[^A-Za-z0-9]+/g, '_').replace(/_+$/, '')}_v9.3.1.xlsx`;
+export const fileName = (view: string) => `KPC_${view.replace(/[^A-Za-z0-9]+/g, '_').replace(/_+$/, '')}_v9.3.2.xlsx`;
 
 /** Builds and downloads the workbook in the browser (no network). Bundled statically (about 20 KB gzipped) so the
  *  single-file desktop copy works without a second script file. */

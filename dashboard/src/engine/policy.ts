@@ -7,7 +7,7 @@ export const BAND_RULE = 'Low < 10%, Medium 10 to < 15%, High ≥ 15% (frozen Ta
 export const bandOf = (rate: number): Band => (rate >= 15 ? 'High' : rate >= 10 ? 'Medium' : 'Low');
 
 const IT_OPS = new Set(['Technical Support', 'Infrastructure', 'Cybersecurity']);
-/** Department -> Table 8 function category, per the v9.3.1 spec (DS3 Problem_Area_Flag definition). */
+/** Department -> Table 8 function category, per the frozen spec (v9.3.1, unchanged in v9.3.2) (DS3 Problem_Area_Flag definition). */
 export function functionOf(bu: string, dept: string): FunctionKey {
   if (IT_OPS.has(dept)) return 'it_ops';
   if (bu === 'Customer Service') return 'cs';

@@ -1,4 +1,4 @@
-"""Build the browser workforce table from the frozen KPC v9.3.1 release.
+"""Build the browser workforce table from a frozen KPC release (current: v9.3.2; v9.3.1 still builds).
 
 Reads DS1, DS2, DS4, DS5, DS6. Writes, from one build (shared build id):
   dashboard/public/data/hr.json            columnar, dictionary-encoded, no Employee_ID/Manager_ID
@@ -13,6 +13,7 @@ import numpy as np, pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = pathlib.Path(sys.argv[1]); MANIFEST = pathlib.Path(sys.argv[2])
 FY_START = '2025-07-01'
+RELEASE = {'v9_3_2_final': 'v9.3.2', 'v9_3_1_final': 'v9.3.1'}[SRC.name]
 FLAG_MIN_RESP, FLAG_MIN_REPORTS, FLAG_TO, FLAG_ITS = 5, 5, 0.20, 2.8   # spec Global Rules: Flagged manager
 TENURE_BREAKS = [-np.inf, 1, 2, 5, 10, np.inf]                           # Kevin 2026-12-18: <1, 1-<2, 2-<5, 5-<10, 10+
 TENURE_LABELS = ['<1', '1-<2', '2-<5', '5-<10', '10+']
@@ -42,7 +43,7 @@ sv = s.groupby('Manager_ID').agg(resp=('Employee_ID', 'size'), its=('Intent_to_S
 G = g.join(sv); G['active'] = G.index.isin(a.Employee_ID)
 flagged = set(G[(G.its < FLAG_ITS) & (G.resp >= FLAG_MIN_RESP) & (G.to_avg > FLAG_TO)
                & (G.all_reports >= FLAG_MIN_REPORTS) & G.active].index)
-ref = set(pd.read_csv(SRC.parent / 'v9_3_1_audit/change_logs/flagged_managers_v931.csv').Manager_ID)
+ref = set(pd.read_csv((SRC.parent / 'v9_3_2_audit/results/flagged_managers_v932.csv' if SRC.name == 'v9_3_2_final' else SRC.parent / 'v9_3_1_audit/change_logs/flagged_managers_v931.csv')).Manager_ID)
 assert flagged == ref and len(flagged) == 429, (len(flagged), len(flagged ^ ref))
 managers = set(a.Manager_ID.dropna()) | set(t.Manager_ID.dropna())
 
@@ -79,7 +80,7 @@ for c in p.columns:
 body = json.dumps(cols, separators=(',', ':'), sort_keys=True)
 BUILD = hashlib.sha256(body.encode()).hexdigest()[:16]          # ties survey files to this exact hr.json row order
 out = ROOT / 'dashboard/public/data/hr.json'
-out.write_text(json.dumps({'source': 'KPC v9.3.1 synthetic release', 'build': BUILD, 'rows': len(p), 'columns': cols}, separators=(',', ':')))
+out.write_text(json.dumps({'source': f'KPC {RELEASE} synthetic release', 'build': BUILD, 'rows': len(p), 'columns': cols}, separators=(',', ':')))
 
 # ---- survey score rows (OD-09) ----
 SURVEYS = {
@@ -101,13 +102,13 @@ for key, (fname, measures) in SURVEYS.items():
     for m in measures:
         sc[m] = {'type': 'num', 'values': [None if pd.isna(x) else int(x) for x in src[m]]}
     f = ROOT / f'dashboard/public/data/survey_rows_{key}.json'
-    f.write_text(json.dumps({'source': f'KPC v9.3.1 synthetic release, {fname} (scores only)', 'hr_build': BUILD,
+    f.write_text(json.dumps({'source': f'KPC {RELEASE} synthetic release, {fname} (scores only)', 'hr_build': BUILD,
                              'survey': key.upper(), 'measures': measures, 'rows': len(src), 'columns': sc}, separators=(',', ':')))
     survey_out[key] = {'path': str(f.relative_to(ROOT)), 'rows': len(src), 'sha256': sha(f), 'bytes': f.stat().st_size}
 
 prov = {'inputs_sha256_match_frozen_manifest': inputs, 'manifest': str(MANIFEST.name),
         'rows': {'DS1': len(a), 'DS2': len(t), 'hr_json': len(p)},
-        'checks': {'flagged_managers': len(flagged), 'matches_flagged_managers_v931_csv': True,
+        'checks': {'flagged_managers': len(flagged), 'matches_frozen_flagged_list': True, 'release': RELEASE,
                    'fy_start_headcount': int(p.FY_Start_HC.sum()), 'fy_end_headcount': len(a),
                    'company_turnover_pct': round(100 * len(t) / ((int(p.FY_Start_HC.sum()) + len(a)) / 2), 2)},
         'removed_fields': ['Employee_ID', 'Manager_ID', 'Hire_Date', 'Termination_Date (kept as month)',

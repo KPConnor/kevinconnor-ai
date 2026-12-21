@@ -1,4 +1,4 @@
-// Executive Overview functional tests (Playwright, system Chrome). Expected numbers are the reconciled v9.3.1 values.
+// Executive Overview functional tests (Playwright, system Chrome). Expected numbers are the reconciled v9.3.2 (same as v9.3.1) values.
 import { test, expect, type Page } from '@playwright/test';
 
 const kpi = (p: Page, id: string) => p.getByTestId(id);
