@@ -10,7 +10,8 @@ const FIX = new URL('./fixtures/independent_cases.json', import.meta.url);
 const load = (n: string) => JSON.parse(readFileSync(new URL(`../public/data/${n}.json`, import.meta.url), 'utf8'));
 
 function run(hr: any, sv: Record<string, any>, metric: string, filters: any) {
-  if (METRICS[metric]) return evaluate(hr, metric, filters);
+  if (METRICS[metric] || /^(T-SEP-SHARE|W-SHARE)-/.test(metric)) return evaluate(hr, metric, filters);
+  if (metric === 'SV-DS4-RR') return evaluateSurvey(hr, sv.DS4, 'rr', null, filters);
   const m = /^SV-(DS4|DS5|DS6)-(mean|n|lit_n|lit_pct)(?:-(.+))?$/.exec(metric);
   if (!m) return { metric, state: 'invalid', value: null, message: `Unknown metric id ${metric}` };
   return evaluateSurvey(hr, sv[m[1]], m[2] as SurveyMetric, m[3] ?? null, filters);

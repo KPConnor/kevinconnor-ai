@@ -13,7 +13,7 @@ export const INSUFFICIENT_MESSAGE =
   'Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters.';
 
 export type SurveyId = 'DS4' | 'DS5' | 'DS6';
-const TERMINATION_FIELDS = ['Termination_Type', 'Termination_Reason', 'Regrettable_Flag', 'Eligible_for_Rehire'];
+const TERMINATION_FIELDS = ['Termination_Type', 'Termination_Reason', 'Regrettable_Flag', 'Eligible_for_Rehire', 'Term_Month'];
 
 export interface SurveyDef {
   id: SurveyId; name: string; population: string;
@@ -48,12 +48,13 @@ export function parseSurvey(raw: RawSurvey, hr: Table, hrBuild: string): SurveyT
   return { id: raw.survey, measures: raw.measures, table, hrRow };
 }
 
-export type SurveyMetric = 'mean' | 'n' | 'lit_n' | 'lit_pct';
+export type SurveyMetric = 'mean' | 'n' | 'lit_n' | 'lit_pct' | 'rr';
 
 /** Survey metric over the selected population. hrMask may be passed to reuse one workforce filter pass. */
 export function evaluateSurvey(hr: Table, sv: SurveyTable, metric: SurveyMetric, measure: string | null,
   filters: Filters, hrMask?: Uint8Array): MetricResult {
   const def = SURVEYS[sv.id];
+  if (metric === 'rr') return participation(hr, sv, filters, hrMask);
   const m = metric === 'lit_n' || metric === 'lit_pct' ? def.intentMeasure ?? null : measure;
   const id = `SV-${sv.id}-${metric}${m ? '-' + m : ''}`;
   if (!m || !sv.measures.includes(m)) return { metric: id, state: 'invalid', value: null, message: `No ${metric} measure ${measure ?? ''} in ${sv.id}` };
@@ -91,4 +92,25 @@ export class OnceNotice {
   private shown = false;
   /** Returns true if the pop-up should open now. */
   shouldShow(anySuppressed: boolean): boolean { if (!anySuppressed || this.shown) return false; this.shown = true; return true; }
+}
+
+/** SV-DS4-RR: annual-survey participation = DS4 respondents / active headcount in the selection (x 100).
+ *  Not a score, so no respondent threshold. Termination filters -> not_applicable (DS4 is actives only). */
+function participation(hr: Table, sv: SurveyTable, filters: Filters, hrMask?: Uint8Array): MetricResult {
+  const id = `SV-${sv.id}-RR`; const def = SURVEYS[sv.id];
+  if (sv.id !== 'DS4') return { metric: id, state: 'invalid', value: null, message: 'Participation is defined for the annual survey (DS4) only.' };
+  const bad = Object.entries(filters).filter(([k, v]) => v && v.length && def.inapplicable.includes(k)).map(([k]) => k);
+  if (bad.length) return { metric: id, state: 'not_applicable', value: null, message: `${def.name} results don't use: ${bad.join(', ')}. ${def.population}` };
+  let mask = hrMask;
+  if (!mask) {
+    try { mask = applyFilters(hr, filters); }
+    catch (e) { if (e instanceof FilterError) return { metric: id, state: 'invalid', value: null, message: e.message }; throw e; }
+  }
+  const st = hr.columns.Status; if (st.type !== 'cat') throw new Error('schema'); const A = st.dict.indexOf('Active');
+  let any = false, act = 0, resp = 0;
+  for (let i = 0; i < hr.rows; i++) if (mask[i]) { any = true; if (st.values[i] === A) act++; }
+  for (let i = 0; i < sv.hrRow.length; i++) if (mask[sv.hrRow[i]]) resp++;
+  if (!any) return { metric: id, state: 'no_data', value: null, message: 'No employees match the selected filters.' };
+  if (act === 0) return { metric: id, state: 'undefined', value: null, numerator: resp, denominator: 0, message: 'Not calculable: no active employees in the selection.' };
+  return { metric: id, state: resp === 0 ? 'zero' : 'valid', value: (100 * resp) / act, numerator: resp, denominator: act };
 }

@@ -37,6 +37,6 @@ describe('department turnover and frozen Table 8 flags (DS3)', () => {
     expect(bandOf(9.9999)).toBe('Low'); expect(bandOf(10)).toBe('Medium'); expect(bandOf(14.9999)).toBe('Medium'); expect(bandOf(15)).toBe('High');
   });
   it('median compa-ratio is not calculable with no actives', () => {
-    expect(evaluate(t, 'CP-CR-MED', { Status: ['Terminated'] }).state).toBe('undefined');
+    expect(evaluate(t, 'CP-CR-MED', { Job_Code: [200032], Location: ['Philadelphia'] }).state).toBe('undefined');
   });
 });

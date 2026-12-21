@@ -43,7 +43,10 @@ describe('result states', () => {
     expect(evaluate(t, 'NOPE', {}).state).toBe('invalid');
   });
   it('zero vs undefined: terminated-only population has 0 active headcount and an undefined reporting share', () => {
-    expect(evaluate(t, 'WF-HC', { Status: ['Terminated'] }).state).toBe('zero');
-    expect(evaluate(t, 'MG-RPT', { Status: ['Terminated'] }).state).toBe('undefined');
+    // a leavers-only population (job 200032 in Philadelphia: 3 people, all separated); Status itself is not a workforce filter (D-T1c)
+    const leaversOnly = { Job_Code: [200032], Location: ['Philadelphia'] };
+    expect(evaluate(t, 'WF-HC', leaversOnly).state).toBe('zero');
+    expect(evaluate(t, 'MG-RPT', leaversOnly).state).toBe('undefined');
+    expect(evaluate(t, 'WF-HC', { Status: ['Terminated'] }).state).toBe('not_applicable');
   });
 });

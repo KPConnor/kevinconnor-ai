@@ -1,0 +1,5581 @@
+{
+ "source": "prep/oracle_views.py (Claude developer oracle; pandas on frozen CSVs)",
+ "cases": [
+  {
+   "id": "DV-001",
+   "metric": "WF-TO",
+   "filters": {},
+   "expected_state": "valid",
+   "expected_value": 12.304212152732193,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-002",
+   "metric": "T-VTO",
+   "filters": {},
+   "expected_state": "valid",
+   "expected_value": 8.27888470355372,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-003",
+   "metric": "T-ITO",
+   "filters": {},
+   "expected_state": "valid",
+   "expected_value": 4.025327449178474,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-004",
+   "metric": "T-RTO",
+   "filters": {},
+   "expected_state": "valid",
+   "expected_value": 4.89381254859982,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-005",
+   "metric": "T-FYH-EXIT",
+   "filters": {},
+   "expected_state": "valid",
+   "expected_value": 17.69032001590141,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-006",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {},
+   "expected_state": "valid",
+   "expected_value": 8.900414937759336,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-007",
+   "metric": "CP-FTE-MED",
+   "filters": {},
+   "expected_state": "valid",
+   "expected_value": 67017.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-008",
+   "metric": "CP-INCR-MEAN",
+   "filters": {},
+   "expected_state": "valid",
+   "expected_value": 2.535921888079051,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-009",
+   "metric": "SV-DS4-RR",
+   "filters": {},
+   "expected_state": "valid",
+   "expected_value": 64.05953328841795,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-010",
+   "metric": "WF-TO",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 12.955122777307366,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-011",
+   "metric": "T-VTO",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.543607112616426,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-012",
+   "metric": "T-ITO",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.41151566469094,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-013",
+   "metric": "T-RTO",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 6.6384419983065195,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-014",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 18.646864686468646,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-015",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 10.926573426573427,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-016",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 103954.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-017",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.5350956999399195,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-018",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 68.27740108145224,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-019",
+   "metric": "WF-TO",
+   "filters": {
+    "Dept_Name": [
+     "Escalations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 25.673534072900157,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-020",
+   "metric": "T-VTO",
+   "filters": {
+    "Dept_Name": [
+     "Escalations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 16.957210776545168,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-021",
+   "metric": "T-ITO",
+   "filters": {
+    "Dept_Name": [
+     "Escalations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.716323296354991,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-022",
+   "metric": "T-RTO",
+   "filters": {
+    "Dept_Name": [
+     "Escalations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.527733755942948,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-023",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Dept_Name": [
+     "Escalations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 35.064935064935064,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-024",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Dept_Name": [
+     "Escalations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 46.95652173913044,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-025",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Dept_Name": [
+     "Escalations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 50800.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-026",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Dept_Name": [
+     "Escalations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.520382327952422,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-027",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Dept_Name": [
+     "Escalations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 76.46559048428207,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-028",
+   "metric": "WF-TO",
+   "filters": {
+    "BU_Name": [
+     "Sales"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     4,
+     5
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 14.420247204237787,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-029",
+   "metric": "T-VTO",
+   "filters": {
+    "BU_Name": [
+     "Sales"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     4,
+     5
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 12.183637433784579,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-030",
+   "metric": "T-ITO",
+   "filters": {
+    "BU_Name": [
+     "Sales"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     4,
+     5
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.236609770453208,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-031",
+   "metric": "T-RTO",
+   "filters": {
+    "BU_Name": [
+     "Sales"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     4,
+     5
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 11.183048852266039,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-032",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "BU_Name": [
+     "Sales"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     4,
+     5
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 19.45945945945946,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-033",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "BU_Name": [
+     "Sales"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     4,
+     5
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.75,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-034",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "BU_Name": [
+     "Sales"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     4,
+     5
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 65360.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-035",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "BU_Name": [
+     "Sales"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     4,
+     5
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 3.596177351707609,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-036",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "BU_Name": [
+     "Sales"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     4,
+     5
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 58.47813061713601,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-037",
+   "metric": "WF-TO",
+   "filters": {
+    "Job_Code": [
+     200032
+    ],
+    "Location": [
+     "Philadelphia"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 200.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-038",
+   "metric": "T-VTO",
+   "filters": {
+    "Job_Code": [
+     200032
+    ],
+    "Location": [
+     "Philadelphia"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 200.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-039",
+   "metric": "T-ITO",
+   "filters": {
+    "Job_Code": [
+     200032
+    ],
+    "Location": [
+     "Philadelphia"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-040",
+   "metric": "T-RTO",
+   "filters": {
+    "Job_Code": [
+     200032
+    ],
+    "Location": [
+     "Philadelphia"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 66.66666666666667,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-041",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Job_Code": [
+     200032
+    ],
+    "Location": [
+     "Philadelphia"
+    ]
+   },
+   "expected_state": "undefined",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-042",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Job_Code": [
+     200032
+    ],
+    "Location": [
+     "Philadelphia"
+    ]
+   },
+   "expected_state": "undefined",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-043",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Job_Code": [
+     200032
+    ],
+    "Location": [
+     "Philadelphia"
+    ]
+   },
+   "expected_state": "undefined",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-044",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Job_Code": [
+     200032
+    ],
+    "Location": [
+     "Philadelphia"
+    ]
+   },
+   "expected_state": "undefined",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-045",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Job_Code": [
+     200032
+    ],
+    "Location": [
+     "Philadelphia"
+    ]
+   },
+   "expected_state": "undefined",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-046",
+   "metric": "WF-TO",
+   "filters": {
+    "Dept_Name": [
+     "Engineering"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Level_Band": [
+     6
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-047",
+   "metric": "T-VTO",
+   "filters": {
+    "Dept_Name": [
+     "Engineering"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Level_Band": [
+     6
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-048",
+   "metric": "T-ITO",
+   "filters": {
+    "Dept_Name": [
+     "Engineering"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Level_Band": [
+     6
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-049",
+   "metric": "T-RTO",
+   "filters": {
+    "Dept_Name": [
+     "Engineering"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Level_Band": [
+     6
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-050",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Dept_Name": [
+     "Engineering"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Level_Band": [
+     6
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-051",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Dept_Name": [
+     "Engineering"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Level_Band": [
+     6
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-052",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Dept_Name": [
+     "Engineering"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Level_Band": [
+     6
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-053",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Dept_Name": [
+     "Engineering"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Level_Band": [
+     6
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-054",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Dept_Name": [
+     "Engineering"
+    ],
+    "Gender": [
+     "Female"
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Level_Band": [
+     6
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-055",
+   "metric": "WF-TO",
+   "filters": {
+    "Reports_To_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 30.337293982368724,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-056",
+   "metric": "T-VTO",
+   "filters": {
+    "Reports_To_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 18.934457646607896,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-057",
+   "metric": "T-ITO",
+   "filters": {
+    "Reports_To_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 11.402836335760828,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-058",
+   "metric": "T-RTO",
+   "filters": {
+    "Reports_To_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 11.115369873514757,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-059",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Reports_To_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 32.68983268983269,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-060",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Reports_To_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 11.290322580645162,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-061",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Reports_To_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 58944.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-062",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Reports_To_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.4913956386292835,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-063",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Reports_To_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 66.08515057113188,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-064",
+   "metric": "WF-TO",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-065",
+   "metric": "T-VTO",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-066",
+   "metric": "T-ITO",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-067",
+   "metric": "T-RTO",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-068",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-069",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 100.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-070",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 104219.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-071",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.6207692307692305,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-072",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 65.5011655011655,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-073",
+   "metric": "WF-TO",
+   "filters": {
+    "Market_Position": [
+     "Salary < P25"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 17.798338556434363,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-074",
+   "metric": "T-VTO",
+   "filters": {
+    "Market_Position": [
+     "Salary < P25"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 12.3862110132816,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-075",
+   "metric": "T-ITO",
+   "filters": {
+    "Market_Position": [
+     "Salary < P25"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 5.412127543152764,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-076",
+   "metric": "T-RTO",
+   "filters": {
+    "Market_Position": [
+     "Salary < P25"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.262597622245436,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-077",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Market_Position": [
+     "Salary < P25"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 22.797927461139896,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-078",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Market_Position": [
+     "Salary < P25"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.647798742138365,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-079",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Market_Position": [
+     "Salary < P25"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 51063.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-080",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Market_Position": [
+     "Salary < P25"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.9563753081347577,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-081",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Market_Position": [
+     "Salary < P25"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 63.34223500410847,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-082",
+   "metric": "WF-TO",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.27888470355372,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-083",
+   "metric": "T-VTO",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.27888470355372,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-084",
+   "metric": "T-ITO",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-085",
+   "metric": "T-RTO",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.89381254859982,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-086",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-087",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-088",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-089",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-090",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-091",
+   "metric": "WF-TO",
+   "filters": {
+    "Termination_Type": [
+     "Inv"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.025327449178474,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-092",
+   "metric": "T-VTO",
+   "filters": {
+    "Termination_Type": [
+     "Inv"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-093",
+   "metric": "T-ITO",
+   "filters": {
+    "Termination_Type": [
+     "Inv"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.025327449178474,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-094",
+   "metric": "T-RTO",
+   "filters": {
+    "Termination_Type": [
+     "Inv"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-095",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Termination_Type": [
+     "Inv"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-096",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Termination_Type": [
+     "Inv"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-097",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Termination_Type": [
+     "Inv"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-098",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Termination_Type": [
+     "Inv"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-099",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Termination_Type": [
+     "Inv"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-100",
+   "metric": "WF-TO",
+   "filters": {
+    "Termination_Type": [
+     "Vol",
+     "Inv"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 12.304212152732193,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-101",
+   "metric": "T-VTO",
+   "filters": {
+    "Termination_Type": [
+     "Vol",
+     "Inv"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.27888470355372,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-102",
+   "metric": "T-ITO",
+   "filters": {
+    "Termination_Type": [
+     "Vol",
+     "Inv"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.025327449178474,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-103",
+   "metric": "T-RTO",
+   "filters": {
+    "Termination_Type": [
+     "Vol",
+     "Inv"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.89381254859982,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-104",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Termination_Type": [
+     "Vol",
+     "Inv"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-105",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Termination_Type": [
+     "Vol",
+     "Inv"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-106",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Termination_Type": [
+     "Vol",
+     "Inv"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-107",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Termination_Type": [
+     "Vol",
+     "Inv"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-108",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Termination_Type": [
+     "Vol",
+     "Inv"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-109",
+   "metric": "WF-TO",
+   "filters": {
+    "Regrettable_Flag": [
+     "Non-Regrettable"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.410399604132373,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-110",
+   "metric": "T-VTO",
+   "filters": {
+    "Regrettable_Flag": [
+     "Non-Regrettable"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 3.3850721549538996,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-111",
+   "metric": "T-ITO",
+   "filters": {
+    "Regrettable_Flag": [
+     "Non-Regrettable"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.025327449178474,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-112",
+   "metric": "T-RTO",
+   "filters": {
+    "Regrettable_Flag": [
+     "Non-Regrettable"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-113",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Regrettable_Flag": [
+     "Non-Regrettable"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-114",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Regrettable_Flag": [
+     "Non-Regrettable"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-115",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Regrettable_Flag": [
+     "Non-Regrettable"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-116",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Regrettable_Flag": [
+     "Non-Regrettable"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-117",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Regrettable_Flag": [
+     "Non-Regrettable"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-118",
+   "metric": "WF-TO",
+   "filters": {
+    "Termination_Reason": [
+     "Compensation"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.7573997960069883,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-119",
+   "metric": "T-VTO",
+   "filters": {
+    "Termination_Reason": [
+     "Compensation"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.7573997960069883,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-120",
+   "metric": "T-ITO",
+   "filters": {
+    "Termination_Reason": [
+     "Compensation"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-121",
+   "metric": "T-RTO",
+   "filters": {
+    "Termination_Reason": [
+     "Compensation"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.4665582743403048,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-122",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Termination_Reason": [
+     "Compensation"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-123",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Termination_Reason": [
+     "Compensation"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-124",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Termination_Reason": [
+     "Compensation"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-125",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Termination_Reason": [
+     "Compensation"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-126",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Termination_Reason": [
+     "Compensation"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-127",
+   "metric": "WF-TO",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ],
+    "Termination_Reason": [
+     "Manager"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.201524132091448,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-128",
+   "metric": "T-VTO",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ],
+    "Termination_Reason": [
+     "Manager"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.201524132091448,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-129",
+   "metric": "T-ITO",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ],
+    "Termination_Reason": [
+     "Manager"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-130",
+   "metric": "T-RTO",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ],
+    "Termination_Reason": [
+     "Manager"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 1.7866215071972904,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-131",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ],
+    "Termination_Reason": [
+     "Manager"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-132",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ],
+    "Termination_Reason": [
+     "Manager"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-133",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ],
+    "Termination_Reason": [
+     "Manager"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-134",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ],
+    "Termination_Reason": [
+     "Manager"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-135",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ],
+    "Termination_Reason": [
+     "Manager"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-136",
+   "metric": "WF-TO",
+   "filters": {
+    "Term_Month": [
+     "2026-01"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 1.0744978439352473,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-137",
+   "metric": "T-VTO",
+   "filters": {
+    "Term_Month": [
+     "2026-01"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.7271038041667087,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-138",
+   "metric": "T-ITO",
+   "filters": {
+    "Term_Month": [
+     "2026-01"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.3473940397685386,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-139",
+   "metric": "T-RTO",
+   "filters": {
+    "Term_Month": [
+     "2026-01"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.4382820152893772,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-140",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Term_Month": [
+     "2026-01"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-141",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Term_Month": [
+     "2026-01"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-142",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Term_Month": [
+     "2026-01"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-143",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Term_Month": [
+     "2026-01"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-144",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Term_Month": [
+     "2026-01"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-145",
+   "metric": "WF-TO",
+   "filters": {
+    "Eligible_for_Rehire": [
+     "N"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 3.5143350534724256,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-146",
+   "metric": "T-VTO",
+   "filters": {
+    "Eligible_for_Rehire": [
+     "N"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.2969007200347394,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-147",
+   "metric": "T-ITO",
+   "filters": {
+    "Eligible_for_Rehire": [
+     "N"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 3.2174343334376863,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-148",
+   "metric": "T-RTO",
+   "filters": {
+    "Eligible_for_Rehire": [
+     "N"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-149",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Eligible_for_Rehire": [
+     "N"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-150",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Eligible_for_Rehire": [
+     "N"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-151",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Eligible_for_Rehire": [
+     "N"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-152",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Eligible_for_Rehire": [
+     "N"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-153",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Eligible_for_Rehire": [
+     "N"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-154",
+   "metric": "WF-TO",
+   "filters": {
+    "Status": [
+     "Active"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-155",
+   "metric": "T-VTO",
+   "filters": {
+    "Status": [
+     "Active"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-156",
+   "metric": "T-ITO",
+   "filters": {
+    "Status": [
+     "Active"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-157",
+   "metric": "T-RTO",
+   "filters": {
+    "Status": [
+     "Active"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-158",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Status": [
+     "Active"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-159",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Status": [
+     "Active"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-160",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Status": [
+     "Active"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-161",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Status": [
+     "Active"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-162",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Status": [
+     "Active"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 64.05953328841795,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-163",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Reason": [
+     "Attendance"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.4031516743269865,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-164",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Reason": [
+     "Career Change"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.271831910702561,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-165",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Reason": [
+     "Compensation"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 6.155613919894944,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-166",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Reason": [
+     "Culture"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 13.24688115561392,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-167",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Reason": [
+     "Family"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 5.351280367695338,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-168",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Reason": [
+     "Higher Educ"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.9711096520026263,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-169",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Reason": [
+     "Job Elimination"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.026920551543007,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-170",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Reason": [
+     "Manager"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 17.957977675640183,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-171",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Reason": [
+     "Misconduct"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.847669074195666,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-172",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Reason": [
+     "New Oppty"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 6.615233092580433,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-173",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Reason": [
+     "Performance"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.437294812869338,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-174",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Reason": [
+     "Relocation"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.7905449770190414,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-175",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Reason": [
+     "Retirement"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.9244911359159556,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-176",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Reason": [
+     "Attendance"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.16326530612245,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-177",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Reason": [
+     "Career Change"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.7051228654727195,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-178",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Reason": [
+     "Compensation"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 5.747605164514786,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-179",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Reason": [
+     "Culture"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 12.82798833819242,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-180",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Reason": [
+     "Family"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 5.5810079133694295,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-181",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Reason": [
+     "Higher Educ"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 3.1653477717617657,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-182",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Reason": [
+     "Job Elimination"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.704706372344857,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-183",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Reason": [
+     "Manager"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 17.86755518533944,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-184",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Reason": [
+     "Misconduct"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.454810495626822,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-185",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Reason": [
+     "New Oppty"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 5.830903790087463,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-186",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Reason": [
+     "Performance"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.704706372344857,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-187",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Reason": [
+     "Relocation"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.9154518950437316,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-188",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Reason": [
+     "Retirement"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.331528529779258,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-189",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Termination_Reason": [
+     "Attendance"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-190",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Termination_Reason": [
+     "Career Change"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 10.807514027811662,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-191",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Termination_Reason": [
+     "Compensation"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 9.148572822639668,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-192",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Termination_Reason": [
+     "Culture"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 19.687728714320567,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-193",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Termination_Reason": [
+     "Family"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.953159307148085,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-194",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Termination_Reason": [
+     "Higher Educ"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.415711149060747,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-195",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Termination_Reason": [
+     "Job Elimination"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-196",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Termination_Reason": [
+     "Manager"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 26.689436447914126,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-197",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Termination_Reason": [
+     "Misconduct"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-198",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Termination_Reason": [
+     "New Oppty"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 9.83166626006343,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-199",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Termination_Reason": [
+     "Performance"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-200",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Termination_Reason": [
+     "Relocation"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.147353012929983,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-201",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Termination_Reason": [
+     "Retirement"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.318858258111734,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-202",
+   "metric": "T-SEP-SHARE-Termination_Reason",
+   "filters": {},
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-203",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 21.175311884438607,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-204",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "Tenure_Band": [
+     "10+"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.501641497045306,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-205",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "Tenure_Band": [
+     "2-<5"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 30.039395929087327,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-206",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "Tenure_Band": [
+     "5-<10"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 10.128036769533814,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-207",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "Tenure_Band": [
+     "<1"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 31.155613919894943,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-208",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 21.074552269887548,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-209",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Tenure_Band": [
+     "10+"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.330279050395668,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-210",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Tenure_Band": [
+     "2-<5"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 30.612244897959183,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-211",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Tenure_Band": [
+     "5-<10"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 9.704289879216994,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-212",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Tenure_Band": [
+     "<1"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 31.27863390254061,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-213",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 20.05367162722615,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-214",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Tenure_Band": [
+     "10+"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.587460356184435,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-215",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Tenure_Band": [
+     "2-<5"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 30.739204684069286,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-216",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Tenure_Band": [
+     "5-<10"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 9.53891192973896,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-217",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Tenure_Band": [
+     "<1"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 31.080751402781168,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-218",
+   "metric": "T-SEP-SHARE-Tenure_Band",
+   "filters": {},
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-219",
+   "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+   "filters": {
+    "Eligible_for_Rehire": [
+     "N"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 28.562048588312543,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-220",
+   "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+   "filters": {
+    "Eligible_for_Rehire": [
+     "Y"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 71.43795141168746,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-221",
+   "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Eligible_for_Rehire": [
+     "N"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 29.779258642232403,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-222",
+   "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Eligible_for_Rehire": [
+     "Y"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 70.2207413577676,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-223",
+   "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Eligible_for_Rehire": [
+     "N"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 3.58624054647475,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-224",
+   "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Eligible_for_Rehire": [
+     "Y"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 96.41375945352524,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-225",
+   "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+   "filters": {},
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-226",
+   "metric": "T-SEP-SHARE-Termination_Type",
+   "filters": {
+    "Termination_Type": [
+     "Inv"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 32.715036112934996,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-227",
+   "metric": "T-SEP-SHARE-Termination_Type",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 67.284963887065,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-228",
+   "metric": "T-SEP-SHARE-Termination_Type",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Type": [
+     "Inv"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 34.02748854643898,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-229",
+   "metric": "T-SEP-SHARE-Termination_Type",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Termination_Type": [
+     "Vol"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 65.97251145356101,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-230",
+   "metric": "T-SEP-SHARE-Termination_Type",
+   "filters": {
+    "Termination_Type": [
+     "Inv"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 32.715036112934996,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-231",
+   "metric": "T-SEP-SHARE-Termination_Type",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 67.284963887065,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-232",
+   "metric": "T-SEP-SHARE-Termination_Type",
+   "filters": {},
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-233",
+   "metric": "W-SHARE-Last_Performance_Rating",
+   "filters": {
+    "Last_Performance_Rating": [
+     1
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 1.9987342030583288,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-234",
+   "metric": "W-SHARE-Last_Performance_Rating",
+   "filters": {
+    "Last_Performance_Rating": [
+     2
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.99902002817419,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-235",
+   "metric": "W-SHARE-Last_Performance_Rating",
+   "filters": {
+    "Last_Performance_Rating": [
+     3
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 59.99469181927686,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-236",
+   "metric": "W-SHARE-Last_Performance_Rating",
+   "filters": {
+    "Last_Performance_Rating": [
+     4
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 20.005716502317224,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-237",
+   "metric": "W-SHARE-Last_Performance_Rating",
+   "filters": {
+    "Last_Performance_Rating": [
+     5
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 10.001837447173394,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-238",
+   "metric": "W-SHARE-Last_Performance_Rating",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Last_Performance_Rating": [
+     1
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.2328548644338118,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-239",
+   "metric": "W-SHARE-Last_Performance_Rating",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Last_Performance_Rating": [
+     2
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.974481658692185,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-240",
+   "metric": "W-SHARE-Last_Performance_Rating",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Last_Performance_Rating": [
+     3
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 61.29718234981393,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-241",
+   "metric": "W-SHARE-Last_Performance_Rating",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Last_Performance_Rating": [
+     4
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 19.24508240297714,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-242",
+   "metric": "W-SHARE-Last_Performance_Rating",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Last_Performance_Rating": [
+     5
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 9.250398724082935,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-243",
+   "metric": "W-SHARE-Last_Performance_Rating",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Last_Performance_Rating": [
+     3
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-244",
+   "metric": "W-SHARE-Tenure_Band",
+   "filters": {
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 13.448071701271921,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-245",
+   "metric": "W-SHARE-Tenure_Band",
+   "filters": {
+    "Tenure_Band": [
+     "10+"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 12.159817071925849,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-246",
+   "metric": "W-SHARE-Tenure_Band",
+   "filters": {
+    "Tenure_Band": [
+     "2-<5"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 38.21890120659031,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-247",
+   "metric": "W-SHARE-Tenure_Band",
+   "filters": {
+    "Tenure_Band": [
+     "5-<10"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 28.166023560155978,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-248",
+   "metric": "W-SHARE-Tenure_Band",
+   "filters": {
+    "Tenure_Band": [
+     "<1"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.00718646005594,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-249",
+   "metric": "W-SHARE-Tenure_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 13.131313131313131,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-250",
+   "metric": "W-SHARE-Tenure_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Tenure_Band": [
+     "10+"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 10.84529505582137,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-251",
+   "metric": "W-SHARE-Tenure_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Tenure_Band": [
+     "2-<5"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 40.08506113769272,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-252",
+   "metric": "W-SHARE-Tenure_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Tenure_Band": [
+     "5-<10"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 28.017012227538544,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-253",
+   "metric": "W-SHARE-Tenure_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Tenure_Band": [
+     "<1"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.9213184476342375,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-254",
+   "metric": "W-SHARE-Tenure_Band",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-255",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "Level_Band": [
+     1
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 36.09767052530573,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-256",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "Level_Band": [
+     10
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.0020416079704375168,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-257",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "Level_Band": [
+     2
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 25.34452134501133,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-258",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "Level_Band": [
+     3
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 28.71725771217411,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-259",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "Level_Band": [
+     4
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.9091892774749395,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-260",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "Level_Band": [
+     5
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 1.5863293930299505,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-261",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "Level_Band": [
+     6
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.2102856209550642,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-262",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "Level_Band": [
+     7
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.08370592678793819,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-263",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "Level_Band": [
+     8
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.03266572752700027,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-264",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "Level_Band": [
+     9
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.016332863763500134,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-265",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Level_Band": [
+     1
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 36.46996278575226,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-266",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Level_Band": [
+     10
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-267",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Level_Band": [
+     2
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 26.262626262626263,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-268",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Level_Band": [
+     3
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 26.953748006379584,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-269",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Level_Band": [
+     4
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.027644869750134,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-270",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Level_Band": [
+     5
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 1.648059542796385,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-271",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Level_Band": [
+     6
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.2658160552897395,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-272",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Level_Band": [
+     7
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.2126528442317916,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-273",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Level_Band": [
+     8
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.1063264221158958,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-274",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Level_Band": [
+     9
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.0531632110579479,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-275",
+   "metric": "W-SHARE-Level_Band",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Level_Band": [
+     3
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-276",
+   "metric": "W-SHARE-Market_Position",
+   "filters": {
+    "Market_Position": [
+     "P25 <= Salary < P50"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 33.63344970498765,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-277",
+   "metric": "W-SHARE-Market_Position",
+   "filters": {
+    "Market_Position": [
+     "P50 <= Salary < P75"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 27.653579959576163,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-278",
+   "metric": "W-SHARE-Market_Position",
+   "filters": {
+    "Market_Position": [
+     "Salary < P25"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 19.87709520017966,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-279",
+   "metric": "W-SHARE-Market_Position",
+   "filters": {
+    "Market_Position": [
+     "Salary >= P75"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 18.83587513525653,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-280",
+   "metric": "W-SHARE-Market_Position",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Market_Position": [
+     "P25 <= Salary < P50"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 32.482721956406166,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-281",
+   "metric": "W-SHARE-Market_Position",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Market_Position": [
+     "P50 <= Salary < P75"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 27.060074428495483,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-282",
+   "metric": "W-SHARE-Market_Position",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Market_Position": [
+     "Salary < P25"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 20.04253056884636,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-283",
+   "metric": "W-SHARE-Market_Position",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Market_Position": [
+     "Salary >= P75"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 20.414673046251995,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-284",
+   "metric": "W-SHARE-Market_Position",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Market_Position": [
+     "P25 <= Salary < P50"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-285",
+   "metric": "W-SHARE-Gender",
+   "filters": {
+    "Gender": [
+     "Female"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 50.05410261121659,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-286",
+   "metric": "W-SHARE-Gender",
+   "filters": {
+    "Gender": [
+     "Male"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 48.130907903064454,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-287",
+   "metric": "W-SHARE-Gender",
+   "filters": {
+    "Gender": [
+     "Other"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 1.8149894857189524,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-288",
+   "metric": "W-SHARE-Gender",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Gender": [
+     "Female"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 49.441786283891545,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-289",
+   "metric": "W-SHARE-Gender",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Gender": [
+     "Male"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 49.335459861775654,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-290",
+   "metric": "W-SHARE-Gender",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "Gender": [
+     "Other"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 1.2227538543328016,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-291",
+   "metric": "W-SHARE-Gender",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "Gender": [
+     "Female"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-292",
+   "metric": "W-SHARE-FT/PT",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 83.82434005022355,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-293",
+   "metric": "W-SHARE-FT/PT",
+   "filters": {
+    "FT/PT": [
+     "PT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 16.175659949776446,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-294",
+   "metric": "W-SHARE-FT/PT",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 84.26368952684741,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-295",
+   "metric": "W-SHARE-FT/PT",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ],
+    "FT/PT": [
+     "PT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 15.736310473152578,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-296",
+   "metric": "W-SHARE-FT/PT",
+   "filters": {
+    "Termination_Type": [
+     "Vol"
+    ],
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "not_applicable",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-297",
+   "metric": "WF-TO",
+   "filters": {
+    "Gender": [
+     "Male"
+    ],
+    "Division_Name": [
+     "Product & Strategy"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.218419415059117,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-298",
+   "metric": "T-VTO",
+   "filters": {
+    "Gender": [
+     "Male"
+    ],
+    "Division_Name": [
+     "Product & Strategy"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 5.102675793403858,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-299",
+   "metric": "T-ITO",
+   "filters": {
+    "Gender": [
+     "Male"
+    ],
+    "Division_Name": [
+     "Product & Strategy"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.115743621655258,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-300",
+   "metric": "T-RTO",
+   "filters": {
+    "Gender": [
+     "Male"
+    ],
+    "Division_Name": [
+     "Product & Strategy"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 3.8581207218419413,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-301",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Gender": [
+     "Male"
+    ],
+    "Division_Name": [
+     "Product & Strategy"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 11.594202898550725,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-302",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Gender": [
+     "Male"
+    ],
+    "Division_Name": [
+     "Product & Strategy"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-303",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Gender": [
+     "Male"
+    ],
+    "Division_Name": [
+     "Product & Strategy"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 109524.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-304",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Gender": [
+     "Male"
+    ],
+    "Division_Name": [
+     "Product & Strategy"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.5298640296662547,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-305",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Gender": [
+     "Male"
+    ],
+    "Division_Name": [
+     "Product & Strategy"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 68.72682323856613,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-306",
+   "metric": "WF-TO",
+   "filters": {
+    "Hire_Source": [
+     "Career Site"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 12.700273544353262,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-307",
+   "metric": "T-VTO",
+   "filters": {
+    "Hire_Source": [
+     "Career Site"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.531978637488603,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-308",
+   "metric": "T-ITO",
+   "filters": {
+    "Hire_Source": [
+     "Career Site"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.168294906864661,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-309",
+   "metric": "T-RTO",
+   "filters": {
+    "Hire_Source": [
+     "Career Site"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.7284095349746,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-310",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Hire_Source": [
+     "Career Site"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 18.867924528301888,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-311",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Hire_Source": [
+     "Career Site"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 10.803324099722992,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-312",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Hire_Source": [
+     "Career Site"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 67718.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-313",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Hire_Source": [
+     "Career Site"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.5607499670488996,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-314",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Hire_Source": [
+     "Career Site"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 64.00421774087255,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-315",
+   "metric": "WF-TO",
+   "filters": {
+    "Level_Band": [
+     1
+    ],
+    "Last_Performance_Rating": [
+     1,
+     2
+    ],
+    "Gender": [
+     "Female"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 25.59652928416486,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-316",
+   "metric": "T-VTO",
+   "filters": {
+    "Level_Band": [
+     1
+    ],
+    "Last_Performance_Rating": [
+     1,
+     2
+    ],
+    "Gender": [
+     "Female"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.6030368763557483,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-317",
+   "metric": "T-ITO",
+   "filters": {
+    "Level_Band": [
+     1
+    ],
+    "Last_Performance_Rating": [
+     1,
+     2
+    ],
+    "Gender": [
+     "Female"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 22.99349240780911,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-318",
+   "metric": "T-RTO",
+   "filters": {
+    "Level_Band": [
+     1
+    ],
+    "Last_Performance_Rating": [
+     1,
+     2
+    ],
+    "Gender": [
+     "Female"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-319",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Level_Band": [
+     1
+    ],
+    "Last_Performance_Rating": [
+     1,
+     2
+    ],
+    "Gender": [
+     "Female"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 33.80281690140845,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-320",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Level_Band": [
+     1
+    ],
+    "Last_Performance_Rating": [
+     1,
+     2
+    ],
+    "Gender": [
+     "Female"
+    ]
+   },
+   "expected_state": "undefined",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-321",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Level_Band": [
+     1
+    ],
+    "Last_Performance_Rating": [
+     1,
+     2
+    ],
+    "Gender": [
+     "Female"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 50900.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-322",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Level_Band": [
+     1
+    ],
+    "Last_Performance_Rating": [
+     1,
+     2
+    ],
+    "Gender": [
+     "Female"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 0.36745142857142865,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-323",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Level_Band": [
+     1
+    ],
+    "Last_Performance_Rating": [
+     1,
+     2
+    ],
+    "Gender": [
+     "Female"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 64.8,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-324",
+   "metric": "WF-TO",
+   "filters": {
+    "Level_Band": [
+     10,
+     9
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-325",
+   "metric": "T-VTO",
+   "filters": {
+    "Level_Band": [
+     10,
+     9
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-326",
+   "metric": "T-ITO",
+   "filters": {
+    "Level_Band": [
+     10,
+     9
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-327",
+   "metric": "T-RTO",
+   "filters": {
+    "Level_Band": [
+     10,
+     9
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-328",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Level_Band": [
+     10,
+     9
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-329",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Level_Band": [
+     10,
+     9
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-330",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Level_Band": [
+     10,
+     9
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-331",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Level_Band": [
+     10,
+     9
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-332",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Level_Band": [
+     10,
+     9
+    ],
+    "Last_Performance_Rating": [
+     5
+    ],
+    "Tenure_Band": [
+     "1-<2"
+    ]
+   },
+   "expected_state": "no_data",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-333",
+   "metric": "WF-TO",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 12.307247842259217,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-334",
+   "metric": "T-VTO",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.248167274565743,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-335",
+   "metric": "T-ITO",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.059080567693474,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-336",
+   "metric": "T-RTO",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.8968979090679285,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-337",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 17.785800240673886,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-338",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.900414937759336,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-339",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 67794.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-340",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.5368042768766133,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-341",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 64.138535729943,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-342",
+   "metric": "WF-TO",
+   "filters": {
+    "Division_Name": [
+     "Sales Support",
+     "Talent Management"
+    ],
+    "FT/PT": [
+     "PT"
+    ],
+    "Location": [
+     "New York"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-343",
+   "metric": "T-VTO",
+   "filters": {
+    "Division_Name": [
+     "Sales Support",
+     "Talent Management"
+    ],
+    "FT/PT": [
+     "PT"
+    ],
+    "Location": [
+     "New York"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-344",
+   "metric": "T-ITO",
+   "filters": {
+    "Division_Name": [
+     "Sales Support",
+     "Talent Management"
+    ],
+    "FT/PT": [
+     "PT"
+    ],
+    "Location": [
+     "New York"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-345",
+   "metric": "T-RTO",
+   "filters": {
+    "Division_Name": [
+     "Sales Support",
+     "Talent Management"
+    ],
+    "FT/PT": [
+     "PT"
+    ],
+    "Location": [
+     "New York"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-346",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Division_Name": [
+     "Sales Support",
+     "Talent Management"
+    ],
+    "FT/PT": [
+     "PT"
+    ],
+    "Location": [
+     "New York"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-347",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Division_Name": [
+     "Sales Support",
+     "Talent Management"
+    ],
+    "FT/PT": [
+     "PT"
+    ],
+    "Location": [
+     "New York"
+    ]
+   },
+   "expected_state": "undefined",
+   "expected_value": null,
+   "tolerance": 0
+  },
+  {
+   "id": "DV-348",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Division_Name": [
+     "Sales Support",
+     "Talent Management"
+    ],
+    "FT/PT": [
+     "PT"
+    ],
+    "Location": [
+     "New York"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 64608.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-349",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Division_Name": [
+     "Sales Support",
+     "Talent Management"
+    ],
+    "FT/PT": [
+     "PT"
+    ],
+    "Location": [
+     "New York"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 1.9788888888888887,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-350",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Division_Name": [
+     "Sales Support",
+     "Talent Management"
+    ],
+    "FT/PT": [
+     "PT"
+    ],
+    "Location": [
+     "New York"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 44.44444444444444,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-351",
+   "metric": "WF-TO",
+   "filters": {
+    "Location": [
+     "Baltimore"
+    ],
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 11.498383039885017,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-352",
+   "metric": "T-VTO",
+   "filters": {
+    "Location": [
+     "Baltimore"
+    ],
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.473948975925261,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-353",
+   "metric": "T-ITO",
+   "filters": {
+    "Location": [
+     "Baltimore"
+    ],
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.024434063959756,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-354",
+   "metric": "T-RTO",
+   "filters": {
+    "Location": [
+     "Baltimore"
+    ],
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.743083003952569,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-355",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Location": [
+     "Baltimore"
+    ],
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 19.25925925925926,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-356",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Location": [
+     "Baltimore"
+    ],
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 10.778443113772456,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-357",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Location": [
+     "Baltimore"
+    ],
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 68757.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-358",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Location": [
+     "Baltimore"
+    ],
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.5498332124728065,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-359",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Location": [
+     "Baltimore"
+    ],
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 64.82958665699782,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-360",
+   "metric": "WF-TO",
+   "filters": {
+    "BU_Name": [
+     "Finance",
+     "Operations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 7.2003789673140695,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-361",
+   "metric": "T-VTO",
+   "filters": {
+    "BU_Name": [
+     "Finance",
+     "Operations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 5.3813358597820935,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-362",
+   "metric": "T-ITO",
+   "filters": {
+    "BU_Name": [
+     "Finance",
+     "Operations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 1.8190431075319753,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-363",
+   "metric": "T-RTO",
+   "filters": {
+    "BU_Name": [
+     "Finance",
+     "Operations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.2738038844149693,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-364",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "BU_Name": [
+     "Finance",
+     "Operations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 13.152804642166345,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-365",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "BU_Name": [
+     "Finance",
+     "Operations"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-366",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "BU_Name": [
+     "Finance",
+     "Operations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 58036.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-367",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "BU_Name": [
+     "Finance",
+     "Operations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.5225420875420874,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-368",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "BU_Name": [
+     "Finance",
+     "Operations"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 68.70557426112981,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-369",
+   "metric": "WF-TO",
+   "filters": {
+    "Location": [
+     "Austin"
+    ],
+    "Last_Performance_Rating": [
+     4
+    ],
+    "Division_Name": [
+     "Supply Chain & Logistics"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 3.9215686274509802,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-370",
+   "metric": "T-VTO",
+   "filters": {
+    "Location": [
+     "Austin"
+    ],
+    "Last_Performance_Rating": [
+     4
+    ],
+    "Division_Name": [
+     "Supply Chain & Logistics"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 3.9215686274509802,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-371",
+   "metric": "T-ITO",
+   "filters": {
+    "Location": [
+     "Austin"
+    ],
+    "Last_Performance_Rating": [
+     4
+    ],
+    "Division_Name": [
+     "Supply Chain & Logistics"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-372",
+   "metric": "T-RTO",
+   "filters": {
+    "Location": [
+     "Austin"
+    ],
+    "Last_Performance_Rating": [
+     4
+    ],
+    "Division_Name": [
+     "Supply Chain & Logistics"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 3.9215686274509802,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-373",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Location": [
+     "Austin"
+    ],
+    "Last_Performance_Rating": [
+     4
+    ],
+    "Division_Name": [
+     "Supply Chain & Logistics"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-374",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Location": [
+     "Austin"
+    ],
+    "Last_Performance_Rating": [
+     4
+    ],
+    "Division_Name": [
+     "Supply Chain & Logistics"
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-375",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Location": [
+     "Austin"
+    ],
+    "Last_Performance_Rating": [
+     4
+    ],
+    "Division_Name": [
+     "Supply Chain & Logistics"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 45328.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-376",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Location": [
+     "Austin"
+    ],
+    "Last_Performance_Rating": [
+     4
+    ],
+    "Division_Name": [
+     "Supply Chain & Logistics"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 3.378846153846153,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-377",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Location": [
+     "Austin"
+    ],
+    "Last_Performance_Rating": [
+     4
+    ],
+    "Division_Name": [
+     "Supply Chain & Logistics"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 65.38461538461539,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-378",
+   "metric": "WF-TO",
+   "filters": {
+    "Market_Position": [
+     "Salary >= P75"
+    ],
+    "Level_Band": [
+     6,
+     10
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 6.451612903225806,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-379",
+   "metric": "T-VTO",
+   "filters": {
+    "Market_Position": [
+     "Salary >= P75"
+    ],
+    "Level_Band": [
+     6,
+     10
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-380",
+   "metric": "T-ITO",
+   "filters": {
+    "Market_Position": [
+     "Salary >= P75"
+    ],
+    "Level_Band": [
+     6,
+     10
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 6.451612903225806,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-381",
+   "metric": "T-RTO",
+   "filters": {
+    "Market_Position": [
+     "Salary >= P75"
+    ],
+    "Level_Band": [
+     6,
+     10
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-382",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Market_Position": [
+     "Salary >= P75"
+    ],
+    "Level_Band": [
+     6,
+     10
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 50.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-383",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Market_Position": [
+     "Salary >= P75"
+    ],
+    "Level_Band": [
+     6,
+     10
+    ]
+   },
+   "expected_state": "zero",
+   "expected_value": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-384",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Market_Position": [
+     "Salary >= P75"
+    ],
+    "Level_Band": [
+     6,
+     10
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 271554.0,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-385",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Market_Position": [
+     "Salary >= P75"
+    ],
+    "Level_Band": [
+     6,
+     10
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.019375,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-386",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Market_Position": [
+     "Salary >= P75"
+    ],
+    "Level_Band": [
+     6,
+     10
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 62.5,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-387",
+   "metric": "WF-TO",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 12.274990957905572,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-388",
+   "metric": "T-VTO",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.324291238906046,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-389",
+   "metric": "T-ITO",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 3.950699718999527,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-390",
+   "metric": "T-RTO",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.991236123862783,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-391",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 17.4055829228243,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-392",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 9.89678202792957,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-393",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 66427.5,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-394",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.518937689798673,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-395",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 64.27286019570352,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-396",
+   "metric": "WF-TO",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 12.274990957905572,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-397",
+   "metric": "T-VTO",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 8.324291238906046,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-398",
+   "metric": "T-ITO",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 3.950699718999527,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-399",
+   "metric": "T-RTO",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 4.991236123862783,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-400",
+   "metric": "T-FYH-EXIT",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 17.4055829228243,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-401",
+   "metric": "MG-FLAG-SHARE",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 9.89678202792957,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-402",
+   "metric": "CP-FTE-MED",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 66427.5,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-403",
+   "metric": "CP-INCR-MEAN",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 2.518937689798673,
+   "tolerance": 1e-09
+  },
+  {
+   "id": "DV-404",
+   "metric": "SV-DS4-RR",
+   "filters": {
+    "Hire_Source": [
+     "Job Board"
+    ]
+   },
+   "expected_state": "valid",
+   "expected_value": 64.27286019570352,
+   "tolerance": 1e-09
+  }
+ ]
+}
