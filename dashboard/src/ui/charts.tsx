@@ -65,9 +65,9 @@ export function Columns({ table, label, value }: { table: ReportTable; label: st
         const v = cellValue(r[value] ?? null) ?? 0;
         return (
           <div key={i} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-0.5">
-            <span className="tnum text-[10px] font-semibold text-ink">{displayText(col.fmt, r[value] ?? null)}</span>
+            <span className="tnum hidden text-[10px] font-semibold text-ink sm:block">{displayText(col.fmt, r[value] ?? null)}</span>
             <span className="w-full rounded-t-sm bg-teal-600" style={{ height: `${(80 * v) / max}%` }} />
-            <span className="truncate text-[10px] text-ink-2">{String(r[label])}</span>
+            <span className="truncate text-[10px] text-ink-2" title={String(r[label])}><span className="sm:hidden">{String(r[label]).slice(0, 1)}</span><span className="hidden sm:inline">{String(r[label])}</span></span>
           </div>);
       })}
     </div>);

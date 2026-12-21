@@ -201,7 +201,7 @@ export const METRICS: Record<string, MetricDef> = {
   'MG-FLAG-SHARE': {
     term: 'active',
     id: 'MG-FLAG-SHARE', name: 'Share of active people managers flagged for review', unit: 'pct', population: 'active',
-    specRef: 'Flagged managers / active people managers (named as a Manager_ID in DS1 or DS2), managers\' own attributes',
+    specRef: 'Flagged managers / active people managers (anyone named as a manager in DS1 or DS2), managers\' own attributes',
     compute(t, m) {
       const act = isActive(t); const mg = col(t, 'Is_Manager'), f = col(t, 'Is_Flagged_Manager'); let num = 0, den = 0;
       for (let i = 0; i < t.rows; i++) if (m[i] && act(i) && mg[i]) { den++; if (f[i]) num++; }
