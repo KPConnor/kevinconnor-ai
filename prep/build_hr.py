@@ -1,8 +1,9 @@
 """Build the browser workforce table from the frozen KPC v9.3.1 release.
 
-Reads DS1, DS2 and DS4 (DS4 only to compute the fixed manager flag; no survey
-value leaves this script). Writes:
-  dashboard/public/data/hr.json   columnar, dictionary-encoded, no Employee_ID/Manager_ID
+Reads DS1, DS2, DS4, DS5, DS6. Writes, from one build (shared build id):
+  dashboard/public/data/hr.json            columnar, dictionary-encoded, no Employee_ID/Manager_ID
+  dashboard/public/data/survey_rows_ds{4,5,6}.json  one row per respondent: hr_row + integer scores
+                                            (no IDs, no comments; OD-09, 2026-12-21)
   evidence/prep_provenance.json   input hashes vs frozen manifest, row counts, checks
 Usage: python3 -I prep/build_hr.py <frozen_release_dir> <manifest_path>
 """
@@ -22,7 +23,7 @@ for line in MANIFEST.read_text().splitlines():
     if line and not line.startswith('#'):
         h, path = line.split(None, 1); manifest[path.strip().lstrip('./')] = h
 inputs = {}
-for f in ['DS1_Active_Employees.csv', 'DS2_Terminations.csv', 'DS4_Annual_Survey.csv']:
+for f in ['DS1_Active_Employees.csv', 'DS2_Terminations.csv', 'DS4_Annual_Survey.csv', 'DS5_New_Hire_Survey.csv', 'DS6_Exit_Survey.csv']:
     h = sha(SRC / 'data' / f); exp = manifest.get('data/' + f)
     assert h == exp, f'{f} hash {h} != manifest {exp}'
     inputs[f] = h
@@ -60,8 +61,9 @@ p['Is_Manager'] = p.Employee_ID.isin(managers)
 p['Is_Flagged_Manager'] = p.Employee_ID.isin(flagged)
 p['Reports_To_Flagged_Manager'] = p.Manager_ID.isin(flagged)
 p['Term_Month'] = p.Termination_Date.str[:7]
-p = p.drop(columns=['Employee_ID', 'Manager_ID', 'Hire_Date', 'Termination_Date'])  # identifiers and exact dates out
 p = p.sample(frac=1, random_state=20261218).reset_index(drop=True)                    # row order carries no ID order
+row_of = pd.Series(p.index.values, index=p.Employee_ID)                               # prep-only map, never published
+p = p.drop(columns=['Employee_ID', 'Manager_ID', 'Hire_Date', 'Termination_Date'])  # identifiers and exact dates out
 
 cols = {}
 for c in p.columns:
@@ -74,8 +76,34 @@ for c in p.columns:
         cat = pd.Categorical(v.where(v.notna(), None))
         cols[c] = {'type': 'cat', 'dict': [str(x) for x in cat.categories],
                    'values': [int(x) for x in cat.codes]}   # -1 = missing
+body = json.dumps(cols, separators=(',', ':'), sort_keys=True)
+BUILD = hashlib.sha256(body.encode()).hexdigest()[:16]          # ties survey files to this exact hr.json row order
 out = ROOT / 'dashboard/public/data/hr.json'
-out.write_text(json.dumps({'source': 'KPC v9.3.1 synthetic release', 'rows': len(p), 'columns': cols}, separators=(',', ':')))
+out.write_text(json.dumps({'source': 'KPC v9.3.1 synthetic release', 'build': BUILD, 'rows': len(p), 'columns': cols}, separators=(',', ':')))
+
+# ---- survey score rows (OD-09) ----
+SURVEYS = {
+  'ds4': ('DS4_Annual_Survey.csv', ['Engagement_Score', 'Job_Satisfaction', 'Growth_Opportunities', 'Recognition',
+          'Work_Life_Balance', 'Trust_in_Leadership', 'Intent_to_Stay_12mo', 'Manager_Relationship', 'Pay_Benefits']),
+  'ds5': ('DS5_New_Hire_Survey.csv', ['Onboarding_Experience', 'Role_Clarity', 'Training_Quality',
+          'Manager_Support_First90Days', 'Feeling_Welcome', 'Preparedness_to_Perform', 'First_Year_Intent_to_Stay']),
+  'ds6': ('DS6_Exit_Survey.csv', ['Job_Satisfaction', 'Manager_Relationship', 'Growth_Opportunities', 'Work_Life_Balance',
+          'Pay_Benefits', 'Likelihood_to_Recommend_Company', 'Trust_in_Leadership', 'Engagement_Score', 'Recognition']),
+}
+survey_out = {}
+for key, (fname, measures) in SURVEYS.items():
+    src = pd.read_csv(SRC / 'data' / fname, usecols=['Employee_ID'] + measures)
+    missing = ~src.Employee_ID.isin(row_of.index)
+    assert not missing.any(), f'{fname}: {int(missing.sum())} respondents have no workforce row'   # fail loudly
+    assert src.Employee_ID.is_unique, f'{fname}: duplicate respondent IDs'                     # frozen files: 1 row each
+    hr_row = row_of.loc[src.Employee_ID].to_numpy()
+    sc = {'hr_row': {'type': 'num', 'values': [int(x) for x in hr_row]}}
+    for m in measures:
+        sc[m] = {'type': 'num', 'values': [None if pd.isna(x) else int(x) for x in src[m]]}
+    f = ROOT / f'dashboard/public/data/survey_rows_{key}.json'
+    f.write_text(json.dumps({'source': f'KPC v9.3.1 synthetic release, {fname} (scores only)', 'hr_build': BUILD,
+                             'survey': key.upper(), 'measures': measures, 'rows': len(src), 'columns': sc}, separators=(',', ':')))
+    survey_out[key] = {'path': str(f.relative_to(ROOT)), 'rows': len(src), 'sha256': sha(f), 'bytes': f.stat().st_size}
 
 prov = {'inputs_sha256_match_frozen_manifest': inputs, 'manifest': str(MANIFEST.name),
         'rows': {'DS1': len(a), 'DS2': len(t), 'hr_json': len(p)},
@@ -83,7 +111,9 @@ prov = {'inputs_sha256_match_frozen_manifest': inputs, 'manifest': str(MANIFEST.
                    'fy_start_headcount': int(p.FY_Start_HC.sum()), 'fy_end_headcount': len(a),
                    'company_turnover_pct': round(100 * len(t) / ((int(p.FY_Start_HC.sum()) + len(a)) / 2), 2)},
         'removed_fields': ['Employee_ID', 'Manager_ID', 'Hire_Date', 'Termination_Date (kept as month)',
-                           'all DS4/DS5/DS6 values'],
-        'output': {'path': 'dashboard/public/data/hr.json', 'sha256': sha(out), 'bytes': out.stat().st_size}}
+                           'survey comments and all non-score survey columns'],
+        'build': BUILD,
+        'output': {'path': 'dashboard/public/data/hr.json', 'sha256': sha(out), 'bytes': out.stat().st_size},
+        'survey_outputs': survey_out}
 (ROOT / 'evidence/prep_provenance.json').write_text(json.dumps(prov, indent=2))
 print(json.dumps(prov['checks']), prov['output'])

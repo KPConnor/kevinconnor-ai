@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parseTable } from '../src/engine/data';
 import { evaluate, METRICS } from '../src/engine/metrics';
-import { SurveyIndex, CONFIDENTIALITY_MESSAGE } from '../src/engine/survey';
 
 const t = parseTable(JSON.parse(readFileSync(new URL('../public/data/hr.json', import.meta.url), 'utf8')));
 const exp = JSON.parse(readFileSync(new URL('./fixtures/expected_dev.json', import.meta.url), 'utf8')).cases;
@@ -45,27 +44,5 @@ describe('result states', () => {
   it('zero vs undefined: terminated-only population has 0 active headcount and an undefined reporting share', () => {
     expect(evaluate(t, 'WF-HC', { Status: ['Terminated'] }).state).toBe('zero');
     expect(evaluate(t, 'MG-RPT', { Status: ['Terminated'] }).state).toBe('undefined');
-  });
-});
-
-describe('survey lookup (published cells only)', () => {
-  const file = {
-    measures: ['Intent_to_Stay_12mo'], min_n: 5, cells: [
-      { org_level: 'Company', org: 'All', attr: null, value: null, n: 100, mean: { Intent_to_Stay_12mo: 3.1 } },
-      { org_level: 'BU', org: 'IT', attr: 'Gender', value: 'Female', n: 5, mean: { Intent_to_Stay_12mo: 2.9 } },
-    ] };
-  const s = new SurveyIndex(file);
-  it('published cell -> valid with n', () => {
-    expect(s.lookup('Intent_to_Stay_12mo', { BU_Name: ['IT'], Gender: ['Female'] })).toMatchObject({ state: 'valid', value: 2.9, numerator: 5 });
-  });
-  it('unpublished cell, two attributes, or multi-select -> suppressed with the approved message', () => {
-    for (const f of [{ BU_Name: ['IT'], Gender: ['Male'] }, { BU_Name: ['IT'], Gender: ['Female'], Level_Band: ['L3'] },
-      { BU_Name: ['IT', 'Sales'] }, { Gender: ['Female', 'Male'] }]) {
-      const r = s.lookup('Intent_to_Stay_12mo', f);
-      expect(r.state).toBe('suppressed'); expect(r.message).toBe(CONFIDENTIALITY_MESSAGE); expect(r.value).toBeNull();
-    }
-  });
-  it('workforce-only filter -> not applicable, never silently ignored', () => {
-    expect(s.lookup('Intent_to_Stay_12mo', { Termination_Reason: ['Pay'] }).state).toBe('not_applicable');
   });
 });

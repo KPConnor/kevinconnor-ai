@@ -1,5 +1,5 @@
 // Technical proof of concept (not the final UI): shared engine, filters, drill-down, chart-to-filter,
-// survey panel with confidentiality states. Visual design comes from the approved renders later.
+// survey panel computed from synthetic survey rows with the 5+ display threshold (OD-09). Visual design comes from the approved renders later.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as echarts from 'echarts/core';
 import { BarChart } from 'echarts/charts';
@@ -8,7 +8,7 @@ import { CanvasRenderer } from 'echarts/renderers';
 import { parseTable, type Table } from './engine/data';
 import { applyFilters, type Filters } from './engine/filters';
 import { evaluate, type MetricResult } from './engine/metrics';
-import { SurveyIndex, CONFIDENTIALITY_TITLE, CONFIDENTIALITY_MESSAGE, type SurveyFile } from './engine/survey';
+import { parseSurvey, evaluateSurvey, formatSurveyMean, OnceNotice, INSUFFICIENT_TITLE, INSUFFICIENT_MESSAGE, type RawSurvey, type SurveyTable, type SurveyMetric } from './engine/survey';
 echarts.use([BarChart, GridComponent, TooltipComponent, CanvasRenderer]);
 
 declare global { interface Window { __perf: { loadMs?: number; filterMs: number[] } } }
@@ -28,16 +28,19 @@ const fmt = (r: MetricResult, unit: string) =>
 
 export default function App() {
   const [t, setT] = useState<Table | null>(null);
-  const [sv, setSv] = useState<SurveyIndex | null>(null);
+  const [sv, setSv] = useState<SurveyTable[] | null>(null);
+  const notice = useRef(new OnceNotice());
   const [f, setF] = useState<Filters>({});
   const [popup, setPopup] = useState(false);
-  const lastBlocked = useRef(false);
   const chartEl = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const t0 = performance.now();
-    Promise.all([fetch('data/hr.json').then((r) => r.json()), fetch('data/survey_ds4.json').then((r) => r.json())])
-      .then(([hr, s]: [Parameters<typeof parseTable>[0], SurveyFile]) => { setT(parseTable(hr)); setSv(new SurveyIndex(s)); window.__perf.loadMs = performance.now() - t0; });
+    Promise.all(['hr', 'survey_rows_ds4', 'survey_rows_ds5', 'survey_rows_ds6'].map((n) => fetch(`data/${n}.json`).then((r) => r.json())))
+      .then(([hr, ...s]) => {
+        const ht = parseTable(hr); setT(ht); setSv((s as RawSurvey[]).map((r) => parseSurvey(r, ht, hr.build)));
+        window.__perf.loadMs = performance.now() - t0;
+      });
   }, []);
 
   const view = useMemo(() => {
@@ -50,13 +53,18 @@ export default function App() {
     if (dc.type === 'cat') for (let i = 0; i < t.rows; i++) if (mask[i] && dc.values[i] >= 0) depts.add(dc.dict[dc.values[i]]);
     const bars = [...depts].map((d) => [d, evaluate(t, 'WF-TO', { ...base, Dept_Name: [d] })] as const)
       .filter(([, r]) => r.state === 'valid' || r.state === 'zero').sort((a, b) => b[1].value! - a[1].value!).slice(0, 15);
-    const survey = ['Intent_to_Stay_12mo', 'Engagement_Score'].map((m) => [m, sv.lookup(m, f)] as const);
+    const hrMask = applyFilters(t, f);   // one workforce filter pass shared by every survey metric
+    const panel: [string, number, SurveyMetric, string | null][] = [
+      ['DS4 Intent to stay (mean, 1–5)', 0, 'mean', 'Intent_to_Stay_12mo'], ['DS4 Engagement (mean, 1–5)', 0, 'mean', 'Engagement_Score'],
+      ['DS4 Low intent to stay (answered 1–2)', 0, 'lit_n', null], ['DS4 Low intent to stay %', 0, 'lit_pct', null],
+      ['DS5 First-year intent to stay (mean)', 1, 'mean', 'First_Year_Intent_to_Stay'], ['DS6 Manager relationship (exit, mean)', 2, 'mean', 'Manager_Relationship']];
+    const survey = panel.map(([label, i, m, meas]) => [label, m, evaluateSurvey(t, sv[i], m, meas, f, hrMask)] as const);
     window.__perf.filterMs.push(performance.now() - t0);
     return { k, bars, survey };
   }, [t, sv, f]);
 
-  const blocked = !!view?.survey.some(([, r]) => r.state === 'suppressed');
-  useEffect(() => { if (blocked && !lastBlocked.current) setPopup(true); lastBlocked.current = blocked; }, [blocked]);
+  const blocked = !!view?.survey.some(([, , r]) => r.state === 'suppressed');
+  useEffect(() => { if (notice.current.shouldShow(blocked)) setPopup(true); }, [blocked]);
 
   useEffect(() => {
     if (!chartEl.current || !view) return;
@@ -108,19 +116,21 @@ export default function App() {
       <div className="grid md:grid-cols-3 gap-4">
         <div className="md:col-span-2 border rounded p-2"><div className="text-sm font-medium">Turnover by department (click a bar to filter)</div>
           <div ref={chartEl} style={{ height: 420 }} /></div>
-        <div className="border rounded p-2" data-testid="survey-panel"><div className="text-sm font-medium mb-2">Annual survey (DS4, 1–5)</div>
-          {view.survey.map(([m, r]) => (
-            <div key={m} className="mb-2"><div className="text-xs text-slate-500">{m.replaceAll('_', ' ')}</div>
-              {r.state === 'valid' ? <div className="text-lg font-semibold">{r.value!.toFixed(2)} <span className="text-xs text-slate-500">n={r.numerator}</span></div>
-                : <div className="text-sm text-amber-800" data-testid="survey-protected">🔒 {r.state === 'suppressed' ? 'Protected for confidentiality' : r.message}</div>}
+        <div className="border rounded p-2" data-testid="survey-panel"><div className="text-sm font-medium mb-2">Survey results (synthetic; shown for 5+ respondents)</div>
+          {view.survey.map(([label, m, r]) => (
+            <div key={label} className="mb-2"><div className="text-xs text-slate-500">{label}</div>
+              {r.state === 'valid' || r.state === 'zero'
+                ? <div className="text-lg font-semibold">{m === 'mean' ? formatSurveyMean(r.value!) : m === 'lit_pct' ? `${r.value!.toFixed(1)}%` : r.value!.toLocaleString()}
+                    {r.denominator !== undefined && <span className="text-xs text-slate-500"> n={r.denominator.toLocaleString()}</span>}</div>
+                : <div className="text-sm text-amber-800" data-testid="survey-state" data-state={r.state}>{r.state === 'suppressed' ? 'Fewer than 5 respondents' : r.message}</div>}
             </div>))}
         </div>
       </div>
       {popup && (
         <div role="dialog" aria-modal="true" aria-labelledby="ct" className="fixed inset-0 bg-black/30 flex items-center justify-center">
           <div className="bg-white rounded p-4 max-w-md shadow">
-            <h2 id="ct" className="font-semibold mb-2">{CONFIDENTIALITY_TITLE}</h2>
-            {CONFIDENTIALITY_MESSAGE.split('\n').map((l) => <p key={l} className="text-sm mb-2">{l}</p>)}
+            <h2 id="ct" className="font-semibold mb-2">{INSUFFICIENT_TITLE}</h2>
+            {INSUFFICIENT_MESSAGE.split('\n').map((l) => <p key={l} className="text-sm mb-2">{l}</p>)}
             <button className="border rounded px-3 py-1" onClick={() => setPopup(false)} autoFocus>OK</button>
           </div>
         </div>)}

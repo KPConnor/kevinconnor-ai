@@ -10,7 +10,7 @@ for name, (fname, measures) in ns['SURVEYS'].items():
     s = pd.read_csv(ns['SRC'] / fname)[['Employee_ID'] + measures]
     d = s.merge(ns['people'], on='Employee_ID', how='left').reset_index(drop=True)
     pubk = {(c['org_level'], c['org'], c['attr'], c['value']) for c in
-            json.loads((ROOT / f'dashboard/public/data/survey_{name.lower()}.json').read_text())['cells']}
+            json.loads((ROOT / f'evidence/survey_lattice_retired/survey_{name.lower()}.json').read_text())['cells']}
     rows = []
     for c in ns['candidate_cells'](d):
         n = len(c['idx']); k = (c['org_level'], c['org'], c['attr'], c['value'])

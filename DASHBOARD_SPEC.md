@@ -1,6 +1,6 @@
 # KPC Workforce Intelligence Dashboard: Specification
 
-Single authoritative spec. Owner: Kevin (final authority). Status: **draft**. Parts 4 and 5 drafted by Claude on 2026-12-18. Other parts are pending from ChatGPT or Kevin as marked.
+Single authoritative spec. Owner: Kevin (final authority). Status: **draft**. Parts 4 and 5 drafted by Claude on 2026-12-18 and updated for OD-09 on 2026-12-21. Other parts are pending from ChatGPT or Kevin as marked.
 
 Frozen source: KPC v9.3.1 (`capstone/v9_3_1_final/`, hashes in `v9_3_1_audit/MANIFEST_SHA256_v9_3_1.txt`). This spec references the frozen File_Specifications_v9_3_1.xlsx and does not restate it.
 
@@ -14,8 +14,18 @@ Owner decisions already fixed (2026-12-18):
 - **OD-04** Turnover by time-varying attributes (tenure, rating, level, pay position, etc.) uses each person's last recorded value: at exit for leavers, at snapshot for actives. Labeled "attribute at exit or snapshot".
 - **OD-05** Tenure bands: <1, 1–<2, 2–<5, 5–<10, 10+ years. The lower bound is included and the upper bound excluded.
 - **OD-06** No minimum population threshold on DS1/DS2 workforce analytics. This overrides consolidated direction 5.4. The methodology text is in Part 5.
-- **OD-07** A selection is unavailable only when confidentiality requires it. A pop-up then explains why, using the approved text in Part 5. The pop-up is not repeated, and an inline indicator stays visible.
-- **OD-08** Survey architecture: Option A, a static, disclosure-tested aggregate file. Final.
+- **OD-07** *(Superseded in part by OD-09, 2026-12-21: the pop-up now reports insufficient respondents, not confidentiality protection.)* A selection is unavailable only when confidentiality requires it. A pop-up then explains why, using the approved text in Part 5. The pop-up is not repeated, and an inline indicator stays visible.
+- **OD-08** *(Superseded by OD-09, 2026-12-21.)* Survey architecture: Option A, a static, disclosure-tested aggregate file.
+- **OD-09** (Kevin, 2026-12-21; ChatGPT independent GO the same day) Revised analytical architecture for the synthetic portfolio demonstration:
+  - One workforce data path and one analytical engine. Survey metrics are computed dynamically from three compact synthetic survey-score tables (DS4, DS5, DS6), each row linked to its workforce row by `hr_row`. No identifiers and no comments are included.
+  - Any applicable combination of workforce filters applies to survey metrics, including multi-select.
+  - The per-row synthetic manager classification markers are kept. The frozen 429 classification is never recomputed.
+  - A 5-respondent **display** threshold applies, and survey means are displayed to one decimal. This is representative enterprise behavior, not protection: the synthetic records are intended to be downloadable.
+  - The precomputed survey lattice is retired from the runtime and kept as case-study evidence (`evidence/survey_lattice_retired/`).
+  - Exact, interval and integer reconstruction tests are retired from the release gate and kept as evidence.
+  - Pop-up wording: Part 5.5.
+  - This supersedes "no raw survey records in public assets" (consolidated direction §3.5; v9.3.1 release addendum §4 dashboard requirement) for this synthetic application. It is not a recommendation for production HR systems.
+  - Confidentiality workstream: **closed for the public synthetic-data demonstration.**
 
 ## Part 2: Metric registry
 *Pending: ChatGPT drafts.*
@@ -39,11 +49,12 @@ Metrics implemented in the POC (`dashboard/src/engine/metrics.ts`, one definitio
 
 ### 4.1 Architecture
 ```
-frozen CSVs ──► prep/build_hr.py ──────► public/data/hr.json            (trimmed DS1+DS2, no IDs)
-           └──► prep/build_survey.py ──► public/data/survey_ds{4,5,6}.json (published cells only)
-                                              │
-browser: data.ts (columnar) ► filters.ts ► metrics.ts (registry) ─┐
-                              survey.ts (published-cell lookup) ──┴► React views + ECharts
+frozen CSVs ──► prep/build_hr.py ──► public/data/hr.json                  (trimmed DS1+DS2, no IDs, build id)
+                                └──► public/data/survey_rows_ds{4,5,6}.json (hr_row + integer scores, same build id)
+           prep/validate_join.py (independent join-integrity check)  ·  prep/check_assets.py (built-site scan)
+
+browser: data.ts (columnar) ► filters.ts (one workforce mask) ─┬► metrics.ts (workforce + manager registry)
+                                                               └► survey.ts (respondent selected when its hr_row is) ► React views + ECharts
 ```
 - **Stack:** Vite 8, React 19, TypeScript, ECharts 6 (tree-shaken), Tailwind 4, Vitest, Playwright (system Chrome).
 - **DuckDB-Wasm** stays an approved fallback. It isn't needed so far: the engine is about 200 lines with no join logic, because joins happen once in Python.
@@ -58,7 +69,20 @@ browser: data.ts (columnar) ► filters.ts ► metrics.ts (registry) ─┐
 - Rows are shuffled with a fixed seed.
 - Output: columnar, dictionary-encoded JSON, 7.1 MB raw / 1.34 MB gzip. Provenance is in `evidence/prep_provenance.json`.
 
-**`build_survey.py`**: see 5.2.
+- **Survey rows (OD-09):** the same script also writes `survey_rows_ds{4,5,6}.json`, from the same build:
+  - DS4/DS5/DS6 hashes are verified. Every respondent must map to exactly one workforce row, or the build fails. Respondent IDs must be unique.
+  - Only `hr_row` and the integer score measures are written.
+  - Both files carry `hr_build`, which is the hr.json content hash. The browser refuses a survey file from another build.
+- **`validate_join.py`** checks independently of the build: no import of `build_hr.py`, joins by Employee_ID from the frozen CSVs. Results go to `evidence/join_integrity.json`:
+  - J1: every row maps to the correct record, by an 11-field attribute fingerprint, which is unique for every respondent.
+  - J2: hr_row is valid.
+  - J3: no rows dropped.
+  - J4: no duplicates.
+  - J5: populations reconcile (DS4 31,377 active; DS5 4,042 active + 1,010 left; DS6 1,601 voluntary leavers).
+  - J6: every score equals the source.
+  - J7/J9: build ids match.
+  - `prep/test_join_tamper.py` confirms the validator fails on a swapped mapping, a dropped row and a build mismatch.
+- **`build_survey.py`** (retired lattice; script and outputs kept as evidence): see 5.2.
 
 ### 4.3 Filter and metric model
 - **Filters** are multi-select, per field. An unknown field or value returns state `invalid`, never silently ignored.
@@ -67,32 +91,44 @@ browser: data.ts (columnar) ► filters.ts ► metrics.ts (registry) ─┐
   - `valid`
   - `zero`
   - `no_data`: the filtered population is empty
-  - `not_applicable`: a workforce-only filter on a survey panel; the panel names the filter
+  - `not_applicable`: a filter with no analytical meaning for the metric's population; the message names the filter. For example, termination filters on DS4, whose respondents are all actives.
   - `unsupported`: reserved; not used under OD-07
-  - `suppressed`: confidentiality, with the pop-up
+  - `suppressed`: survey result with 1–4 valid respondents. Neither n nor the value is shown. The insufficient-respondents pop-up appears once per page load, then inline indicators.
   - `invalid`
-  - `undefined`: zero denominator
+  - `undefined`: not calculable (zero denominator; or no valid responses)
+  - Survey-specific: zero matching respondents is `no_data` ("No matching respondents"), never `not_applicable`.
 - **Org drill-down:** BU → Division → Department. The deepest selected level is used.
   - Known data trait (frozen Change Log 19): the 16 division heads sit in their BU's Executive Office department but carry a Division_Name. Division totals include them.
-- **Survey lookup:** a selection is answered only if its exact cell (org level/unit × at most one attribute value) was published. Otherwise the state is `suppressed`. Multi-select and two-attribute selections are always `suppressed`: they're unions or intersections whose release would enable differencing.
+- **Survey metrics (OD-09):** `evaluateSurvey(hr, survey, metric, measure, filters)`.
+  - Respondents are selected through the shared workforce mask. Attributes are the respondent's workforce attributes (OD-04: last recorded, so at exit for leavers).
+  - Metrics: mean, valid n, Low Intent to Stay count (answers 1–2) and %. Low Intent to Stay is defined for DS4 `Intent_to_Stay_12mo` and DS5 `First_Year_Intent_to_Stay`, pending ChatGPT's registry approval. It is not a flight-risk prediction.
+  - Valid-response denominators. The threshold is applied to the valid-response base of the displayed measure.
+  - Populations are declared per survey in `SURVEYS` and are never combined.
+  - Manager analysis: `MG-FLAG` filters the managers' own rows; `MG-RPT` filters employee rows through `Reports_To_Flagged_Manager`. On survey metrics, `Is_Flagged_Manager` selects the managers' own responses and `Reports_To_Flagged_Manager` selects team members' responses.
 
-### 4.4 Measured performance (POC, container Chrome; not representative hardware)
-- **Data load:** about 630 ms (hr.json + survey_ds4.json from a local preview server).
-- **Filter recalculation:** 9 actions, median 30 ms, max 55 ms. This covers all KPIs, the department bar chart and the survey panel.
-  - The ~200 ms target is met in this environment.
-  - Re-measure on Kevin's hardware before acceptance.
-- **Bundle:** JS 715 KB raw / 233 KB gzip; data 1.58 MB gzip total.
-- **External requests during the run:** 0 (asserted).
+### 4.4 Measured performance (container Chrome via Playwright, 3 runs each, same session 2026-12-21; not Kevin's hardware)
+| | Previous (lattice, @307d8cc) | Revised (OD-09) |
+|---|---|---|
+| Data load | 722–822 ms | 752–842 ms |
+| Filter recalculation, median | 37–44 ms (9 actions) | 35–44 ms (12 actions, incl. 3–7 attribute filters) |
+| Filter recalculation, max | 63–88 ms | 68–87 ms |
+| JS heap after run | not measured | 25–45 MB (Chrome `performance.memory`, GC-dependent) |
+| Data gz / raw | 1.58 MB / 9.7 MB | 1.56 MB / 8.0 MB (hr 1.34 MB; survey rows 0.22 MB gz) |
+| JS bundle gz | 233 KB | 233 KB |
+| External requests | 0 | 0 |
+
+There is no material regression. Each recalculation covers all KPIs, the department chart and 6 survey metrics. The scenarios differ: the revised run uses deeper filters. Re-measure on Kevin's hardware before acceptance.
 
 ### 4.5 Deployment
 Static files under `dashboard/dist`, served from the portfolio site's own origin. The host is not yet chosen; this doesn't block anything before integration.
 
 ### 4.6 Known limitations
 - Performance has been measured only in the container.
-- The interval-bound test is incomplete (5.3).
 - The POC UI is a technical harness, not the design.
 
 ## Part 5: Governance and confidentiality
+
+**Status (OD-09, 2026-12-21): closed for the public synthetic-data demonstration.** Sections 5.1–5.4 are the historical record of the confidentiality workstream, kept as case-study evidence. They are not release criteria. The original 25%-width criterion failed under every tested publication option (checkpoint 3, 2026-12-20). A narrower criterion was approved by ChatGPT on 2026-12-21 and then superseded by OD-09 the same day; it was never reported as passed. Integer validation was sample-only, with 15 cases unresolved. None of this is production privacy certification.
 
 ### 5.1 Rules carried from v9.3.1
 - Survey scores are shown at 5+ respondents.
@@ -169,24 +205,45 @@ Supporting finding (`CLAUDE_SURVEY_COMBINATIONS_FINDING.md`): publishing org × 
 **Workforce methodology (OD-06):**
 "All workforce records in this application are synthetic and do not represent actual employees. Workforce analytics are intentionally available without minimum population thresholds to demonstrate unrestricted analytical exploration. In a production environment containing actual employee information, appropriate authorization, access controls and disclosure safeguards would be required."
 
-**Confidentiality pop-up (OD-07)**, implemented verbatim in `survey.ts`:
-"Survey Confidentiality Protection — Survey results for this selection are not displayed because of confidentiality safeguards designed to prevent direct or indirect identification of individual survey responses. Workforce analytics remain available for your selected filters."
+**Insufficient-respondents pop-up (OD-09)**, implemented verbatim in `survey.ts`:
+"Insufficient Survey Respondents — Survey results are displayed only for groups of five or more respondents. Workforce analytics remain available for your selected filters."
+Shown once per page load (in memory) the first time any survey result on the page is suppressed. After dismissal only inline "Fewer than 5 respondents" indicators show. A reload resets it. Tested in Vitest (`OnceNotice`) and Playwright.
+*(Retired, OD-07 wording: "Survey Confidentiality Protection — … designed to prevent direct or indirect identification …". Withdrawn because it would be untrue once the synthetic rows are downloadable.)*
 
-### 5.6 Public-asset check
-`prep/check_assets.py` scans the built site and fails if it finds any of these:
+**Methodology/Help note (draft, reconcile at UI build):** "All data in this application is synthetic. Survey results are shown only for groups of five or more respondents, which mirrors common enterprise HR practice. In this demonstration the threshold is a display rule only: the underlying synthetic records are available for download. In a production system the threshold would be enforced server-side, with access controls and audit logging."
+
+### 5.6 Public-asset check (updated for OD-09)
+`prep/check_assets.py` scans the built site. Synthetic survey score rows and manager markers are permitted. It fails on:
 - the field names Employee_ID, Manager_ID or Narrative_Comment;
-- any real employee or manager ID;
-- the first 60 characters of any DS4 or DS6 comment;
-- any survey cell with n < 5.
+- any real source ID;
+- the first 60 characters of any DS4/DS6 comment;
+- any survey asset other than `survey_rows_ds{4,5,6}.json`, including the retired lattice;
+- any non-score survey column;
+- out-of-range scores;
+- secret or credential patterns;
+- private config files.
 
-Last run: 9 files, 0 failures.
+Last run 2026-12-21: 9 files, 0 failures (`evidence/asset_scan.json`). A seeded leak (one real ID plus the retired lattice file) was caught.
+
+Limits: the scan finds known patterns only. "Non-synthetic content" can't be detected automatically. That check rests on the frozen release record and the release-package review.
 
 ## Part 6: Test plan
 *Pending: ChatGPT test requirements.* Developer tests in place:
-- **Vitest (97 tests):** baselines; every BU and department; 25 seeded random filter combinations against the pandas oracle (`prep/oracle_expected.py`), with counts exact and rates to 1e-9; result states; survey lookup states.
-- **Playwright:** load; BU + Gender survey cell shown; a third filter triggers the pop-up once; the inline indicator persists; no repeat pop-up; reset returns to 12.3%; zero external requests.
+- **Vitest (216 tests):**
+  - Workforce: 94 tests against `prep/oracle_expected.py`.
+  - Survey: 122 tests against `prep/oracle_survey.py`, which has 106 cases computed by pandas from the frozen CSVs joined by Employee_ID:
+    - enterprise and every BU per survey;
+    - 60 seeded random 1–3 attribute and multi-select cases;
+    - n = 1/4/5 boundaries per survey;
+    - zero-match cases;
+    - inapplicable filters;
+    - flagged-manager own vs team responses.
+  - Reconciliations: 8,115 low intent to stay of 31,377; populations 31,377/5,052/1,601; 429 = 228/125/76.
+  - Missing-response handling (synthetic fixture), build mismatch refused, suppression never leaks n, cross-metric consistency, wording, once-only notice.
+- **Playwright:** load; enterprise low intent to stay 8,115; IT + rating 4 + tenure 2–<5 survey results shown; deeper filters trigger the pop-up exactly once; the inline indicator after dismissal; no repeat pop-up; reset returns to 12.3%; zero external requests; timings and heap.
+- **Join integrity:** `validate_join.py` (23 checks) and `test_join_tamper.py` (3 negative tests).
 - **Asset check:** 5.6.
-- **Disclosure tests:** 5.2 and 5.3.
+- **Disclosure tests (5.2, 5.3):** retired from the release gate by OD-09 and kept as evidence.
 
 The pandas oracle is Claude-written, so it is not independent. ChatGPT's expected values are the independent check.
 

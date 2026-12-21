@@ -1,0 +1,3601 @@
+{
+ "source": "prep/oracle_survey.py (pandas on frozen CSVs)",
+ "min_n": 5,
+ "cases": [
+  {
+   "name": "DS4 enterprise",
+   "survey": "DS4",
+   "filters": {},
+   "expected": {
+    "matched": 31377,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 31377,
+      "mean": 3.156675271695828
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 31377,
+      "mean": 3.15728081078497
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 31377,
+      "mean": 2.881441820441725
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 31377,
+      "mean": 3.0014023010485387
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 31377,
+      "low": 8115,
+      "pct": 25.862893202026964
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 BU Customer Service",
+   "survey": "DS4",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ]
+   },
+   "expected": {
+    "matched": 8843,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 8843,
+      "mean": 2.8415696030758792
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 8843,
+      "mean": 2.762297862716273
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 8843,
+      "mean": 2.4146782766029626
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 8843,
+      "mean": 2.6270496437860453
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 8843,
+      "low": 3642,
+      "pct": 41.18511817256587
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 BU Finance",
+   "survey": "DS4",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ]
+   },
+   "expected": {
+    "matched": 1369,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 1369,
+      "mean": 3.9649379108838567
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 1369,
+      "mean": 3.935719503287071
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 1369,
+      "mean": 3.8363769174579985
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 1369,
+      "mean": 3.933528122717312
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 1369,
+      "low": 61,
+      "pct": 4.455807158509861
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 BU Human Resources",
+   "survey": "DS4",
+   "filters": {
+    "BU_Name": [
+     "Human Resources"
+    ]
+   },
+   "expected": {
+    "matched": 1509,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 1509,
+      "mean": 3.8157720344599073
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 1509,
+      "mean": 4.039761431411531
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 1509,
+      "mean": 3.8648111332007953
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 1509,
+      "mean": 3.73558648111332
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 1509,
+      "low": 50,
+      "pct": 3.313452617627568
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 BU IT",
+   "survey": "DS4",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ]
+   },
+   "expected": {
+    "matched": 7955,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 7955,
+      "mean": 3.1191703331238214
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 7955,
+      "mean": 3.0716530483972346
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 7955,
+      "mean": 2.6810810810810812
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 7955,
+      "mean": 2.8778126964173474
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 7955,
+      "low": 2220,
+      "pct": 27.906976744186046
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 BU Legal & Compliance",
+   "survey": "DS4",
+   "filters": {
+    "BU_Name": [
+     "Legal & Compliance"
+    ]
+   },
+   "expected": {
+    "matched": 950,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 950,
+      "mean": 3.863157894736842
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 950,
+      "mean": 3.948421052631579
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 950,
+      "mean": 4.036842105263158
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 950,
+      "mean": 4.037894736842105
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 950,
+      "low": 29,
+      "pct": 3.0526315789473686
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 BU Marketing",
+   "survey": "DS4",
+   "filters": {
+    "BU_Name": [
+     "Marketing"
+    ]
+   },
+   "expected": {
+    "matched": 2019,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 2019,
+      "mean": 3.502724120851907
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 2019,
+      "mean": 3.5388806339772163
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 2019,
+      "mean": 3.547795938583457
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 2019,
+      "mean": 3.4680534918276376
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 2019,
+      "low": 157,
+      "pct": 7.776126795443289
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 BU Operations",
+   "survey": "DS4",
+   "filters": {
+    "BU_Name": [
+     "Operations"
+    ]
+   },
+   "expected": {
+    "matched": 2304,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 2304,
+      "mean": 3.5677083333333335
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 2304,
+      "mean": 3.4991319444444446
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 2304,
+      "mean": 3.4952256944444446
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 2304,
+      "mean": 3.5594618055555554
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 2304,
+      "low": 225,
+      "pct": 9.765625
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 BU Sales",
+   "survey": "DS4",
+   "filters": {
+    "BU_Name": [
+     "Sales"
+    ]
+   },
+   "expected": {
+    "matched": 6428,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 6428,
+      "mean": 2.949284380833852
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 6428,
+      "mean": 3.0743621655258244
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 6428,
+      "mean": 2.73724331051649
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 6428,
+      "mean": 2.79869321717486
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 6428,
+      "low": 1731,
+      "pct": 26.92906036092097
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 enterprise",
+   "survey": "DS5",
+   "filters": {},
+   "expected": {
+    "matched": 5052,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 5052,
+      "mean": 3.8570863024544733
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 5052,
+      "mean": 3.9410134600158355
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 5052,
+      "low": 286,
+      "pct": 5.661124307205068
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 BU Customer Service",
+   "survey": "DS5",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ]
+   },
+   "expected": {
+    "matched": 1611,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 1611,
+      "mean": 3.8106765983860957
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 1611,
+      "mean": 3.877715704531347
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 1611,
+      "low": 114,
+      "pct": 7.07635009310987
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 BU Finance",
+   "survey": "DS5",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ]
+   },
+   "expected": {
+    "matched": 180,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 180,
+      "mean": 3.716666666666667
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 180,
+      "mean": 4.0
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 180,
+      "low": 3,
+      "pct": 1.6666666666666667
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 BU Human Resources",
+   "survey": "DS5",
+   "filters": {
+    "BU_Name": [
+     "Human Resources"
+    ]
+   },
+   "expected": {
+    "matched": 180,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 180,
+      "mean": 3.933333333333333
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 180,
+      "mean": 4.016666666666667
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 180,
+      "low": 6,
+      "pct": 3.3333333333333335
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 BU IT",
+   "survey": "DS5",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ]
+   },
+   "expected": {
+    "matched": 1218,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 1218,
+      "mean": 3.852216748768473
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 1218,
+      "mean": 3.9170771756978655
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 1218,
+      "low": 70,
+      "pct": 5.747126436781609
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 BU Legal & Compliance",
+   "survey": "DS5",
+   "filters": {
+    "BU_Name": [
+     "Legal & Compliance"
+    ]
+   },
+   "expected": {
+    "matched": 118,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 118,
+      "mean": 3.9745762711864407
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 118,
+      "mean": 3.9915254237288136
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 118,
+      "low": 7,
+      "pct": 5.932203389830509
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 BU Marketing",
+   "survey": "DS5",
+   "filters": {
+    "BU_Name": [
+     "Marketing"
+    ]
+   },
+   "expected": {
+    "matched": 320,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 320,
+      "mean": 3.90625
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 320,
+      "mean": 4.03125
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 320,
+      "low": 20,
+      "pct": 6.25
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 BU Operations",
+   "survey": "DS5",
+   "filters": {
+    "BU_Name": [
+     "Operations"
+    ]
+   },
+   "expected": {
+    "matched": 328,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 328,
+      "mean": 3.9695121951219514
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 328,
+      "mean": 4.067073170731708
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 328,
+      "low": 9,
+      "pct": 2.7439024390243905
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 BU Sales",
+   "survey": "DS5",
+   "filters": {
+    "BU_Name": [
+     "Sales"
+    ]
+   },
+   "expected": {
+    "matched": 1097,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 1097,
+      "mean": 3.8805834092980858
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 1097,
+      "mean": 3.969006381039198
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 1097,
+      "low": 57,
+      "pct": 5.195989061075661
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 enterprise",
+   "survey": "DS6",
+   "filters": {},
+   "expected": {
+    "matched": 1601,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 1601,
+      "mean": 2.191755153029357
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 1601,
+      "mean": 3.5802623360399752
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 1601,
+      "mean": 2.381636477201749
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 BU Customer Service",
+   "survey": "DS6",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ]
+   },
+   "expected": {
+    "matched": 628,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 628,
+      "mean": 1.9713375796178343
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 628,
+      "mean": 3.111464968152866
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 628,
+      "mean": 2.1353503184713376
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 BU Finance",
+   "survey": "DS6",
+   "filters": {
+    "BU_Name": [
+     "Finance"
+    ]
+   },
+   "expected": {
+    "matched": 28,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 28,
+      "mean": 2.6785714285714284
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 28,
+      "mean": 4.928571428571429
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 28,
+      "mean": 3.0357142857142856
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 BU Human Resources",
+   "survey": "DS6",
+   "filters": {
+    "BU_Name": [
+     "Human Resources"
+    ]
+   },
+   "expected": {
+    "matched": 22,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 22,
+      "mean": 3.3181818181818183
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 22,
+      "mean": 5.045454545454546
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 22,
+      "mean": 3.3181818181818183
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 BU IT",
+   "survey": "DS6",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ]
+   },
+   "expected": {
+    "matched": 415,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 415,
+      "mean": 2.1108433734939758
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 415,
+      "mean": 3.544578313253012
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 415,
+      "mean": 2.310843373493976
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 BU Legal & Compliance",
+   "survey": "DS6",
+   "filters": {
+    "BU_Name": [
+     "Legal & Compliance"
+    ]
+   },
+   "expected": {
+    "matched": 21,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 21,
+      "mean": 2.857142857142857
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 21,
+      "mean": 5.0
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 21,
+      "mean": 3.5238095238095237
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 BU Marketing",
+   "survey": "DS6",
+   "filters": {
+    "BU_Name": [
+     "Marketing"
+    ]
+   },
+   "expected": {
+    "matched": 63,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 63,
+      "mean": 2.746031746031746
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 63,
+      "mean": 4.666666666666667
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 63,
+      "mean": 2.8253968253968256
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 BU Operations",
+   "survey": "DS6",
+   "filters": {
+    "BU_Name": [
+     "Operations"
+    ]
+   },
+   "expected": {
+    "matched": 77,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 77,
+      "mean": 2.831168831168831
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 77,
+      "mean": 4.792207792207792
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 77,
+      "mean": 3.0779220779220777
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 BU Sales",
+   "survey": "DS6",
+   "filters": {
+    "BU_Name": [
+     "Sales"
+    ]
+   },
+   "expected": {
+    "matched": 347,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 347,
+      "mean": 2.2939481268011526
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 347,
+      "mean": 3.717579250720461
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 347,
+      "mean": 2.4956772334293946
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 0",
+   "survey": "DS4",
+   "filters": {
+    "Location": [
+     "New York"
+    ]
+   },
+   "expected": {
+    "matched": 1048,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 1048,
+      "mean": 3.16793893129771
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 1048,
+      "mean": 3.1927480916030535
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 1048,
+      "mean": 2.9017175572519083
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 1048,
+      "mean": 3.013358778625954
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 1048,
+      "low": 263,
+      "pct": 25.095419847328245
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 1",
+   "survey": "DS4",
+   "filters": {
+    "Last_Performance_Rating": [
+     2
+    ],
+    "Division_Name": [
+     "Brand & Product Marketing"
+    ]
+   },
+   "expected": {
+    "matched": 53,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 53,
+      "mean": 3.2452830188679247
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 53,
+      "mean": 3.660377358490566
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 53,
+      "mean": 3.3962264150943398
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 53,
+      "mean": 3.2641509433962264
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 53,
+      "low": 4,
+      "pct": 7.547169811320755
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 2",
+   "survey": "DS4",
+   "filters": {
+    "Gender": [
+     "Other"
+    ]
+   },
+   "expected": {
+    "matched": 598,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 598,
+      "mean": 3.1655518394648827
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 598,
+      "mean": 3.1555183946488294
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 598,
+      "mean": 2.849498327759197
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 598,
+      "mean": 2.9866220735785953
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 598,
+      "low": 163,
+      "pct": 27.25752508361204
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 3",
+   "survey": "DS4",
+   "filters": {
+    "Dept_Name": [
+     "Administration",
+     "Sales Operations"
+    ]
+   },
+   "expected": {
+    "matched": 782,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 782,
+      "mean": 3.333759590792839
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 782,
+      "mean": 3.4079283887468033
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 782,
+      "mean": 3.2404092071611252
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 782,
+      "mean": 3.323529411764706
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 782,
+      "low": 100,
+      "pct": 12.787723785166241
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 4",
+   "survey": "DS4",
+   "filters": {
+    "Last_Performance_Rating": [
+     1
+    ],
+    "Gender": [
+     "Male"
+    ]
+   },
+   "expected": {
+    "matched": 300,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 300,
+      "mean": 3.11
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 300,
+      "mean": 3.12
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 300,
+      "mean": 2.88
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 300,
+      "mean": 3.0533333333333332
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 300,
+      "low": 77,
+      "pct": 25.666666666666668
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 5",
+   "survey": "DS4",
+   "filters": {
+    "Location": [
+     "Los Angeles",
+     "New York"
+    ]
+   },
+   "expected": {
+    "matched": 2089,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 2089,
+      "mean": 3.173767352800383
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 2089,
+      "mean": 3.1876495931067494
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 2089,
+      "mean": 2.8994734322642413
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 2089,
+      "mean": 3.0047869794159885
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 2089,
+      "low": 520,
+      "pct": 24.892292963140257
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 6",
+   "survey": "DS4",
+   "filters": {
+    "Last_Performance_Rating": [
+     5
+    ]
+   },
+   "expected": {
+    "matched": 3133,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 3133,
+      "mean": 3.1570379827641237
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 3133,
+      "mean": 3.1634216406000637
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 3133,
+      "mean": 2.885732524736674
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 3133,
+      "mean": 3.000638365783594
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 3133,
+      "low": 783,
+      "pct": 24.992020427705075
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 7",
+   "survey": "DS4",
+   "filters": {
+    "Level_Band": [
+     3
+    ],
+    "BU_Name": [
+     "Finance"
+    ],
+    "FT/PT": [
+     "PT"
+    ]
+   },
+   "expected": {
+    "matched": 66,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 66,
+      "mean": 3.984848484848485
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 66,
+      "mean": 4.03030303030303
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 66,
+      "mean": 3.8484848484848486
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 66,
+      "mean": 3.909090909090909
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 66,
+      "low": 2,
+      "pct": 3.0303030303030303
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 8",
+   "survey": "DS4",
+   "filters": {
+    "Location": [
+     "Charlotte",
+     "Boston"
+    ],
+    "Dept_Name": [
+     "Manufacturing"
+    ],
+    "FT/PT": [
+     "PT",
+     "FT"
+    ]
+   },
+   "expected": {
+    "matched": 38,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 38,
+      "mean": 3.8157894736842106
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 38,
+      "mean": 3.473684210526316
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 38,
+      "mean": 3.526315789473684
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 38,
+      "mean": 3.4210526315789473
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 38,
+      "low": 6,
+      "pct": 15.789473684210526
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 9",
+   "survey": "DS4",
+   "filters": {
+    "Location": [
+     "Chicago",
+     "Philadelphia"
+    ],
+    "Is_Flagged_Manager": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expected": {
+    "matched": 2131,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 2131,
+      "mean": 3.1581417175035194
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 2131,
+      "mean": 3.185828249648053
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 2131,
+      "mean": 2.907555138432661
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 2131,
+      "mean": 3.00469263256687
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 2131,
+      "low": 537,
+      "pct": 25.199436884091977
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 10",
+   "survey": "DS4",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ],
+    "Market_Position": [
+     "Salary >= P75",
+     "Salary < P25"
+    ],
+    "Reports_To_Flagged_Manager": [
+     "No"
+    ]
+   },
+   "expected": {
+    "matched": 9052,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 9052,
+      "mean": 3.226579761378701
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 9052,
+      "mean": 3.2401679186920016
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 9052,
+      "mean": 3.00883782589483
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 9052,
+      "mean": 3.1116880247459124
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 9052,
+      "low": 2005,
+      "pct": 22.149801148917366
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 11",
+   "survey": "DS4",
+   "filters": {
+    "Location": [
+     "Dallas",
+     "Baltimore"
+    ]
+   },
+   "expected": {
+    "matched": 2048,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 2048,
+      "mean": 3.14990234375
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 2048,
+      "mean": 3.1328125
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 2048,
+      "mean": 2.861328125
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 2048,
+      "mean": 2.9912109375
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 2048,
+      "low": 542,
+      "pct": 26.46484375
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 12",
+   "survey": "DS4",
+   "filters": {
+    "Last_Performance_Rating": [
+     2,
+     4
+    ],
+    "Location": [
+     "Charlotte"
+    ],
+    "Division_Name": [
+     "HR Services"
+    ]
+   },
+   "expected": {
+    "matched": 5,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 5,
+      "mean": 4.0
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 5,
+      "mean": 4.2
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 5,
+      "mean": 3.6
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 5,
+      "mean": 4.0
+     },
+     "LIT": {
+      "state": "zero",
+      "n": 5,
+      "low": 0,
+      "pct": 0.0
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 13",
+   "survey": "DS4",
+   "filters": {
+    "Hire_Source": [
+     "Agency"
+    ]
+   },
+   "expected": {
+    "matched": 3427,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 3427,
+      "mean": 3.1584476218266704
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 3427,
+      "mean": 3.1733294426612195
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 3427,
+      "mean": 2.8762766267872775
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 3427,
+      "mean": 3.0072950102130145
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 3427,
+      "low": 865,
+      "pct": 25.240735337029474
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 14",
+   "survey": "DS4",
+   "filters": {
+    "Market_Position": [
+     "Salary < P25",
+     "P25 <= Salary < P50"
+    ],
+    "Level_Band": [
+     1
+    ],
+    "Gender": [
+     "Female"
+    ]
+   },
+   "expected": {
+    "matched": 3028,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 3028,
+      "mean": 3.1809775429326286
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 3028,
+      "mean": 3.157529722589168
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 3028,
+      "mean": 2.8784676354029064
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 3028,
+      "mean": 2.999339498018494
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 3028,
+      "low": 789,
+      "pct": 26.056803170409513
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 15",
+   "survey": "DS4",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ],
+    "Reports_To_Flagged_Manager": [
+     "No"
+    ]
+   },
+   "expected": {
+    "matched": 23692,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 23692,
+      "mean": 3.224041870673645
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 23692,
+      "mean": 3.2495779165963192
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 23692,
+      "mean": 3.0091170015195003
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 23692,
+      "mean": 3.1032416005402665
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 23692,
+      "low": 5223,
+      "pct": 22.045416174236028
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 16",
+   "survey": "DS4",
+   "filters": {
+    "Tenure_Band": [
+     "1-<2",
+     "<1"
+    ]
+   },
+   "expected": {
+    "matched": 6632,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 6632,
+      "mean": 3.1500301568154403
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 6632,
+      "mean": 3.1661640530759954
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 6632,
+      "mean": 2.880428226779252
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 6632,
+      "mean": 2.9864294330518697
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 6632,
+      "low": 1670,
+      "pct": 25.180940892641736
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 17",
+   "survey": "DS4",
+   "filters": {
+    "Division_Name": [
+     "Customer Experience"
+    ],
+    "Ethnic_Group": [
+     "White"
+    ],
+    "Level_Band": [
+     2,
+     7
+    ]
+   },
+   "expected": {
+    "matched": 546,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 546,
+      "mean": 3.412087912087912
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 546,
+      "mean": 3.551282051282051
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 546,
+      "mean": 3.4358974358974357
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 546,
+      "mean": 3.5073260073260073
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 546,
+      "low": 38,
+      "pct": 6.95970695970696
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 18",
+   "survey": "DS4",
+   "filters": {
+    "Tenure_Band": [
+     "1-<2",
+     "10+"
+    ],
+    "Location": [
+     "Houston"
+    ]
+   },
+   "expected": {
+    "matched": 267,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 267,
+      "mean": 3.048689138576779
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 267,
+      "mean": 3.134831460674157
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 267,
+      "mean": 2.8614232209737827
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 267,
+      "mean": 3.044943820224719
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 267,
+      "low": 74,
+      "pct": 27.715355805243444
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 random 19",
+   "survey": "DS4",
+   "filters": {
+    "Last_Performance_Rating": [
+     3,
+     4
+    ],
+    "Market_Position": [
+     "Salary < P25"
+    ],
+    "Job_Code": [
+     200031
+    ]
+   },
+   "expected": {
+    "matched": 43,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 43,
+      "mean": 2.604651162790698
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 43,
+      "mean": 2.441860465116279
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 43,
+      "mean": 2.1627906976744184
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 43,
+      "mean": 2.186046511627907
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 43,
+      "low": 24,
+      "pct": 55.81395348837209
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 0",
+   "survey": "DS5",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "No"
+    ]
+   },
+   "expected": {
+    "matched": 5032,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 5032,
+      "mean": 3.857114467408585
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 5032,
+      "mean": 3.9405802861685215
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 5032,
+      "low": 286,
+      "pct": 5.68362480127186
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 1",
+   "survey": "DS5",
+   "filters": {
+    "Division_Name": [
+     "Supply Chain & Logistics"
+    ]
+   },
+   "expected": {
+    "matched": 287,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 287,
+      "mean": 3.989547038327526
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 287,
+      "mean": 4.087108013937282
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 287,
+      "low": 8,
+      "pct": 2.7874564459930316
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 2",
+   "survey": "DS5",
+   "filters": {
+    "Tenure_Band": [
+     "<1",
+     "1-<2"
+    ],
+    "Gender": [
+     "Other",
+     "Male"
+    ]
+   },
+   "expected": {
+    "matched": 2519,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 2519,
+      "mean": 3.8598650258038902
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 2519,
+      "mean": 3.924573243350536
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 2519,
+      "low": 146,
+      "pct": 5.795950774116713
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 3",
+   "survey": "DS5",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ]
+   },
+   "expected": {
+    "matched": 4213,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 4213,
+      "mean": 3.855922145739378
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 4213,
+      "mean": 3.947305957749822
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 4213,
+      "low": 231,
+      "pct": 5.483028720626632
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 4",
+   "survey": "DS5",
+   "filters": {
+    "Hire_Source": [
+     "Agency"
+    ],
+    "BU_Name": [
+     "Legal & Compliance"
+    ],
+    "Dept_Name": [
+     "Escalations"
+    ]
+   },
+   "expected": {
+    "matched": 0,
+    "state": "no_data"
+   }
+  },
+  {
+   "name": "DS5 random 5",
+   "survey": "DS5",
+   "filters": {
+    "Tenure_Band": [
+     "<1"
+    ],
+    "Hire_Source": [
+     "Referral",
+     "Campus"
+    ],
+    "Ethnic_Group": [
+     "Hispanic",
+     "White"
+    ]
+   },
+   "expected": {
+    "matched": 951,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 951,
+      "mean": 3.8359621451104102
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 951,
+      "mean": 3.896950578338591
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 951,
+      "low": 65,
+      "pct": 6.8349106203995795
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 6",
+   "survey": "DS5",
+   "filters": {
+    "Job_Code": [
+     400033
+    ],
+    "Last_Performance_Rating": [
+     2
+    ],
+    "BU_Name": [
+     "Marketing",
+     "Customer Service"
+    ]
+   },
+   "expected": {
+    "matched": 0,
+    "state": "no_data"
+   }
+  },
+  {
+   "name": "DS5 random 7",
+   "survey": "DS5",
+   "filters": {
+    "Tenure_Band": [
+     "<1",
+     "1-<2"
+    ]
+   },
+   "expected": {
+    "matched": 5052,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 5052,
+      "mean": 3.8570863024544733
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 5052,
+      "mean": 3.9410134600158355
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 5052,
+      "low": 286,
+      "pct": 5.661124307205068
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 8",
+   "survey": "DS5",
+   "filters": {
+    "FT/PT": [
+     "PT"
+    ],
+    "Market_Position": [
+     "Salary < P25",
+     "Salary >= P75"
+    ],
+    "Job_Code": [
+     600013,
+     300022
+    ]
+   },
+   "expected": {
+    "matched": 1,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "suppressed"
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "suppressed"
+     },
+     "LIT": {
+      "state": "suppressed"
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 9",
+   "survey": "DS5",
+   "filters": {
+    "Job_Code": [
+     600029
+    ],
+    "Dept_Name": [
+     "Content",
+     "Campaigns"
+    ]
+   },
+   "expected": {
+    "matched": 0,
+    "state": "no_data"
+   }
+  },
+  {
+   "name": "DS5 random 10",
+   "survey": "DS5",
+   "filters": {
+    "Market_Position": [
+     "P50 <= Salary < P75"
+    ],
+    "BU_Name": [
+     "IT",
+     "Sales"
+    ]
+   },
+   "expected": {
+    "matched": 590,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 590,
+      "mean": 3.8949152542372882
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 590,
+      "mean": 4.0508474576271185
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 590,
+      "low": 21,
+      "pct": 3.559322033898305
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 11",
+   "survey": "DS5",
+   "filters": {
+    "Level_Band": [
+     4,
+     3
+    ],
+    "Is_Flagged_Manager": [
+     "Yes",
+     "No"
+    ]
+   },
+   "expected": {
+    "matched": 1221,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 1221,
+      "mean": 3.742833742833743
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 1221,
+      "mean": 3.8583128583128583
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 1221,
+      "low": 86,
+      "pct": 7.0434070434070435
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 12",
+   "survey": "DS5",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "No"
+    ],
+    "Gender": [
+     "Male"
+    ]
+   },
+   "expected": {
+    "matched": 2412,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 2412,
+      "mean": 3.8561359867330016
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 2412,
+      "mean": 3.933250414593698
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 2412,
+      "low": 138,
+      "pct": 5.721393034825871
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 13",
+   "survey": "DS5",
+   "filters": {
+    "BU_Name": [
+     "Customer Service"
+    ],
+    "Ethnic_Group": [
+     "Native American",
+     "Asian/Pacific Islander"
+    ]
+   },
+   "expected": {
+    "matched": 141,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 141,
+      "mean": 3.7163120567375887
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 141,
+      "mean": 3.8439716312056738
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 141,
+      "low": 12,
+      "pct": 8.51063829787234
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 14",
+   "survey": "DS5",
+   "filters": {
+    "Ethnic_Group": [
+     "Native American",
+     "White"
+    ]
+   },
+   "expected": {
+    "matched": 3213,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 3213,
+      "mean": 3.857142857142857
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 3213,
+      "mean": 3.934640522875817
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 3213,
+      "low": 178,
+      "pct": 5.5399937752878925
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 15",
+   "survey": "DS5",
+   "filters": {
+    "Dept_Name": [
+     "Talent Acquisition"
+    ],
+    "Last_Performance_Rating": [
+     2
+    ],
+    "Market_Position": [
+     "P25 <= Salary < P50",
+     "P50 <= Salary < P75"
+    ]
+   },
+   "expected": {
+    "matched": 0,
+    "state": "no_data"
+   }
+  },
+  {
+   "name": "DS5 random 16",
+   "survey": "DS5",
+   "filters": {
+    "Gender": [
+     "Male",
+     "Female"
+    ],
+    "Location": [
+     "San Jose",
+     "Columbus"
+    ]
+   },
+   "expected": {
+    "matched": 340,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 340,
+      "mean": 3.8323529411764707
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 340,
+      "mean": 3.985294117647059
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 340,
+      "low": 21,
+      "pct": 6.176470588235294
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 17",
+   "survey": "DS5",
+   "filters": {
+    "Gender": [
+     "Other",
+     "Male"
+    ],
+    "BU_Name": [
+     "Operations",
+     "Human Resources"
+    ],
+    "Location": [
+     "Cleveland"
+    ]
+   },
+   "expected": {
+    "matched": 7,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 7,
+      "mean": 3.2857142857142856
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 7,
+      "mean": 4.142857142857143
+     },
+     "LIT": {
+      "state": "zero",
+      "n": 7,
+      "low": 0,
+      "pct": 0.0
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 18",
+   "survey": "DS5",
+   "filters": {
+    "Location": [
+     "Detroit"
+    ]
+   },
+   "expected": {
+    "matched": 153,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 153,
+      "mean": 3.843137254901961
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 153,
+      "mean": 3.8627450980392157
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 153,
+      "low": 7,
+      "pct": 4.57516339869281
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 random 19",
+   "survey": "DS5",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "No",
+     "Yes"
+    ]
+   },
+   "expected": {
+    "matched": 5052,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 5052,
+      "mean": 3.8570863024544733
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 5052,
+      "mean": 3.9410134600158355
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 5052,
+      "low": 286,
+      "pct": 5.661124307205068
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 0",
+   "survey": "DS6",
+   "filters": {
+    "Hire_Source": [
+     "Referral"
+    ],
+    "Market_Position": [
+     "P50 <= Salary < P75"
+    ],
+    "Last_Performance_Rating": [
+     5,
+     4
+    ]
+   },
+   "expected": {
+    "matched": 52,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 52,
+      "mean": 2.1346153846153846
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 52,
+      "mean": 3.5961538461538463
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 52,
+      "mean": 2.6153846153846154
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 1",
+   "survey": "DS6",
+   "filters": {
+    "Location": [
+     "Atlanta",
+     "San Jose"
+    ],
+    "Gender": [
+     "Female",
+     "Male"
+    ],
+    "Last_Performance_Rating": [
+     5
+    ]
+   },
+   "expected": {
+    "matched": 23,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 23,
+      "mean": 2.347826086956522
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 23,
+      "mean": 3.9130434782608696
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 23,
+      "mean": 2.260869565217391
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 2",
+   "survey": "DS6",
+   "filters": {
+    "BU_Name": [
+     "Marketing"
+    ]
+   },
+   "expected": {
+    "matched": 63,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 63,
+      "mean": 2.746031746031746
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 63,
+      "mean": 4.666666666666667
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 63,
+      "mean": 2.8253968253968256
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 3",
+   "survey": "DS6",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "No"
+    ],
+    "Job_Code": [
+     800008
+    ],
+    "Location": [
+     "San Antonio",
+     "Minneapolis"
+    ]
+   },
+   "expected": {
+    "matched": 4,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "suppressed"
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "suppressed"
+     },
+     "Pay_Benefits": {
+      "state": "suppressed"
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 4",
+   "survey": "DS6",
+   "filters": {
+    "BU_Name": [
+     "IT",
+     "Customer Service"
+    ],
+    "Location": [
+     "Portland"
+    ],
+    "Division_Name": [
+     "Customer Experience",
+     "Procurement & Audit"
+    ]
+   },
+   "expected": {
+    "matched": 3,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "suppressed"
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "suppressed"
+     },
+     "Pay_Benefits": {
+      "state": "suppressed"
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 5",
+   "survey": "DS6",
+   "filters": {
+    "FT/PT": [
+     "FT"
+    ],
+    "Job_Code": [
+     400046,
+     300012
+    ]
+   },
+   "expected": {
+    "matched": 4,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "suppressed"
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "suppressed"
+     },
+     "Pay_Benefits": {
+      "state": "suppressed"
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 6",
+   "survey": "DS6",
+   "filters": {
+    "Last_Performance_Rating": [
+     2
+    ],
+    "Job_Code": [
+     100024
+    ],
+    "Division_Name": [
+     "Engineering & Data"
+    ]
+   },
+   "expected": {
+    "matched": 0,
+    "state": "no_data"
+   }
+  },
+  {
+   "name": "DS6 random 7",
+   "survey": "DS6",
+   "filters": {
+    "Last_Performance_Rating": [
+     5,
+     3
+    ]
+   },
+   "expected": {
+    "matched": 1108,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 1108,
+      "mean": 2.191335740072202
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 1108,
+      "mean": 3.5803249097472922
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 1108,
+      "mean": 2.3637184115523464
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 8",
+   "survey": "DS6",
+   "filters": {
+    "BU_Name": [
+     "Operations",
+     "Human Resources"
+    ],
+    "Market_Position": [
+     "P50 <= Salary < P75",
+     "Salary >= P75"
+    ],
+    "Level_Band": [
+     4
+    ]
+   },
+   "expected": {
+    "matched": 4,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "suppressed"
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "suppressed"
+     },
+     "Pay_Benefits": {
+      "state": "suppressed"
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 9",
+   "survey": "DS6",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "No"
+    ]
+   },
+   "expected": {
+    "matched": 1601,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 1601,
+      "mean": 2.191755153029357
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 1601,
+      "mean": 3.5802623360399752
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 1601,
+      "mean": 2.381636477201749
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 10",
+   "survey": "DS6",
+   "filters": {
+    "Job_Code": [
+     200039,
+     200030
+    ],
+    "Division_Name": [
+     "Accounting & Treasury"
+    ],
+    "Hire_Source": [
+     "Agency"
+    ]
+   },
+   "expected": {
+    "matched": 0,
+    "state": "no_data"
+   }
+  },
+  {
+   "name": "DS6 random 11",
+   "survey": "DS6",
+   "filters": {
+    "Hire_Source": [
+     "Agency",
+     "Referral"
+    ],
+    "Division_Name": [
+     "Demand Generation",
+     "Supply Chain & Logistics"
+    ],
+    "Dept_Name": [
+     "Sales Enablement",
+     "Product Marketing"
+    ]
+   },
+   "expected": {
+    "matched": 0,
+    "state": "no_data"
+   }
+  },
+  {
+   "name": "DS6 random 12",
+   "survey": "DS6",
+   "filters": {
+    "Market_Position": [
+     "P25 <= Salary < P50"
+    ]
+   },
+   "expected": {
+    "matched": 681,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 681,
+      "mean": 2.1908957415565347
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 681,
+      "mean": 3.582966226138032
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 681,
+      "mean": 2.3627019089574155
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 13",
+   "survey": "DS6",
+   "filters": {
+    "Last_Performance_Rating": [
+     1,
+     5
+    ],
+    "BU_Name": [
+     "Human Resources",
+     "Customer Service"
+    ],
+    "Ethnic_Group": [
+     "Multiple"
+    ]
+   },
+   "expected": {
+    "matched": 0,
+    "state": "no_data"
+   }
+  },
+  {
+   "name": "DS6 random 14",
+   "survey": "DS6",
+   "filters": {
+    "Location": [
+     "New York",
+     "Memphis"
+    ],
+    "Last_Performance_Rating": [
+     3
+    ],
+    "Gender": [
+     "Male"
+    ]
+   },
+   "expected": {
+    "matched": 25,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 25,
+      "mean": 2.12
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 25,
+      "mean": 3.04
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 25,
+      "mean": 2.24
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 15",
+   "survey": "DS6",
+   "filters": {
+    "Location": [
+     "Denver",
+     "Los Angeles"
+    ],
+    "Division_Name": [
+     "Field Operations",
+     "Supply Chain & Logistics"
+    ],
+    "Level_Band": [
+     1
+    ]
+   },
+   "expected": {
+    "matched": 16,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 16,
+      "mean": 1.9375
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 16,
+      "mean": 3.125
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 16,
+      "mean": 2.25
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 16",
+   "survey": "DS6",
+   "filters": {
+    "Division_Name": [
+     "Customer Experience"
+    ],
+    "Location": [
+     "Charlotte",
+     "Baltimore"
+    ]
+   },
+   "expected": {
+    "matched": 9,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 9,
+      "mean": 3.111111111111111
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 9,
+      "mean": 5.333333333333333
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 9,
+      "mean": 2.888888888888889
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 17",
+   "survey": "DS6",
+   "filters": {
+    "Dept_Name": [
+     "Inside Sales"
+    ]
+   },
+   "expected": {
+    "matched": 188,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 188,
+      "mean": 1.851063829787234
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 188,
+      "mean": 2.675531914893617
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 188,
+      "mean": 2.015957446808511
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 18",
+   "survey": "DS6",
+   "filters": {
+    "Last_Performance_Rating": [
+     1,
+     3
+    ],
+    "Ethnic_Group": [
+     "White"
+    ]
+   },
+   "expected": {
+    "matched": 517,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 517,
+      "mean": 2.1566731141199225
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 517,
+      "mean": 3.493230174081238
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 517,
+      "mean": 2.3500967117988396
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 random 19",
+   "survey": "DS6",
+   "filters": {
+    "Last_Performance_Rating": [
+     5
+    ]
+   },
+   "expected": {
+    "matched": 266,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 266,
+      "mean": 2.199248120300752
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 266,
+      "mean": 3.6278195488721803
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 266,
+      "mean": 2.3684210526315788
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 boundary n=1",
+   "survey": "DS4",
+   "filters": {
+    "Dept_Name": [
+     "Administration"
+    ],
+    "Job_Code": [
+     700033
+    ]
+   },
+   "expected": {
+    "matched": 1,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "suppressed"
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "suppressed"
+     },
+     "Manager_Relationship": {
+      "state": "suppressed"
+     },
+     "Pay_Benefits": {
+      "state": "suppressed"
+     },
+     "LIT": {
+      "state": "suppressed"
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 boundary n=4",
+   "survey": "DS4",
+   "filters": {
+    "Dept_Name": [
+     "Compliance"
+    ],
+    "Job_Code": [
+     500012
+    ]
+   },
+   "expected": {
+    "matched": 4,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "suppressed"
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "suppressed"
+     },
+     "Manager_Relationship": {
+      "state": "suppressed"
+     },
+     "Pay_Benefits": {
+      "state": "suppressed"
+     },
+     "LIT": {
+      "state": "suppressed"
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 boundary n=5",
+   "survey": "DS4",
+   "filters": {
+    "Dept_Name": [
+     "Cybersecurity"
+    ],
+    "Job_Code": [
+     400054
+    ]
+   },
+   "expected": {
+    "matched": 5,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 5,
+      "mean": 3.6
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 5,
+      "mean": 4.0
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 5,
+      "mean": 4.0
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 5,
+      "mean": 4.2
+     },
+     "LIT": {
+      "state": "zero",
+      "n": 5,
+      "low": 0,
+      "pct": 0.0
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 boundary n=1",
+   "survey": "DS5",
+   "filters": {
+    "Dept_Name": [
+     "Administration"
+    ],
+    "Job_Code": [
+     700032
+    ]
+   },
+   "expected": {
+    "matched": 1,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "suppressed"
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "suppressed"
+     },
+     "LIT": {
+      "state": "suppressed"
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 boundary n=4",
+   "survey": "DS5",
+   "filters": {
+    "Dept_Name": [
+     "Administration"
+    ],
+    "Job_Code": [
+     700029
+    ]
+   },
+   "expected": {
+    "matched": 4,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "suppressed"
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "suppressed"
+     },
+     "LIT": {
+      "state": "suppressed"
+     }
+    }
+   }
+  },
+  {
+   "name": "DS5 boundary n=5",
+   "survey": "DS5",
+   "filters": {
+    "Dept_Name": [
+     "Applications"
+    ],
+    "Job_Code": [
+     400019
+    ]
+   },
+   "expected": {
+    "matched": 5,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 5,
+      "mean": 4.2
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 5,
+      "mean": 4.4
+     },
+     "LIT": {
+      "state": "zero",
+      "n": 5,
+      "low": 0,
+      "pct": 0.0
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 boundary n=1",
+   "survey": "DS6",
+   "filters": {
+    "Dept_Name": [
+     "Accounting"
+    ],
+    "Job_Code": [
+     300004
+    ]
+   },
+   "expected": {
+    "matched": 1,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "suppressed"
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "suppressed"
+     },
+     "Pay_Benefits": {
+      "state": "suppressed"
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 boundary n=4",
+   "survey": "DS6",
+   "filters": {
+    "Dept_Name": [
+     "Brand & Communications"
+    ],
+    "Job_Code": [
+     600024
+    ]
+   },
+   "expected": {
+    "matched": 4,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "suppressed"
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "suppressed"
+     },
+     "Pay_Benefits": {
+      "state": "suppressed"
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 boundary n=5",
+   "survey": "DS6",
+   "filters": {
+    "Dept_Name": [
+     "Data/Analytics"
+    ],
+    "Job_Code": [
+     400029
+    ]
+   },
+   "expected": {
+    "matched": 5,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 5,
+      "mean": 2.8
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 5,
+      "mean": 4.8
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 5,
+      "mean": 3.2
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 terminated -> no respondents",
+   "survey": "DS4",
+   "filters": {
+    "Status": [
+     "Terminated"
+    ]
+   },
+   "expected": {
+    "matched": 0,
+    "state": "no_data"
+   }
+  },
+  {
+   "name": "DS6 active -> no respondents",
+   "survey": "DS6",
+   "filters": {
+    "Status": [
+     "Active"
+    ]
+   },
+   "expected": {
+    "matched": 0,
+    "state": "no_data"
+   }
+  },
+  {
+   "name": "DS6 involuntary -> no respondents (applicable, zero)",
+   "survey": "DS6",
+   "filters": {
+    "Termination_Type": [
+     "Inv"
+    ]
+   },
+   "expected": {
+    "matched": 0,
+    "state": "no_data"
+   }
+  },
+  {
+   "name": "DS4 termination reason -> not applicable",
+   "survey": "DS4",
+   "filters": {
+    "Termination_Reason": [
+     "Compensation"
+    ]
+   },
+   "expected": {
+    "state": "not_applicable"
+   }
+  },
+  {
+   "name": "DS5 later leavers",
+   "survey": "DS5",
+   "filters": {
+    "Status": [
+     "Terminated"
+    ]
+   },
+   "expected": {
+    "matched": 1010,
+    "state": "computed",
+    "measures": {
+     "Onboarding_Experience": {
+      "state": "valid",
+      "n": 1010,
+      "mean": 3.4356435643564356
+     },
+     "First_Year_Intent_to_Stay": {
+      "state": "valid",
+      "n": 1010,
+      "mean": 3.399009900990099
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 1010,
+      "low": 191,
+      "pct": 18.91089108910891
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 flagged managers own responses (MG-FLAG sense)",
+   "survey": "DS4",
+   "filters": {
+    "Is_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected": {
+    "matched": 281,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 281,
+      "mean": 2.487544483985765
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 281,
+      "mean": 2.412811387900356
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 281,
+      "mean": 1.9288256227758007
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 281,
+      "mean": 2.1352313167259784
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 281,
+      "low": 152,
+      "pct": 54.09252669039146
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 employees reporting to flagged managers (MG-RPT sense)",
+   "survey": "DS4",
+   "filters": {
+    "Reports_To_Flagged_Manager": [
+     "Yes"
+    ]
+   },
+   "expected": {
+    "matched": 3182,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 3182,
+      "mean": 2.5323695788812066
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 3182,
+      "mean": 2.3309239472030168
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 3182,
+      "mean": 1.7322438717787556
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 3182,
+      "mean": 2.0958516656191075
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 3182,
+      "low": 1905,
+      "pct": 59.86800754242615
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 IT rating 4-5 (multi-select)",
+   "survey": "DS4",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ],
+    "Last_Performance_Rating": [
+     4,
+     5
+    ]
+   },
+   "expected": {
+    "matched": 2402,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 2402,
+      "mean": 3.1319733555370526
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 2402,
+      "mean": 3.0915903413821817
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 2402,
+      "mean": 2.683180682764363
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 2402,
+      "mean": 2.8621981681931725
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 2402,
+      "low": 650,
+      "pct": 27.060782681099084
+     }
+    }
+   }
+  },
+  {
+   "name": "DS4 IT rating 4-5 tenure 2-<5",
+   "survey": "DS4",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ],
+    "Last_Performance_Rating": [
+     4,
+     5
+    ],
+    "Tenure_Band": [
+     "2-<5"
+    ]
+   },
+   "expected": {
+    "matched": 910,
+    "state": "computed",
+    "measures": {
+     "Engagement_Score": {
+      "state": "valid",
+      "n": 910,
+      "mean": 3.132967032967033
+     },
+     "Intent_to_Stay_12mo": {
+      "state": "valid",
+      "n": 910,
+      "mean": 3.1076923076923078
+     },
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 910,
+      "mean": 2.679120879120879
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 910,
+      "mean": 2.868131868131868
+     },
+     "LIT": {
+      "state": "valid",
+      "n": 910,
+      "low": 243,
+      "pct": 26.703296703296704
+     }
+    }
+   }
+  },
+  {
+   "name": "DS6 IT rating 4-5",
+   "survey": "DS6",
+   "filters": {
+    "BU_Name": [
+     "IT"
+    ],
+    "Last_Performance_Rating": [
+     4,
+     5
+    ]
+   },
+   "expected": {
+    "matched": 211,
+    "state": "computed",
+    "measures": {
+     "Manager_Relationship": {
+      "state": "valid",
+      "n": 211,
+      "mean": 2.123222748815166
+     },
+     "Likelihood_to_Recommend_Company": {
+      "state": "valid",
+      "n": 211,
+      "mean": 3.6066350710900474
+     },
+     "Pay_Benefits": {
+      "state": "valid",
+      "n": 211,
+      "mean": 2.3175355450236967
+     }
+    }
+   }
+  }
+ ]
+}

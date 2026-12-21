@@ -3,3 +3,4 @@ dist/
 evidence/interval/*.jsonl
 evidence/interval/invalid_double_rounding/*.jsonl
 __pycache__/
+dashboard/test-results/

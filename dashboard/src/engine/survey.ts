@@ -1,55 +1,94 @@
-// Disclosure-controlled survey lookup over pre-published aggregates (prep/build_survey.py).
-// The browser never holds survey rows. A selection is answered only if its exact cell was published.
-import type { Filters } from './filters';
+// Survey metrics computed from synthetic survey score rows (OD-09, 2026-12-21).
+// Each survey row carries hr_row (its workforce row) and integer scores. Workforce filters are applied once to the
+// workforce table; a respondent is selected when its workforce row is selected. The retired precomputed lattice
+// (survey_ds*.json + lookup) is kept in evidence/survey_lattice_retired/ and git history.
+import { parseTable, type Table } from './data';
+import { applyFilters, FilterError, type Filters } from './filters';
 import type { MetricResult } from './metrics';
 
-export interface SurveyCell { org_level: string; org: string; attr: string | null; value: string | null; n: number; mean: Record<string, number>; }
-export interface SurveyFile { measures: string[]; min_n: number; cells: SurveyCell[]; }
+/** Representative enterprise display threshold. Presentation behavior only: the synthetic rows are public. */
+export const MIN_RESPONDENTS = 5;
+export const INSUFFICIENT_TITLE = 'Insufficient Survey Respondents';
+export const INSUFFICIENT_MESSAGE =
+  'Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters.';
 
-export const CONFIDENTIALITY_TITLE = 'Survey Confidentiality Protection';
-export const CONFIDENTIALITY_MESSAGE =
-  'Survey results for this selection are not displayed because of confidentiality safeguards designed to prevent direct or indirect identification of individual survey responses.\nWorkforce analytics remain available for your selected filters.';
+export type SurveyId = 'DS4' | 'DS5' | 'DS6';
+const TERMINATION_FIELDS = ['Termination_Type', 'Termination_Reason', 'Regrettable_Flag', 'Eligible_for_Rehire'];
 
-const ORG_FIELDS: [string, string][] = [['Dept_Name', 'Department'], ['Division_Name', 'Division'], ['BU_Name', 'BU']];
-/** Survey attributes published (one at a time). Map from workforce filter field to survey attr name. */
-export const SURVEY_ATTRS = ['Level_Band', 'Last_Performance_Rating', 'Tenure_Band', 'Market_Position', 'Gender', 'Ethnic_Group',
-  'Location', 'FT/PT', 'FLSA_Status', 'Hire_Source', 'Geo_Tier', 'Market_Demand'];
-/** Workforce-only filters that have no meaning for a survey population (shown as not applicable, never silently dropped). */
-export const SURVEY_INAPPLICABLE = ['Status', 'Termination_Type', 'Termination_Reason', 'Regrettable_Flag', 'Job_Code',
-  'Is_Manager', 'Is_Flagged_Manager', 'Reports_To_Flagged_Manager', 'Dept_ID'];
-
-export class SurveyIndex {
-  private byKey = new Map<string, SurveyCell>();
-  file: SurveyFile;
-  constructor(file: SurveyFile) {
-    this.file = file;
-    for (const c of file.cells) this.byKey.set(key(c.org_level, c.org, c.attr, c.value), c);
-  }
-  /** Resolve the current filter state into exactly one published cell, or a non-valid state. */
-  lookup(measure: string, f: Filters, inapplicable: string[] = SURVEY_INAPPLICABLE): MetricResult {
-    const id = `SV-${measure}`;
-    const active = Object.entries(f).filter(([, v]) => v && v.length > 0);
-    const bad = active.filter(([k]) => inapplicable.includes(k)).map(([k]) => k);
-    if (bad.length) return { metric: id, state: 'not_applicable', value: null,
-      message: `Survey results don't use: ${bad.join(', ')}. Clear those filters to see survey results.` };
-    let level = 'Company', org = 'All';
-    for (const [field, lvl] of ORG_FIELDS) {
-      const sel = f[field];
-      if (sel && sel.length) {
-        if (sel.length > 1) return blocked(id);
-        level = lvl; org = String(sel[0]);
-        break;   // the deepest selected org level wins; parent selections are implied by the hierarchy
-      }
-    }
-    const attrs = active.filter(([k]) => SURVEY_ATTRS.includes(k));
-    if (attrs.length > 1 || (attrs.length === 1 && attrs[0][1].length > 1)) return blocked(id);
-    const attr = attrs.length ? attrs[0][0] : null, value = attrs.length ? String(attrs[0][1][0]) : null;
-    const c = this.byKey.get(key(level, org, attr, value));
-    if (!c) return blocked(id);
-    const v = c.mean[measure];
-    if (v === undefined) return { metric: id, state: 'invalid', value: null, message: `Unknown survey measure ${measure}` };
-    return { metric: id, state: 'valid', value: v, numerator: c.n };
-  }
+export interface SurveyDef {
+  id: SurveyId; name: string; population: string;
+  /** Filters with no analytical meaning for this survey's population -> not_applicable (never silently ignored). */
+  inapplicable: string[];
+  /** Measure used for the Low Intent to Stay metrics, if the survey has one. */
+  intentMeasure?: string;
+  scale: (measure: string) => [number, number];
 }
-const key = (l: string, o: string, a: string | null, v: string | null) => `${l}|${o}|${a ?? ''}|${v ?? ''}`;
-const blocked = (id: string): MetricResult => ({ metric: id, state: 'suppressed', value: null, message: CONFIDENTIALITY_MESSAGE });
+export const SURVEYS: Record<SurveyId, SurveyDef> = {
+  DS4: { id: 'DS4', name: 'Annual engagement survey (FY26)', population: 'Active employees who responded to the annual survey (DS4). All 31,377 are FY-end actives.',
+    inapplicable: TERMINATION_FIELDS, intentMeasure: 'Intent_to_Stay_12mo', scale: () => [1, 5] },
+  DS5: { id: 'DS5', name: 'New-hire survey', population: 'New hires who responded (DS5): 4,042 still active, 1,010 later left. Termination filters select the later leavers.',
+    inapplicable: [], intentMeasure: 'First_Year_Intent_to_Stay', scale: () => [1, 5] },
+  DS6: { id: 'DS6', name: 'Exit survey', population: 'Voluntary leavers who responded (DS6). Attributes are as at exit (OD-04).',
+    inapplicable: [], scale: (m) => (m === 'Likelihood_to_Recommend_Company' ? [0, 10] : [1, 5]) },
+};
+
+export interface SurveyTable { id: SurveyId; measures: string[]; table: Table; hrRow: Int32Array; }
+
+/** Parses a survey_rows_*.json file. Refuses a file from a different hr.json build (row order would not match). */
+export interface RawSurvey { survey: SurveyId; hr_build: string; measures: string[]; rows: number; columns: Record<string, any> }
+export function parseSurvey(raw: RawSurvey, hr: Table, hrBuild: string): SurveyTable {
+  if (raw.hr_build !== hrBuild) throw new Error(`Survey ${raw.survey} is from build ${raw.hr_build}, workforce table is ${hrBuild}`);
+  const table = parseTable(raw);
+  const r = table.columns['hr_row'].values as Float64Array;
+  const hrRow = new Int32Array(r.length);
+  for (let i = 0; i < r.length; i++) {
+    if (!Number.isInteger(r[i]) || r[i] < 0 || r[i] >= hr.rows) throw new Error(`Survey ${raw.survey} row ${i}: bad hr_row ${r[i]}`);
+    hrRow[i] = r[i];
+  }
+  return { id: raw.survey, measures: raw.measures, table, hrRow };
+}
+
+export type SurveyMetric = 'mean' | 'n' | 'lit_n' | 'lit_pct';
+
+/** Survey metric over the selected population. hrMask may be passed to reuse one workforce filter pass. */
+export function evaluateSurvey(hr: Table, sv: SurveyTable, metric: SurveyMetric, measure: string | null,
+  filters: Filters, hrMask?: Uint8Array): MetricResult {
+  const def = SURVEYS[sv.id];
+  const m = metric === 'lit_n' || metric === 'lit_pct' ? def.intentMeasure ?? null : measure;
+  const id = `SV-${sv.id}-${metric}${m ? '-' + m : ''}`;
+  if (!m || !sv.measures.includes(m)) return { metric: id, state: 'invalid', value: null, message: `No ${metric} measure ${measure ?? ''} in ${sv.id}` };
+  const bad = Object.entries(filters).filter(([k, v]) => v && v.length && def.inapplicable.includes(k)).map(([k]) => k);
+  if (bad.length) return { metric: id, state: 'not_applicable', value: null,
+    message: `${def.name} results don't use: ${bad.join(', ')}. ${def.population}` };
+  let mask = hrMask;
+  if (!mask) {
+    try { mask = applyFilters(hr, filters); }
+    catch (e) { if (e instanceof FilterError) return { metric: id, state: 'invalid', value: null, message: e.message }; throw e; }
+  }
+  const vals = sv.table.columns[m].values as Float64Array;
+  let matched = 0, n = 0, sum = 0, low = 0;
+  for (let i = 0; i < sv.hrRow.length; i++) {
+    if (!mask[sv.hrRow[i]]) continue;
+    matched++;
+    const v = vals[i]; if (Number.isNaN(v)) continue;     // missing response: excluded from the valid-response base
+    n++; sum += v; if (v <= 2) low++;
+  }
+  if (matched === 0) return { metric: id, state: 'no_data', value: null, message: 'No matching respondents.' };
+  if (n === 0) return { metric: id, state: 'undefined', value: null, message: 'Not calculable: no valid responses to this measure.' };
+  if (n < MIN_RESPONDENTS) return { metric: id, state: 'suppressed', value: null, message: INSUFFICIENT_MESSAGE };
+  if (metric === 'mean') return { metric: id, state: 'valid', value: sum / n, numerator: sum, denominator: n };
+  if (metric === 'n') return { metric: id, state: 'valid', value: n };
+  if (metric === 'lit_n') return { metric: id, state: low === 0 ? 'zero' : 'valid', value: low, denominator: n };
+  return { metric: id, state: low === 0 ? 'zero' : 'valid', value: (100 * low) / n, numerator: low, denominator: n };
+}
+
+/** Survey means are displayed to one decimal place (OD-09). Calculations use unrounded values. */
+export const formatSurveyMean = (v: number) => v.toFixed(1);
+
+/** Once-only notice. Scope: one page load (in memory). The pop-up shows the first time any survey result on the page
+ *  is suppressed; after dismissal only inline indicators show. A full reload resets it. */
+export class OnceNotice {
+  private shown = false;
+  /** Returns true if the pop-up should open now. */
+  shouldShow(anySuppressed: boolean): boolean { if (!anySuppressed || this.shown) return false; this.shown = true; return true; }
+}

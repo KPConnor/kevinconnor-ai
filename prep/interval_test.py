@@ -56,7 +56,7 @@ def load(frozen, survey, measure):
     s = pd.read_csv(ns['SRC'] / fname)[['Employee_ID'] + measures]
     d = s.merge(ns['people'], on='Employee_ID', how='left').reset_index(drop=True)
     cells = ns['candidate_cells'](d)
-    pf = json.loads((ROOT / f'dashboard/public/data/survey_{survey.lower()}.json').read_text())
+    pf = json.loads((ROOT / f'evidence/survey_lattice_retired/survey_{survey.lower()}.json').read_text())
     pk = {(c['org_level'], c['org'], c['attr'], c['value']): c for c in pf['cells']}
     key = lambda c: (c['org_level'], c['org'], c['attr'], c['value'])
     pub = [c for c in cells if key(c) in pk]; wh = [c for c in cells if key(c) not in pk]

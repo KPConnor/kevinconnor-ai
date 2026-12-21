@@ -118,7 +118,7 @@ for name, (fname, measures) in SURVEYS.items():
         c = primary[i]; sub = d.loc[c['idx'], measures]
         out.append({'org_level': c['org_level'], 'org': c['org'], 'attr': c['attr'], 'value': c['value'],
                     'n': int(len(c['idx'])), 'mean': {m: round(float(sub[m].mean()), 2) for m in measures}})
-    path = ROOT / f'dashboard/public/data/survey_{name.lower()}.json'
+    path = ROOT / f'evidence/survey_lattice_retired/survey_{name.lower()}.json'
     path.write_text(json.dumps({'source': f'KPC v9.3.1 {name}, disclosure-controlled aggregates', 'min_n': MIN_N,
                                 'measures': measures, 'cells': out}, separators=(',', ':')))
     evidence[name] = {'input_sha256': sha(SRC / fname), 'respondents': N, 'candidate_cells': len(cells),

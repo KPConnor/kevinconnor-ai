@@ -1,0 +1,122 @@
+{
+ "checks": {
+  "J7_hr_build_matches_content": true,
+  "J9_ds4_same_build": true,
+  "J2_ds4_hr_row_valid": true,
+  "J3_ds4_no_rows_dropped": true,
+  "J4_ds4_no_duplicates": true,
+  "J6_ds4_scores_match_source": true,
+  "J1_ds4_maps_to_correct_record": true,
+  "J5_ds4_population": true,
+  "J9_ds5_same_build": true,
+  "J2_ds5_hr_row_valid": true,
+  "J3_ds5_no_rows_dropped": true,
+  "J4_ds5_no_duplicates": true,
+  "J6_ds5_scores_match_source": true,
+  "J1_ds5_maps_to_correct_record": true,
+  "J5_ds5_population": true,
+  "J9_ds6_same_build": true,
+  "J2_ds6_hr_row_valid": true,
+  "J3_ds6_no_rows_dropped": true,
+  "J4_ds6_no_duplicates": true,
+  "J6_ds6_scores_match_source": true,
+  "J1_ds6_maps_to_correct_record": true,
+  "J5_ds6_population": true,
+  "J0_no_identifier_columns": true
+ },
+ "detail": {
+  "J7_hr_build_matches_content": {
+   "build": "2a3dc119e88fdac6",
+   "recomputed": "2a3dc119e88fdac6"
+  },
+  "J3_ds4_no_rows_dropped": {
+   "published": 31377,
+   "frozen": 31377
+  },
+  "J6_ds4_scores_match_source": {
+   "Engagement_Score": 0,
+   "Job_Satisfaction": 0,
+   "Growth_Opportunities": 0,
+   "Recognition": 0,
+   "Work_Life_Balance": 0,
+   "Trust_in_Leadership": 0,
+   "Intent_to_Stay_12mo": 0,
+   "Manager_Relationship": 0,
+   "Pay_Benefits": 0
+  },
+  "J1_ds4_maps_to_correct_record": {
+   "rows_with_fingerprint_mismatch": 0
+  },
+  "J8_ds4_fingerprint_unique_rows": {
+   "unique": 31377,
+   "of": 31377
+  },
+  "J5_ds4_population": {
+   "status": {
+    "Active": 31377
+   },
+   "termination_type": {}
+  },
+  "J3_ds5_no_rows_dropped": {
+   "published": 5052,
+   "frozen": 5052
+  },
+  "J6_ds5_scores_match_source": {
+   "Onboarding_Experience": 0,
+   "Role_Clarity": 0,
+   "Training_Quality": 0,
+   "Manager_Support_First90Days": 0,
+   "Feeling_Welcome": 0,
+   "Preparedness_to_Perform": 0,
+   "First_Year_Intent_to_Stay": 0
+  },
+  "J1_ds5_maps_to_correct_record": {
+   "rows_with_fingerprint_mismatch": 0
+  },
+  "J8_ds5_fingerprint_unique_rows": {
+   "unique": 5052,
+   "of": 5052
+  },
+  "J5_ds5_population": {
+   "status": {
+    "Active": 4042,
+    "Terminated": 1010
+   },
+   "termination_type": {
+    "Vol": 687,
+    "Inv": 323
+   }
+  },
+  "J3_ds6_no_rows_dropped": {
+   "published": 1601,
+   "frozen": 1601
+  },
+  "J6_ds6_scores_match_source": {
+   "Job_Satisfaction": 0,
+   "Manager_Relationship": 0,
+   "Growth_Opportunities": 0,
+   "Work_Life_Balance": 0,
+   "Pay_Benefits": 0,
+   "Likelihood_to_Recommend_Company": 0,
+   "Trust_in_Leadership": 0,
+   "Engagement_Score": 0,
+   "Recognition": 0
+  },
+  "J1_ds6_maps_to_correct_record": {
+   "rows_with_fingerprint_mismatch": 0
+  },
+  "J8_ds6_fingerprint_unique_rows": {
+   "unique": 1601,
+   "of": 1601
+  },
+  "J5_ds6_population": {
+   "status": {
+    "Terminated": 1601
+   },
+   "termination_type": {
+    "Vol": 1601
+   }
+  }
+ },
+ "all_passed": true
+}
