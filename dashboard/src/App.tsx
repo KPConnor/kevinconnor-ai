@@ -1,21 +1,31 @@
 // KPC Workforce Intelligence: app shell (header, view tabs, filter sidebar, URL-hash state, once-per-load survey notice).
-// Only the Executive Overview is built at this checkpoint; the other three tabs keep filters and say so.
+// Each view declares the filters it uses; the others stay in the URL and show as "not applicable on this view" chips.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { parseTable, type Table } from './engine/data';
 import { applyFilters, FilterError, type Filters } from './engine/filters';
 import { parseSurvey, OnceNotice, INSUFFICIENT_TITLE, INSUFFICIENT_MESSAGE, type RawSurvey, type SurveyTable } from './engine/survey';
 import { parseHash, toHash, VIEWS, VIEW_NAMES, type AppState, type ViewId } from './state/url';
-import { OVERVIEW_ATTRS, ORG_FIELDS, FilterSidebar, OrgBreadcrumb, FilterChips } from './ui/filters';
-import { IconBuilding, IconInfo, IconMenu, IconChevronDown } from './ui/icons';
+import { OVERVIEW_ATTRS, ORG_FIELDS, TERM_ATTRS, FIELD_LABEL, FilterSidebar, OrgBreadcrumb, ActiveFilters, jobTitles, filterText } from './ui/filters';
+import { IconBuilding, IconInfo, IconMenu, IconChevronDown, IconExit, IconStar, IconCoins } from './ui/icons';
 import { Dialog } from './ui/components';
 import { Overview } from './views/Overview';
+import { Turnover } from './views/Turnover';
+import { Experience } from './views/Experience';
+import { Workforce } from './views/Workforce';
+import type { ReportData } from './views/common';
+import { downloadWorkbook, DATASET, PERIOD, DISCLOSURE } from './report/report';
 
 // __KPC_DATA: data inlined by prep/make_standalone.py for the single-file desktop copy (no fetch from file://).
 declare global { interface Window { __perf: { loadMs?: number; filterMs: number[] }; __KPC_DATA?: Record<string, any> } }
 window.__perf = { filterMs: [] };
 
-/** Filters the Executive Overview uses. Others in the URL are shown as "not applicable", never silently applied or dropped. */
+/** Filters each view uses (V-4). Others in the URL are shown as "not applicable", never silently applied or dropped. */
 const OVERVIEW_FIELDS = new Set<string>([...ORG_FIELDS, ...OVERVIEW_ATTRS]);
+const VIEW_FIELDS: Record<ViewId, Set<string>> = {
+  overview: OVERVIEW_FIELDS, turnover: new Set<string>([...ORG_FIELDS, ...OVERVIEW_ATTRS, ...TERM_ATTRS]),
+  experience: OVERVIEW_FIELDS, workforce: OVERVIEW_FIELDS,
+};
+const VIEW_ICON = { overview: <IconBuilding />, turnover: <IconExit />, experience: <IconStar />, workforce: <IconCoins /> };
 
 function useHashState(): [AppState, (s: AppState) => void] {
   const [s, setS] = useState(() => parseHash(location.hash));
@@ -27,7 +37,10 @@ function useHashState(): [AppState, (s: AppState) => void] {
 
 export default function App() {
   const [t, setT] = useState<Table | null>(null);
-  const [ds4, setDs4] = useState<SurveyTable | null>(null);
+  const [sv, setSv] = useState<Record<'DS4' | 'DS5' | 'DS6', SurveyTable> | null>(null);
+  const report = useRef<ReportData | null>(null);
+  const [exporting, setExporting] = useState(false);
+  const [exportErr, setExportErr] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [state, setState] = useHashState();
   const [sidebar, setSidebar] = useState(() => matchMedia('(min-width: 1024px)').matches);
@@ -38,8 +51,8 @@ export default function App() {
 
   useEffect(() => {
     const t0 = performance.now();
-    Promise.all(['hr', 'survey_rows_ds4'].map((n) => window.__KPC_DATA?.[n] ? Promise.resolve(window.__KPC_DATA[n]) : fetch(`data/${n}.json`).then((r) => { if (!r.ok) throw new Error(`${n}: HTTP ${r.status}`); return r.json(); })))
-      .then(([hr, s4]) => { const ht = parseTable(hr); setDs4(parseSurvey(s4 as RawSurvey, ht, hr.build)); setT(ht); window.__perf.loadMs = performance.now() - t0; })
+    Promise.all(['hr', 'survey_rows_ds4', 'survey_rows_ds5', 'survey_rows_ds6'].map((n) => window.__KPC_DATA?.[n] ? Promise.resolve(window.__KPC_DATA[n]) : fetch(`data/${n}.json`).then((r) => { if (!r.ok) throw new Error(`${n}: HTTP ${r.status}`); return r.json(); })))
+      .then(([hr, s4, s5, s6]) => { const ht = parseTable(hr); setSv({ DS4: parseSurvey(s4 as RawSurvey, ht, hr.build), DS5: parseSurvey(s5 as RawSurvey, ht, hr.build), DS6: parseSurvey(s6 as RawSurvey, ht, hr.build) }); setT(ht); window.__perf.loadMs = performance.now() - t0; })
       .catch((e) => setErr(String(e)));
   }, []);
 
@@ -50,18 +63,34 @@ export default function App() {
     for (const [k, v] of Object.entries(state.filters)) {
       if (!v?.length) continue;
       try { applyFilters(t, { [k]: v }); } catch (e) { if (e instanceof FilterError) { invalid.add(k); continue; } throw e; }
-      if (OVERVIEW_FIELDS.has(k)) applied[k] = v;
+      if (VIEW_FIELDS[state.view].has(k)) applied[k] = v;
     }
     return { applied, invalid };
-  }, [t, state.filters]);
+  }, [t, state.filters, state.view]);
+  const titles = useMemo(() => (t ? jobTitles(t) : new Map<string, string>()), [t]);
 
   const valid = useMemo(() => Object.fromEntries(Object.entries(state.filters).filter(([k]) => !split.invalid.has(k))), [state.filters, split]);
   const setFilters = useCallback((f: Filters) => setState({ ...state, filters: f }), [state, setState]);
   const go = useCallback((v: ViewId) => setState({ ...state, view: v }), [state, setState]);
   const onSurveyState = useCallback((s: boolean) => { if (once.current.shouldShow(s)) setNotice(true); }, []);
 
+  const vp = { t: t!, sv: sv!, filters: split.applied, onFilters: setFilters, go, onSurveyState, report };
+  const scope = useMemo(() => {
+    const on: string[] = [], na: string[] = [];
+    for (const [k, v] of Object.entries(state.filters)) {
+      if (!v?.length || split.invalid.has(k)) continue;
+      (VIEW_FIELDS[state.view].has(k) ? on : na).push(`${FIELD_LABEL[k] ?? k}: ${filterText(k, v, titles)}`);
+    }
+    return { view: VIEW_NAMES[state.view], filters: on, notApplicable: na, generated: new Date().toLocaleString('en-US') };
+  }, [state, split, titles]);
+  const exportXlsx = useCallback(async () => {
+    if (!report.current) return; setExporting(true); setExportErr(null);
+    try { await downloadWorkbook({ ...scope, generated: new Date().toLocaleString('en-US') }, report.current.tables, report.current.definitions); }
+    catch (e) { setExportErr(`Excel export failed: ${e}`); } finally { setExporting(false); }
+  }, [scope]);
+
   if (err) return <p role="alert" className="p-6 text-sm">Couldn't load the data: {err}</p>;
-  if (!t || !ds4) return <p className="p-6 text-sm text-muted" aria-live="polite">Loading synthetic workforce data…</p>;
+  if (!t || !sv) return <p className="p-6 text-sm text-muted" aria-live="polite">Loading synthetic workforce data…</p>;
 
   const tabs = (mobile: boolean) => VIEWS.map((v) => (
     <a key={v} href={toHash({ view: v, filters: state.filters })} aria-current={state.view === v ? 'page' : undefined} onClick={() => setMenu(false)}
@@ -72,7 +101,7 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="bg-navy-900 text-white">
+      <header className="bg-navy-900 text-white print:hidden">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5 lg:px-6">
           <button type="button" onClick={() => setSidebar((o) => !o)} aria-expanded={sidebar} aria-controls="sidebar"
             aria-label={sidebar ? 'Hide filters' : 'Show filters'} className="rounded-md border border-navy-700 p-1.5 text-navy-200 hover:text-white lg:hidden">
@@ -96,29 +125,41 @@ export default function App() {
       </header>
       <div className="flex flex-1">
         {(
-          <aside id="sidebar" className={`${sidebar ? '' : 'hidden lg:block'} fixed inset-y-0 left-0 z-40 w-80 shrink-0 p-0 lg:static lg:z-auto lg:w-72 lg:p-3 lg:pr-0`}>
+          <aside id="sidebar" className={`${sidebar ? '' : 'hidden lg:block'} print:!hidden fixed inset-y-0 left-0 z-40 w-80 shrink-0 p-0 lg:static lg:z-auto lg:w-72 lg:p-3 lg:pr-0`}>
             <div className="relative flex h-full flex-col overflow-hidden bg-navy-900 shadow-xl lg:sticky lg:top-3 lg:h-[calc(100vh-1.5rem)] lg:max-h-[56rem] lg:rounded-xl">
               <div className="absolute right-2 top-4 z-20 lg:hidden"><button type="button" onClick={() => setSidebar(false)} className="px-2 text-2xl leading-none text-navy-200" aria-label="Close filters">×</button></div>
-              <FilterSidebar t={t} filters={valid} applicable={OVERVIEW_FIELDS} onChange={setFilters} onReset={() => setFilters({})} />
+              <FilterSidebar t={t} filters={valid} applicable={VIEW_FIELDS[state.view]} onChange={setFilters} onReset={() => setFilters({})} />
             </div>
           </aside>)}
-        <main className="min-w-0 flex-1 space-y-2.5 p-3 lg:px-4 lg:py-3">
-          <p className="rounded-lg border border-tint-line bg-tint px-4 py-1.5 text-[13px] text-ink-2">
+        <main className="min-w-0 flex-1 space-y-2.5 p-3 lg:px-4 lg:py-3 print:p-0">
+          <p className="rounded-lg border border-tint-line bg-tint px-4 py-1.5 text-[13px] text-ink-2 print:hidden">
             <strong className="font-semibold text-ink">Synthetic data.</strong> KPC v9.3.1 · FY26 (1 Jul 2025 to 30 Jun 2026) · No real employees are represented.
           </p>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
             <h1 className="flex items-center gap-3 text-[26px] font-bold leading-tight tracking-tight text-ink sm:text-[34px]">
-              <span className="text-teal-600 [&_svg]:h-9 [&_svg]:w-9 sm:[&_svg]:h-10 sm:[&_svg]:w-10"><IconBuilding /></span>{VIEW_NAMES[state.view]}</h1>
-            <OrgBreadcrumb filters={valid} onChange={setFilters} />
+              <span className="text-teal-600 [&_svg]:h-9 [&_svg]:w-9 sm:[&_svg]:h-10 sm:[&_svg]:w-10">{VIEW_ICON[state.view]}</span>{VIEW_NAMES[state.view]}</h1>
+            <div className="flex flex-wrap items-center gap-3">
+              <OrgBreadcrumb filters={valid} onChange={setFilters} />
+              <div className="flex gap-2 print:hidden">
+                <button type="button" data-testid="export-xlsx" disabled={exporting} onClick={exportXlsx}
+                  className="rounded-md border border-teal-600 bg-surface px-3 py-1 text-[13px] font-semibold text-teal-700 hover:bg-teal-50 disabled:opacity-60">{exporting ? 'Preparing…' : 'Export Excel'}</button>
+                <button type="button" data-testid="print" onClick={() => print()}
+                  className="rounded-md border border-teal-600 bg-surface px-3 py-1 text-[13px] font-semibold text-teal-700 hover:bg-teal-50">Print / PDF</button>
+              </div>
+              {exportErr && <p role="alert" className="w-full text-right text-[12px] text-band-high">{exportErr}</p>}
+            </div>
           </div>
-          <FilterChips filters={state.filters} applicable={state.view === 'overview' ? OVERVIEW_FIELDS : new Set()} invalid={split.invalid} onChange={setFilters} />
-          {state.view === 'overview'
-            ? <Overview t={t} ds4={ds4} filters={split.applied} onFilters={setFilters} go={go} onSurveyState={onSurveyState} />
-            : <section data-testid="view-pending" className="rounded-card border border-dashed border-line bg-surface p-8 text-sm text-ink-2">
-                <p className="font-medium text-ink">{VIEW_NAMES[state.view]} isn't built yet.</p>
-                <p className="mt-1">This checkpoint covers the Executive Overview. Your filters are kept in the address bar and carry over when this view is built.</p>
-                <button type="button" onClick={() => go('overview')} className="mt-3 text-blue-600 hover:underline">Back to the Executive Overview</button>
-              </section>}
+          <section aria-label="Report scope" data-testid="print-scope" className="hidden text-[11px] leading-snug text-ink-2 print:block">
+            <p className="text-[13px] font-bold text-ink">KPC Workforce Intelligence · <span className="text-teal-700">Human-Led. AI-Enabled.</span></p>
+            <p><b>Dataset:</b> {DATASET} · <b>Period:</b> {PERIOD} · <b>Generated:</b> {new Date().toLocaleString('en-US')}</p>
+            <p><b>Filters applied:</b> {scope.filters.length ? scope.filters.join('; ') : 'None (whole enterprise)'}{scope.notApplicable.length ? <> · <b>Not applicable on this view:</b> {scope.notApplicable.join('; ')}</> : null}</p>
+            <p>{DISCLOSURE}</p>
+          </section>
+          <div className="print:hidden"><ActiveFilters filters={state.filters} applicable={VIEW_FIELDS[state.view]} invalid={split.invalid} onChange={setFilters} titles={titles} /></div>
+          {state.view === 'overview' && <Overview t={t} ds4={sv.DS4} filters={split.applied} onFilters={setFilters} go={go} onSurveyState={onSurveyState} report={report} />}
+          {state.view === 'turnover' && <Turnover {...vp} />}
+          {state.view === 'experience' && <Experience {...vp} />}
+          {state.view === 'workforce' && <Workforce {...vp} />}
         </main>
       </div>
       {notice && <Dialog title={INSUFFICIENT_TITLE} onClose={() => setNotice(false)}>{INSUFFICIENT_MESSAGE.split('\n').map((l) => <p key={l}>{l}</p>)}</Dialog>}

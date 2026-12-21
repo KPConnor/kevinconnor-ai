@@ -37,7 +37,8 @@ test('multi-select attribute filter and Reset', async ({ page }) => {
   await page.getByRole('group', { name: 'Gender' }).getByLabel('Female', { exact: true }).check();
   await page.getByRole('group', { name: 'Gender' }).getByLabel('Male', { exact: true }).check();
   await expect(page).toHaveURL(/Gender=Female&Gender=Male/);
-  await expect(page.getByTestId('chip')).toHaveCount(1);
+  await expect(page.getByTestId('chip')).toHaveCount(2);   // org + gender: every filter shows as a chip
+  await expect(page.getByTestId('filter-count')).toHaveText('2');
   await expect(kpi(page, 'KPI-MGR')).toContainText('own attributes');
   await page.getByRole('button', { name: 'Reset' }).click();
   await expect(kpi(page, 'KPI-TO')).toContainText('12.3%');
@@ -76,7 +77,7 @@ test('drill-through keeps filters; info tip never navigates', async ({ page }) =
   await page.keyboard.press('Escape'); await expect(kpi(page, 'KPI-TO').getByRole('note')).toHaveCount(0);
   await kpi(page, 'KPI-TO').getByRole('button', { name: /Open Turnover rate/ }).click();
   await expect(page).toHaveURL(/#\/turnover\?BU_Name=Sales$/);
-  await expect(page.getByTestId('view-pending')).toBeVisible();
+  await expect(kpi(page, 'KPI-T-TO')).toBeVisible();
   await page.getByRole('link', { name: 'Executive Overview' }).click();
   await expect(kpi(page, 'KPI-TO')).toBeVisible();
   await expect(page).toHaveURL(/BU_Name=Sales/);
@@ -142,7 +143,8 @@ test('restyle: manager heading, band badges, searchable job code, flagged-manage
 });
 
 test('status and termination filters: kept across views, not applicable on the overview', async ({ page }) => {
-  await page.goto('/#/turnover?Status=Terminated&BU_Name=IT'); await expect(page.getByTestId('view-pending')).toBeVisible();
+  await page.goto('/#/turnover?Status=Terminated&BU_Name=IT'); await expect(kpi(page, 'KPI-T-TO')).toBeVisible();
+  await expect(page.locator('[data-kind="na"]')).toContainText('Status: Terminated');
   await page.getByRole('link', { name: 'Executive Overview' }).click();
   await expect(page).toHaveURL(/Status=Terminated/);
   await expect(page.locator('[data-kind="na"]')).toContainText('Status: Terminated');
@@ -156,5 +158,5 @@ test('mobile: compact view menu', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Views' })).toBeHidden();
   await page.getByRole('button', { name: /View: Executive Overview/ }).click();
   await page.getByRole('navigation', { name: 'Views menu' }).getByRole('link', { name: 'Turnover & Retention' }).click();
-  await expect(page.getByTestId('view-pending')).toBeVisible();
+  await expect(kpi(page, 'KPI-T-TO')).toBeVisible();
 });

@@ -16,10 +16,22 @@ export const FIELD_LABEL: Record<string, string> = {
 /** Employee attributes, in sidebar order. A view shows the ones it can use (V-4); others in the URL become chips. */
 export const ATTR_FIELDS = [
   'Job_Code', 'Gender', 'Last_Performance_Rating', 'Tenure_Band', 'Level_Band', 'Market_Position', 'Ethnic_Group',
-  'FT/PT', 'FLSA_Status', 'Location', 'Hire_Source', 'Status', 'Termination_Type', 'Is_Flagged_Manager', 'Reports_To_Flagged_Manager',
+  'FT/PT', 'FLSA_Status', 'Location', 'Hire_Source', 'Termination_Type', 'Termination_Reason', 'Regrettable_Flag', 'Eligible_for_Rehire',
+  'Is_Flagged_Manager', 'Reports_To_Flagged_Manager',
 ] as const;
-/** Executive Overview: Status and Termination Type belong to the Turnover & Retention view (V-4). */
-export const OVERVIEW_ATTRS = ATTR_FIELDS.filter((f) => f !== 'Status' && f !== 'Termination_Type');
+/** Termination filters (D-T1): on the Turnover & Retention view only. Status is not a user filter (D-T1c). */
+export const TERM_ATTRS = ['Termination_Type', 'Termination_Reason', 'Regrettable_Flag', 'Eligible_for_Rehire'];
+/** Employee attributes every view uses. */
+export const OVERVIEW_ATTRS = ATTR_FIELDS.filter((f) => !TERM_ATTRS.includes(f));
+/** Job code -> job title, for labels (filters, chips, reports). */
+export function jobTitles(t: Table): Map<string, string> {
+  const c = t.columns.Job_Code, ti = t.columns.Job_Title, m = new Map<string, string>();
+  if (c && ti?.type === 'cat') for (let i = 0; i < t.rows; i++) { const k = String(c.values[i]); if (!m.has(k) && ti.values[i] >= 0) m.set(k, ti.dict[ti.values[i]]); }
+  return m;
+}
+/** A filter's values as text, with job titles beside job codes. */
+export const filterText = (field: string, v: (string | number)[], titles?: Map<string, string>) =>
+  v.map((x) => (field === 'Job_Code' && titles?.get(String(x)) ? `${x} · ${titles.get(String(x))}` : valueLabel(field, x))).join(', ');
 const ORDER: Record<string, string[]> = {
   Tenure_Band: ['<1', '1-<2', '2-<5', '5-<10', '10+'],
   Market_Position: ['Salary < P25', 'P25 <= Salary < P50', 'P50 <= Salary < P75', 'Salary >= P75'],
@@ -54,11 +66,9 @@ export function FilterSidebar({ t, filters, applicable, onChange, onReset }: {
     Dept_Name: optionsFor(t, 'Dept_Name', filters.Division_Name ? { Division_Name: filters.Division_Name } : filters.BU_Name ? { BU_Name: filters.BU_Name } : undefined),
   }), [t, filters.BU_Name, filters.Division_Name]);
   const attrs = useMemo(() => Object.fromEntries(ATTR_FIELDS.map((k) => [k, optionsFor(t, k)])), [t]);
-  const jobTitle = useMemo(() => {
-    const c = t.columns.Job_Code, ti = t.columns.Job_Title, m = new Map<string, string>();
-    if (c && ti?.type === 'cat') for (let i = 0; i < t.rows; i++) { const k = String(c.values[i]); if (!m.has(k) && ti.values[i] >= 0) m.set(k, ti.dict[ti.values[i]]); }
-    return m;
-  }, [t]);
+  const jobTitle = useMemo(() => jobTitles(t), [t]);
+  const nAttr = ATTR_FIELDS.filter((k) => applicable.has(k) && filters[k]?.length).length;
+  const nOrg = ORG_FIELDS.filter((k) => filters[k]?.length).length;
   const active = Object.values(filters).filter((v) => v?.length).length;
   return (
     <nav aria-label="Filters" className="flex h-full flex-col text-sm text-navy-200">
@@ -70,13 +80,13 @@ export function FilterSidebar({ t, filters, applicable, onChange, onReset }: {
       <div className="mx-5 border-t border-navy-700" />
       <div className="relative z-10 flex-1 space-y-5 overflow-y-auto px-5 pb-8 pt-4">
         <fieldset className="space-y-2.5">
-          <legend className="mb-2 flex items-center gap-2 text-[15px] font-bold text-white"><span className="text-teal-300 [&_svg]:h-5 [&_svg]:w-5"><IconOrg /></span>Organization</legend>
+          <legend className="mb-2 flex items-center gap-2 text-[15px] font-bold text-white"><span className="text-teal-300 [&_svg]:h-5 [&_svg]:w-5"><IconOrg /></span>Organization{nOrg > 0 && <span className="rounded-full bg-teal-500 px-1.5 text-[11px] font-bold text-white">{nOrg}</span>}</legend>
           {ORG_FIELDS.map((k) => (
             <label key={k} className="block">
               <span className="mb-1 block text-[13px] font-medium text-white">{FIELD_LABEL[k]}</span>
               <span className="relative block">
                 <select aria-label={FIELD_LABEL[k]} value={String(filters[k]?.[0] ?? '')} onChange={(e) => onChange(setOrg(filters, k, e.target.value || null))}
-                  className="w-full appearance-none rounded-md border border-white bg-white py-1.5 pl-2.5 pr-8 text-sm font-medium text-ink">
+                  className={`w-full appearance-none rounded-md border bg-white py-1.5 pl-2.5 pr-8 text-sm font-medium text-ink ${filters[k]?.length ? 'border-teal-300 ring-2 ring-teal-300' : 'border-white'}`}>
                   <option value="">All</option>
                   {org[k].map((v) => <option key={String(v)} value={String(v)}>{String(v)}</option>)}
                 </select>
@@ -86,7 +96,7 @@ export function FilterSidebar({ t, filters, applicable, onChange, onReset }: {
         </fieldset>
         <div className="border-t border-navy-700" />
         <fieldset>
-          <legend className="mb-2 flex items-center gap-2 text-[15px] font-bold text-white"><span className="text-teal-300 [&_svg]:h-5 [&_svg]:w-5"><IconSliders /></span>Employee attributes</legend>
+          <legend className="mb-2 flex items-center gap-2 text-[15px] font-bold text-white"><span className="text-teal-300 [&_svg]:h-5 [&_svg]:w-5"><IconSliders /></span>Employee attributes{nAttr > 0 && <span className="rounded-full bg-teal-500 px-1.5 text-[11px] font-bold text-white">{nAttr}</span>}</legend>
           <div className="divide-y divide-navy-800">
             {ATTR_FIELDS.filter((k) => applicable.has(k)).map((k) => (
               <MultiSelect key={k} field={k} options={attrs[k]} selected={filters[k] ?? []} searchable={k === 'Job_Code'}
@@ -109,7 +119,7 @@ function MultiSelect({ field, options, selected, onChange, searchable, labelOf }
   const summary = selected.length === 0 ? 'All' : selected.length <= 2 ? selected.map((v) => valueLabel(field, v)).join(', ') : `${selected.length} selected`;
   const shownOpts = q ? options.filter((v) => lab(v).toLowerCase().includes(q.toLowerCase())) : options;
   return (
-    <div>
+    <div data-active={selected.length ? 'true' : undefined} className={selected.length ? '-mx-2 rounded-md border-l-4 border-teal-300 bg-teal-500/15 px-2' : ''}>
       <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} aria-label={`${FIELD_LABEL[field]}: ${summary}`}
         className="flex w-full items-center justify-between gap-2 py-2 text-left hover:text-white">
         <span className="text-[14px] font-medium text-white">{FIELD_LABEL[field]}</span>
@@ -160,25 +170,36 @@ export function OrgBreadcrumb({ filters, onChange }: { filters: Filters; onChang
     </nav>);
 }
 
-/** Active non-org filters, plus any URL filters this view can't use (shown, never silently dropped). */
-export function FilterChips({ filters, applicable, invalid, onChange }: {
-  filters: Filters; applicable: Set<string>; invalid: Set<string>; onChange: (f: Filters) => void;
+/** Active filters strip: every filter in the URL as a chip (count, remove one, Clear all). Applicable filters are solid teal;
+ *  filters this view doesn't use are dashed "not applicable on this view"; unknown fields or values are "invalid, not applied".
+ *  None is ever dropped silently. */
+export function ActiveFilters({ filters, applicable, invalid, onChange, titles }: {
+  filters: Filters; applicable: Set<string>; invalid: Set<string>; onChange: (f: Filters) => void; titles?: Map<string, string>;
 }) {
-  const items = Object.entries(filters).filter(([k, v]) => v?.length && (invalid.has(k) || !(ORG_FIELDS as readonly string[]).includes(k)));
-  if (!items.length) return null;
-  const drop = (k: string) => { const n = { ...filters }; delete n[k]; onChange(n); };
+  const items = Object.entries(filters).filter(([, v]) => v?.length);
+  const drop = (k: string) => onChange((ORG_FIELDS as readonly string[]).includes(k) && !invalid.has(k) ? setOrg(filters, k, null) : (() => { const n = { ...filters }; delete n[k]; return n; })());
+  const nOn = items.filter(([k]) => !invalid.has(k) && applicable.has(k)).length;
   return (
-    <ul aria-label="Active filters" className="flex flex-wrap gap-1.5">
-      {items.map(([k, v]) => {
-        const kind = invalid.has(k) ? 'invalid' : applicable.has(k) ? 'on' : 'na';
-        return (
-          <li key={k} data-testid="chip" data-kind={kind}
-            className={`flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs ${kind === 'on' ? 'border-teal-600/30 bg-teal-50 text-ink' : 'border-dashed border-muted bg-surface text-muted'}`}>
-            <span>{FIELD_LABEL[k] ?? k}: {v.map((x) => valueLabel(k, x)).join(', ')}</span>
-            {kind === 'na' && <span className="font-medium">· not applicable on this view</span>}
-            {kind === 'invalid' && <span className="font-medium">· invalid, not applied</span>}
-            <button type="button" aria-label={`Remove ${FIELD_LABEL[k] ?? k} filter`} onClick={() => drop(k)} className="ml-0.5 text-muted hover:text-ink">×</button>
-          </li>);
-      })}
-    </ul>);
+    <section aria-label="Active filters" data-testid="active-filters"
+      className={`flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 ${items.length ? 'border-teal-300 bg-teal-50' : 'border-line bg-surface'}`}>
+      <span className="text-[13px] font-bold text-ink">Active filters <span data-testid="filter-count" className={`ml-0.5 rounded-full px-1.5 py-0.5 text-[11px] ${items.length ? 'bg-teal-600 text-white' : 'bg-line text-ink-2'}`}>{items.length}</span></span>
+      {!items.length && <span className="text-[13px] text-ink-2">None. Showing the whole enterprise.</span>}
+      <ul className="flex flex-wrap gap-1.5">
+        {items.map(([k, v]) => {
+          const kind = invalid.has(k) ? 'invalid' : applicable.has(k) ? 'on' : 'na';
+          return (
+            <li key={k} data-testid="chip" data-kind={kind}
+              className={`flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[13px] ${kind === 'on' ? 'border-teal-600 bg-teal-600 font-medium text-white'
+                : kind === 'na' ? 'border-dashed border-muted bg-surface text-ink-2' : 'border-band-high bg-surface text-band-high'}`}>
+              <span><span className={kind === 'on' ? 'font-bold' : 'font-semibold'}>{FIELD_LABEL[k] ?? k}:</span> {filterText(k, v, titles)}</span>
+              {kind === 'na' && <span className="text-[12px] font-medium">· not applicable on this view</span>}
+              {kind === 'invalid' && <span className="text-[12px] font-medium">· invalid, not applied</span>}
+              <button type="button" aria-label={`Remove ${FIELD_LABEL[k] ?? k} filter`} onClick={() => drop(k)}
+                className={`ml-0.5 text-base leading-none ${kind === 'on' ? 'text-teal-100 hover:text-white' : 'text-muted hover:text-ink'}`}>×</button>
+            </li>);
+        })}
+      </ul>
+      {items.length > 0 && <button type="button" onClick={() => onChange({})} className="ml-auto text-[13px] font-semibold text-blue-600 hover:underline">Clear all</button>}
+      <span className="sr-only" aria-live="polite">{nOn} filters applied</span>
+    </section>);
 }

@@ -100,7 +100,7 @@ export function Dialog({ title, children, onClose, closeLabel = 'OK' }: { title:
     document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k);
   }, [onClose]);
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/40 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/40 p-4 print:hidden" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div role="dialog" aria-modal="true" aria-labelledby={id} className="max-h-[85vh] w-full max-w-lg overflow-auto rounded-card bg-surface p-5 shadow-xl">
         <h2 id={id} className="mb-3 text-base font-semibold text-ink">{title}</h2>
         <div className="space-y-2 text-sm leading-relaxed text-ink-2">{children}</div>

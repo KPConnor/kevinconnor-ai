@@ -48,3 +48,15 @@
     radial-gradient(120% 60% at 0% 100%, rgb(19 133 127 / 0.28), transparent 60%),
     radial-gradient(90% 40% at 100% 100%, rgb(92 194 185 / 0.14), transparent 70%);
 }
+
+/* Print / Save as PDF (frozen reporting scope): landscape A4/Letter, no app chrome, cards kept whole, colours kept. */
+@media print {
+  @page { size: landscape; margin: 10mm; }
+  html, body { background: #fff !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  main { max-width: none !important; }
+  section, li, tr, [data-testid^="KPI"] { break-inside: avoid; }
+  .shadow-card { box-shadow: none !important; }
+  h1 { font-size: 22px !important; }
+  [role="note"], [role="dialog"] { display: none !important; }
+}

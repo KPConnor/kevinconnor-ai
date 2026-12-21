@@ -12,12 +12,16 @@ import { IconUsers, IconTarget, IconExit, IconStar, IconCoins, IconBars, IconCli
 import { DeptChart, type DeptRow } from '../ui/DeptChart';
 import { fmtCount, fmtMean, fmtPct, fmtRatio, shown } from '../ui/format';
 import type { ViewId } from '../state/url';
+import type { MutableRefObject } from 'react';
+import type { ReportData } from './common';
+import { DataTable } from '../ui/charts';
+import { withFmt, type ReportTable, type Fmt } from '../report/report';
 
 const isFiltered = (f: Filters) => Object.values(f).some((v) => v?.length);
 
-export function Overview({ t, ds4, filters, onFilters, go, onSurveyState }: {
+export function Overview({ t, ds4, filters, onFilters, go, onSurveyState, report }: {
   t: Table; ds4: SurveyTable; filters: Filters; onFilters: (f: Filters) => void; go: (v: ViewId) => void;
-  onSurveyState: (anySuppressed: boolean) => void;
+  onSurveyState: (anySuppressed: boolean) => void; report?: MutableRefObject<ReportData | null>;
 }) {
   const [showAll, setShowAll] = useState(false);
   const deptBu = useMemo(() => {
@@ -51,6 +55,27 @@ export function Overview({ t, ds4, filters, onFilters, go, onSurveyState }: {
   const anySuppressed = [v.litN, v.litP, v.eng].some((r) => r.state === 'suppressed');
   // report survey state to the shell, which owns the once-per-page-load notice
   useEffect(() => onSurveyState(anySuppressed), [anySuppressed, onSurveyState]);
+
+  const tables = useMemo((): ReportTable[] => {
+    const row = (g: string, r: any, unit: string, f: Fmt) => ({ group: g, v: withFmt(f, r), unit, num: shown(r) ? r.numerator ?? null : null, den: shown(r) ? r.denominator ?? null : null });
+    return [
+      { id: 'population', title: 'Population', columns: [{ key: 'group', label: 'Measure', fmt: 'text' }, { key: 'v', label: 'Value', fmt: 'count' }],
+        rows: v.pop.map(([id, r]) => ({ group: ({ 'WF-OBS': 'People observed in FY26', 'WF-BHC': 'Beginning headcount (1 Jul 2025)', 'WF-AHC': 'Average headcount', 'WF-HC': 'Ending active headcount (30 Jun 2026)', 'WF-SEP': 'FY26 separations' } as Record<string, string>)[id], v: r })) },
+      { id: 'kpis', title: 'Key indicators', columns: [{ key: 'group', label: 'Indicator', fmt: 'text' }, { key: 'v', label: 'Value', fmt: 'ratio' }, { key: 'unit', label: 'Unit', fmt: 'text' }, { key: 'num', label: 'Numerator', fmt: 'count' }, { key: 'den', label: 'Denominator', fmt: 'count' }],
+        rows: [row('Low stated intent to stay (DS4, %)', v.litP, '% of respondents', 'pct'), row('Turnover rate', v.k['WF-TO'], '%', 'pct'), row('Regrettable share of voluntary exits', v.k['WF-REG'], '%', 'pct'),
+          row('Managers flagged for review', v.k['MG-FLAG'], 'managers', 'count'), row('Employees reporting to a flagged manager', v.k['MG-RPT'], '% of active employees', 'pct'), row('Employee engagement (DS4 mean)', v.eng, '1 to 5 mean', 'mean'),
+          row('Median compa-ratio', v.k['CP-CR-MED'], 'ratio', 'ratio'), row('Paid below market P50', v.k['CP-BELOW-P50'], '% of active employees', 'pct')] },
+      { id: 'dept', title: 'Turnover by department', note: `Table 8 band: ${BAND_RULE}.`, columns: [{ key: 'group', label: 'Department', fmt: 'text' }, { key: 'bu', label: 'Business unit', fmt: 'text' }, { key: 'to', label: 'Turnover rate', fmt: 'pct' }, { key: 'sep', label: 'Separations', fmt: 'count' }, { key: 'ahc', label: 'Average headcount', fmt: 'count' }],
+        rows: v.rows.map((d) => ({ group: d.dept, bu: d.bu, to: d.rate, sep: d.sep, ahc: d.avg })) },
+      { id: 'findings', title: 'Key findings', columns: [{ key: 'group', label: 'Finding', fmt: 'text' }, { key: 'scope', label: 'Scope', fmt: 'text' }, { key: 'text', label: 'Text', fmt: 'text', width: 100 }],
+        rows: v.findings.map((f) => ({ group: f.title, scope: f.scope === 'selection' ? 'Your selection' : 'Enterprise', text: f.text })) },
+    ];
+  }, [v]);
+  useEffect(() => { if (report) report.current = { tables, definitions: [
+    ['Turnover rate', 'FY26 separations ÷ average headcount × 100; average headcount = (beginning + ending headcount) ÷ 2.'],
+    ['Low stated intent to stay', 'DS4 respondents answering 1 or 2 on intent to stay (12 months) ÷ valid respondents. Not a prediction of who will leave.'],
+    ['Managers flagged for review', 'Fixed v9.3.1 classification (429) of managers whose teams meet the five-part retention-risk screen. Not a measure of managerial effectiveness.'],
+    ['Compa-ratio', 'FTE-equivalent base salary ÷ market P50 for the job.']] }; }, [tables, report]);
 
   const pick = useCallback((d: DeptRow) => {
     const div = (() => { const m = applyFilters(t, { Dept_Name: [d.dept] }); const c = t.columns.Division_Name;
@@ -116,15 +141,16 @@ export function Overview({ t, ds4, filters, onFilters, go, onSurveyState }: {
       </section>
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
-        <div className="xl:col-span-6">
+        <div className="break-inside-avoid xl:col-span-6">
           <Panel id="dept-panel" icon={<IconBars />} title={!v.rows.length ? 'Turnover by department' : showAll ? `Turnover by department: all ${v.rows.length}` : `Highest turnover: top ${Math.min(TOP_N, v.rows.length)} of ${v.rows.length} departments`}
             info={<>Turnover = FY26 separations ÷ average headcount, per department, for the current selection. Badges show the frozen Table 8 band ({BAND_RULE}), applied to unrounded rates; bands are the author's illustrative policy, not industry benchmarks. The flag marks a Table 8 problem area: {POLICY_SUMMARY} Hover a bar, or use the table, for separations and average headcount. Click a bar to drill down.</>}
             actions={v.rows.length > TOP_N ? <button type="button" onClick={() => setShowAll((s) => !s)} className="inline-flex items-center gap-1 text-[13px] font-semibold text-blue-600 hover:underline">{showAll ? `Show top ${TOP_N}` : `Show all ${v.rows.length}`} <span aria-hidden="true">›</span></button> : undefined}>
             {v.rows.length ? <DeptChart rows={bars} refRate={shown(v.ref) ? v.ref.value : null} refLabel={refLabel} selected={sel} onPick={pick} />
               : <p data-testid="state" data-state="no_data" className="py-8 text-center text-sm text-muted">No departments match the selected filters.</p>}
+            <DataTable table={tables[2]} className="hidden print:block" />
           </Panel>
         </div>
-        <div className="xl:col-span-6">
+        <div className="break-inside-avoid xl:col-span-6">
           <Panel id="findings" icon={<IconClipboard />} title="Key findings" actions={<span className="text-[11px] text-muted">Descriptive of the synthetic data; not causal conclusions</span>}>
             <ul className="divide-y divide-line">
               {v.findings.map((f) => (
