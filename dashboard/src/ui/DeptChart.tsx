@@ -1,5 +1,5 @@
-// Department turnover: horizontal bars coloured by the frozen Table 8 band (unrounded rate), reference line for the
-// selection's overall rate. Bar click drills down within the view. A table view gives keyboard and screen-reader access.
+// Department turnover: teal bars with a separate Table 8 band badge (unrounded rate) and a small problem-area flag;
+// reference line for the selection's overall rate. Bar click drills down within the view. A table view gives keyboard and screen-reader access.
 import { useEffect, useRef, useState } from 'react';
 import * as echarts from 'echarts/core';
 import { BarChart } from 'echarts/charts';
@@ -11,7 +11,11 @@ echarts.use([BarChart, GridComponent, TooltipComponent, MarkLineComponent, Canva
 
 export interface DeptRow { dept: string; bu: string; fn: FunctionKey; rate: number; sep: number; avg: number; }
 const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const BAND_VAR: Record<Band, string> = { High: '--color-band-high', Medium: '--color-band-medium', Low: '--color-band-low' };
+const BAND_BG: Record<Band, string> = { High: '--color-band-high', Medium: '--color-band-medium', Low: '--color-band-low-bg' };
+const BAND_FG: Record<Band, string> = { High: '#ffffff', Medium: '#ffffff', Low: 'var(--color-band-low)' };
+export function BandBadge({ band }: { band: Band }) {
+  return <span className="inline-block rounded px-1.5 py-px text-[11px] font-bold" style={{ background: `var(${BAND_BG[band]})`, color: BAND_FG[band] }}>{band}</span>;
+}
 
 export function DeptChart({ rows, refRate, refLabel, selected, onPick }: {
   rows: DeptRow[]; refRate: number | null; refLabel: string; selected?: string; onPick: (d: DeptRow) => void;
@@ -21,23 +25,29 @@ export function DeptChart({ rows, refRate, refLabel, selected, onPick }: {
     if (!el.current || asTable) return;
     const ch = echarts.getInstanceByDom(el.current) ?? echarts.init(el.current, undefined, { renderer: 'canvas' });
     const ink = css('--color-ink'), muted = css('--color-muted'), line = css('--color-line');
+    const narrow = el.current.clientWidth < 520;
+    const band = (b: Band) => ({ backgroundColor: css(BAND_BG[b]), color: b === 'Low' ? css('--color-band-low') : '#ffffff', borderRadius: 3,
+      padding: [3, 6, 2, 6], fontSize: 11, fontWeight: 'bold' as const });
     ch.setOption({
       animation: false, textStyle: { fontFamily: css('--font-sans') },
-      grid: { left: 8, right: 76, top: 28, bottom: 8, containLabel: true },
+      grid: { left: 8, right: narrow ? 104 : 118, top: 26, bottom: 4, containLabel: true },
       tooltip: { trigger: 'item', confine: true, formatter: (p: { dataIndex: number }) => {
         const d = rows[p.dataIndex]; const b = bandOf(d.rate);
         return `<b>${d.dept}</b> (${d.bu})<br/>Turnover ${fmtPct(d.rate)}: ${fmtCount(d.sep)} separations ÷ ${fmtCount(d.avg)} average headcount<br/>` +
           `Table 8 band: ${b}${problemArea(d.fn, b) ? ' · problem area' : ''}<br/><span style="color:${muted}">${POLICY_TEXT[d.fn]}</span>`; } },
-      xAxis: { type: 'value', splitNumber: el.current.clientWidth < 520 ? 3 : 6, axisLabel: { formatter: '{value}%', color: muted, hideOverlap: true }, splitLine: { lineStyle: { color: line } } },
-      yAxis: { type: 'category', inverse: true, data: rows.map((r) => r.dept), axisTick: { show: false },
-        axisLabel: { color: ink, fontSize: 12, fontWeight: (v: string) => (v === selected ? 'bold' : 'normal') } as never },
+      xAxis: { type: 'value', splitNumber: narrow ? 3 : 6, axisLabel: { formatter: '{value}%', color: muted, fontSize: 12, hideOverlap: true }, splitLine: { lineStyle: { color: line } } },
+      yAxis: { type: 'category', inverse: true, data: rows.map((r) => r.dept), axisTick: { show: false }, axisLine: { lineStyle: { color: line } },
+        axisLabel: { color: ink, fontSize: narrow ? 12 : 14, formatter: (v: string) => (v === selected ? `{s|${v}}` : v), rich: { s: { fontWeight: 'bold', fontSize: narrow ? 12 : 14, color: ink } } } },
       series: [{
-        type: 'bar', barMaxWidth: 22, cursor: 'pointer',
-        data: rows.map((r) => ({ value: r.rate, itemStyle: { color: css(BAND_VAR[bandOf(r.rate)]), opacity: selected && r.dept !== selected ? 0.45 : 1, borderRadius: [0, 3, 3, 0] } })),
-        label: { show: true, position: 'right', color: ink, fontSize: 12,
-          formatter: (p: { dataIndex: number }) => `${fmtPct(rows[p.dataIndex].rate)}${problemArea(rows[p.dataIndex].fn, bandOf(rows[p.dataIndex].rate)) ? '  ⚑' : ''}` },
-        markLine: refRate === null ? undefined : { symbol: 'none', silent: true, lineStyle: { color: css('--color-navy-800'), type: 'dashed', width: 1.5 },
-          label: { formatter: `${refLabel} ${fmtPct(refRate)}`, position: 'start', distance: 6, color: css('--color-navy-800'), fontSize: 11 }, data: [{ xAxis: refRate }] },
+        type: 'bar', barMaxWidth: 26, barCategoryGap: '30%', cursor: 'pointer',
+        data: rows.map((r) => ({ value: r.rate, itemStyle: { color: css('--color-teal-500'), opacity: selected && r.dept !== selected ? 0.4 : 1, borderRadius: [0, 3, 3, 0] } })),
+        label: { show: true, position: 'right', distance: 6, color: ink,
+          formatter: (p: { dataIndex: number }) => { const d = rows[p.dataIndex], b = bandOf(d.rate);
+            return `{v|${fmtPct(d.rate)}} {${b}|${b}}${problemArea(d.fn, b) ? ' {f|⚑}' : ''}`; },
+          rich: { v: { fontSize: narrow ? 12 : 14, fontWeight: 'bold', color: ink }, High: band('High'), Medium: band('Medium'), Low: band('Low'),
+            f: { fontSize: 12, color: css('--color-navy-700') } } },
+        markLine: refRate === null ? undefined : { symbol: 'none', silent: true, lineStyle: { color: css('--color-navy-900'), type: 'dashed', width: 1.5 },
+          label: { formatter: `${refLabel} ${fmtPct(refRate)}`, position: 'start', distance: 4, color: css('--color-navy-900'), fontSize: 12, fontWeight: 'bold' }, data: [{ xAxis: refRate }] },
       }],
     }, true);
     ch.off('click'); ch.on('click', (p) => onPick(rows[p.dataIndex]));
@@ -48,15 +58,6 @@ export function DeptChart({ rows, refRate, refLabel, selected, onPick }: {
   const summary = `Turnover by department, ${rows.length} shown, highest ${rows[0] ? `${rows[0].dept} ${fmtPct(rows[0].rate)}` : 'none'}.`;
   return (
     <div>
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
-        <ul aria-label="Legend" className="flex flex-wrap items-center gap-3">
-          {(['High', 'Medium', 'Low'] as Band[]).map((b) => (
-            <li key={b} className="flex items-center gap-1"><span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: `var(${BAND_VAR[b]})` }} />
-              {b} {b === 'High' ? '≥ 15%' : b === 'Medium' ? '10 to < 15%' : '< 10%'}</li>))}
-          <li>⚑ Table 8 problem area</li>
-        </ul>
-        <button type="button" onClick={() => setAsTable((v) => !v)} className="font-medium text-blue-600 hover:underline">{asTable ? 'Show chart' : 'Show as table'}</button>
-      </div>
       {asTable ? (
         <table className="tnum w-full text-left text-sm">
           <caption className="sr-only">{summary}</caption>
@@ -64,9 +65,18 @@ export function DeptChart({ rows, refRate, refLabel, selected, onPick }: {
           <tbody>{rows.map((r) => { const b = bandOf(r.rate); return (
             <tr key={r.dept} className="border-t border-line">
               <td className="py-1"><button type="button" onClick={() => onPick(r)} className="text-blue-600 hover:underline">{r.dept}</button></td>
-              <td>{fmtPct(r.rate)}</td><td>{fmtCount(r.sep)}</td><td>{fmtCount(r.avg)}</td><td>{b}{problemArea(r.fn, b) ? ' · problem area' : ''}</td>
+              <td>{fmtPct(r.rate)}</td><td>{fmtCount(r.sep)}</td><td>{fmtCount(r.avg)}</td><td><BandBadge band={b} />{problemArea(r.fn, b) ? <span className="ml-1.5 text-xs text-ink-2">⚑ problem area</span> : ''}</td>
             </tr>); })}</tbody>
         </table>
-      ) : <div ref={el} role="img" aria-label={summary} data-testid="dept-chart" style={{ height: Math.max(180, rows.length * 30 + 40) }} />}
+      ) : <div ref={el} role="img" aria-label={summary} data-testid="dept-chart" style={{ height: Math.max(170, rows.length * 32 + 40) }} />}
+      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
+        <ul aria-label="Legend" className="flex flex-wrap items-center gap-2.5">
+          {(['High', 'Medium', 'Low'] as Band[]).map((b) => (
+            <li key={b} className="flex items-center gap-1"><BandBadge band={b} />{b === 'High' ? '≥ 15%' : b === 'Medium' ? '10 to < 15%' : '< 10%'}</li>))}
+          <li><span className="text-navy-700">⚑</span> Table 8 problem area</li>
+        </ul>
+        <span className="flex items-center gap-3"><span className="hidden sm:inline">Click a bar to drill down</span>
+          <button type="button" onClick={() => setAsTable((v) => !v)} className="font-semibold text-blue-600 hover:underline">{asTable ? 'Show chart' : 'Show as table'}</button></span>
+      </div>
     </div>);
 }

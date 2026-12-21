@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import type { Table } from '../engine/data';
 import { applyFilters, type Filters } from '../engine/filters';
+import { IconOrg, IconSliders, IconChevronDown, IconSearch } from './icons';
 
 export const ORG_FIELDS = ['BU_Name', 'Division_Name', 'Dept_Name'] as const;
 export const FIELD_LABEL: Record<string, string> = {
@@ -12,11 +13,13 @@ export const FIELD_LABEL: Record<string, string> = {
   Job_Code: 'Job code', Is_Flagged_Manager: 'Flagged manager', Reports_To_Flagged_Manager: 'Reports to flagged manager',
   Eligible_for_Rehire: 'Eligible for rehire', Market_Demand: 'Market demand', Geo_Tier: 'Geo tier', Is_Manager: 'People manager',
 };
-export const ATTR_GROUPS: [string, string[]][] = [
-  ['Job', ['Level_Band', 'FT/PT', 'FLSA_Status', 'Location']],
-  ['People', ['Gender', 'Ethnic_Group', 'Tenure_Band', 'Hire_Source']],
-  ['Performance & pay', ['Last_Performance_Rating', 'Market_Position']],
-];
+/** Employee attributes, in sidebar order. A view shows the ones it can use (V-4); others in the URL become chips. */
+export const ATTR_FIELDS = [
+  'Job_Code', 'Gender', 'Last_Performance_Rating', 'Tenure_Band', 'Level_Band', 'Market_Position', 'Ethnic_Group',
+  'FT/PT', 'FLSA_Status', 'Location', 'Hire_Source', 'Status', 'Termination_Type', 'Is_Flagged_Manager', 'Reports_To_Flagged_Manager',
+] as const;
+/** Executive Overview: Status and Termination Type belong to the Turnover & Retention view (V-4). */
+export const OVERVIEW_ATTRS = ATTR_FIELDS.filter((f) => f !== 'Status' && f !== 'Termination_Type');
 const ORDER: Record<string, string[]> = {
   Tenure_Band: ['<1', '1-<2', '2-<5', '5-<10', '10+'],
   Market_Position: ['Salary < P25', 'P25 <= Salary < P50', 'P50 <= Salary < P75', 'Salary >= P75'],
@@ -50,60 +53,87 @@ export function FilterSidebar({ t, filters, applicable, onChange, onReset }: {
     Division_Name: optionsFor(t, 'Division_Name', filters.BU_Name ? { BU_Name: filters.BU_Name } : undefined),
     Dept_Name: optionsFor(t, 'Dept_Name', filters.Division_Name ? { Division_Name: filters.Division_Name } : filters.BU_Name ? { BU_Name: filters.BU_Name } : undefined),
   }), [t, filters.BU_Name, filters.Division_Name]);
-  const attrs = useMemo(() => Object.fromEntries(ATTR_GROUPS.flatMap(([, fs]) => fs).map((k) => [k, optionsFor(t, k)])), [t]);
+  const attrs = useMemo(() => Object.fromEntries(ATTR_FIELDS.map((k) => [k, optionsFor(t, k)])), [t]);
+  const jobTitle = useMemo(() => {
+    const c = t.columns.Job_Code, ti = t.columns.Job_Title, m = new Map<string, string>();
+    if (c && ti?.type === 'cat') for (let i = 0; i < t.rows; i++) { const k = String(c.values[i]); if (!m.has(k) && ti.values[i] >= 0) m.set(k, ti.dict[ti.values[i]]); }
+    return m;
+  }, [t]);
   const active = Object.values(filters).filter((v) => v?.length).length;
   return (
     <nav aria-label="Filters" className="flex h-full flex-col text-sm text-navy-200">
-      <div className="flex items-center justify-between px-4 pb-2 pt-4">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-navy-300">Filters</h2>
+      <div className="flex items-center justify-between px-5 pb-3 pt-5">
+        <h2 className="text-2xl font-bold text-white">Filters</h2>
         <button type="button" onClick={onReset} disabled={!active}
-          className="rounded px-2 py-0.5 text-xs font-medium text-white underline-offset-2 hover:underline disabled:text-navy-300 disabled:no-underline">Reset</button>
+          className="rounded px-2 py-0.5 text-sm font-semibold text-white underline-offset-2 hover:underline disabled:text-navy-300 disabled:no-underline">Reset</button>
       </div>
-      <div className="flex-1 space-y-4 overflow-y-auto px-4 pb-6">
-        <fieldset className="space-y-2">
-          <legend className="mb-1 text-xs font-semibold text-white">Organization</legend>
+      <div className="mx-5 border-t border-navy-700" />
+      <div className="relative z-10 flex-1 space-y-5 overflow-y-auto px-5 pb-8 pt-4">
+        <fieldset className="space-y-2.5">
+          <legend className="mb-2 flex items-center gap-2 text-[15px] font-bold text-white"><span className="text-teal-300 [&_svg]:h-5 [&_svg]:w-5"><IconOrg /></span>Organization</legend>
           {ORG_FIELDS.map((k) => (
             <label key={k} className="block">
-              <span className="mb-0.5 block text-xs text-navy-300">{FIELD_LABEL[k]}</span>
-              <select aria-label={FIELD_LABEL[k]} value={String(filters[k]?.[0] ?? '')} onChange={(e) => onChange(setOrg(filters, k, e.target.value || null))}
-                className="w-full rounded border border-navy-700 bg-navy-800 px-2 py-1.5 text-sm text-white">
-                <option value="">All</option>
-                {org[k].map((v) => <option key={String(v)} value={String(v)}>{String(v)}</option>)}
-              </select>
+              <span className="mb-1 block text-[13px] font-medium text-white">{FIELD_LABEL[k]}</span>
+              <span className="relative block">
+                <select aria-label={FIELD_LABEL[k]} value={String(filters[k]?.[0] ?? '')} onChange={(e) => onChange(setOrg(filters, k, e.target.value || null))}
+                  className="w-full appearance-none rounded-md border border-white bg-white py-1.5 pl-2.5 pr-8 text-sm font-medium text-ink">
+                  <option value="">All</option>
+                  {org[k].map((v) => <option key={String(v)} value={String(v)}>{String(v)}</option>)}
+                </select>
+                <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-ink"><IconChevronDown /></span>
+              </span>
             </label>))}
         </fieldset>
-        {ATTR_GROUPS.map(([g, fs]) => (
-          <fieldset key={g} className="space-y-1">
-            <legend className="mb-1 text-xs font-semibold text-white">{g}</legend>
-            {fs.filter((k) => applicable.has(k)).map((k) => (
-              <MultiSelect key={k} field={k} options={attrs[k]} selected={filters[k] ?? []}
+        <div className="border-t border-navy-700" />
+        <fieldset>
+          <legend className="mb-2 flex items-center gap-2 text-[15px] font-bold text-white"><span className="text-teal-300 [&_svg]:h-5 [&_svg]:w-5"><IconSliders /></span>Employee attributes</legend>
+          <div className="divide-y divide-navy-800">
+            {ATTR_FIELDS.filter((k) => applicable.has(k)).map((k) => (
+              <MultiSelect key={k} field={k} options={attrs[k]} selected={filters[k] ?? []} searchable={k === 'Job_Code'}
+                labelOf={k === 'Job_Code' ? (v) => `${v} · ${jobTitle.get(String(v)) ?? ''}` : undefined}
                 onChange={(sel) => { const n = { ...filters }; if (sel.length) n[k] = sel; else delete n[k]; onChange(n); }} />))}
-          </fieldset>))}
+          </div>
+        </fieldset>
       </div>
+      <div aria-hidden="true" className="sidebar-wave pointer-events-none absolute inset-x-0 bottom-0 h-40 rounded-b-xl" />
     </nav>);
 }
 
-function MultiSelect({ field, options, selected, onChange }: {
+function MultiSelect({ field, options, selected, onChange, searchable, labelOf }: {
   field: string; options: (string | number)[]; selected: (string | number)[]; onChange: (s: (string | number)[]) => void;
+  searchable?: boolean; labelOf?: (v: string | number) => string;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false); const [q, setQ] = useState('');
   const sel = new Set(selected.map(String));
+  const lab = labelOf ?? ((v: string | number) => valueLabel(field, v));
   const summary = selected.length === 0 ? 'All' : selected.length <= 2 ? selected.map((v) => valueLabel(field, v)).join(', ') : `${selected.length} selected`;
+  const shownOpts = q ? options.filter((v) => lab(v).toLowerCase().includes(q.toLowerCase())) : options;
   return (
-    <div className="rounded border border-navy-700 bg-navy-800/60">
+    <div>
       <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} aria-label={`${FIELD_LABEL[field]}: ${summary}`}
-        className="flex w-full items-center justify-between gap-2 px-2 py-1.5 text-left">
-        <span className="text-xs text-navy-300">{FIELD_LABEL[field]}</span>
-        <span className={`truncate text-xs ${selected.length ? 'font-medium text-white' : 'text-navy-300'}`}>{summary} <span aria-hidden="true">{open ? '▴' : '▾'}</span></span>
+        className="flex w-full items-center justify-between gap-2 py-2 text-left hover:text-white">
+        <span className="text-[14px] font-medium text-white">{FIELD_LABEL[field]}</span>
+        <span className="flex min-w-0 items-center gap-1">
+          <span className={`truncate text-xs ${selected.length ? 'rounded bg-teal-600 px-1.5 py-0.5 font-semibold text-white' : 'text-navy-300'}`}>{summary}</span>
+          <span aria-hidden="true" className={`text-navy-200 transition-transform ${open ? 'rotate-180' : ''}`}><IconChevronDown /></span>
+        </span>
       </button>
       {open && (
-        <div role="group" aria-label={FIELD_LABEL[field]} className="max-h-48 space-y-0.5 overflow-y-auto border-t border-navy-700 px-2 py-1.5">
-          {options.map((v) => (
-            <label key={String(v)} className="flex cursor-pointer items-center gap-2 py-0.5 text-xs text-white">
-              <input type="checkbox" checked={sel.has(String(v))} className="accent-teal-600"
-                onChange={(e) => onChange(e.target.checked ? [...selected, v] : selected.filter((x) => String(x) !== String(v)))} />
-              {valueLabel(field, v)}
-            </label>))}
+        <div className="pb-2">
+          {searchable && (
+            <label className="mb-1.5 flex items-center gap-1.5 rounded-md bg-white px-2 py-1 text-ink">
+              <IconSearch /><span className="sr-only">Search {FIELD_LABEL[field]}</span>
+              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Code or title" className="w-full bg-transparent text-xs outline-none" />
+            </label>)}
+          <div role="group" aria-label={FIELD_LABEL[field]} className="max-h-52 space-y-0.5 overflow-y-auto rounded-md bg-navy-950/40 px-2 py-1.5">
+            {shownOpts.map((v) => (
+              <label key={String(v)} className="flex cursor-pointer items-center gap-2 py-0.5 text-xs text-white">
+                <input type="checkbox" checked={sel.has(String(v))} className="accent-teal-500"
+                  onChange={(e) => onChange(e.target.checked ? [...selected, v] : selected.filter((x) => String(x) !== String(v)))} />
+                {lab(v)}
+              </label>))}
+            {!shownOpts.length && <p className="py-1 text-xs text-navy-300">No matches</p>}
+          </div>
         </div>)}
     </div>);
 }
@@ -117,14 +147,14 @@ export function OrgBreadcrumb({ filters, onChange }: { filters: Filters; onChang
       up: ORG_FIELDS[i + 1] ? setOrg(filters, ORG_FIELDS[i + 1], null) : filters });
   }
   return (
-    <nav aria-label="Organization" className="text-sm">
+    <nav aria-label="Organization" className="text-[15px]">
       <ol className="flex flex-wrap items-center gap-1 text-muted">
         {crumbs.map((c, i) => (
           <li key={i} className="flex items-center gap-1">
             {i > 0 && <span aria-hidden="true">›</span>}
             {i === crumbs.length - 1
-              ? <span aria-current="page" className="font-semibold text-ink">{c.label}</span>
-              : <button type="button" onClick={() => onChange(c.up)} className="text-blue-600 hover:underline">{c.label}</button>}
+              ? <span aria-current="page" className="font-bold text-ink">{c.label}</span>
+              : <button type="button" onClick={() => onChange(c.up)} className="font-medium text-blue-600 hover:underline">{c.label}</button>}
           </li>))}
       </ol>
     </nav>);

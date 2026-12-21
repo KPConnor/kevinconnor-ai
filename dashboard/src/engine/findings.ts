@@ -61,7 +61,7 @@ export function keyFindings(t: Table, f: Filters, workforceFilters: Filters, low
   const reg = (ff: Filters) => {
     const s = evaluate(t, 'WF-REG', ff);
     return s.state === 'valid' || s.state === 'zero'
-      ? `${p1(s.value!)} of voluntary separations (${n0(s.numerator!)} of ${n0(s.denominator!)}) were coded regrettable: people the organization wanted to keep.`
+      ? `${p1(s.value!)} of voluntary separations (${n0(s.numerator!)} of ${n0(s.denominator!)}) were coded regrettable.`
       : null;
   };
   const rs = filtered ? reg(workforceFilters) : null;
@@ -74,7 +74,7 @@ export function keyFindings(t: Table, f: Filters, workforceFilters: Filters, low
     const byBu = evaluateBy(t, 'MG-FLAG', ff, 'BU_Name').filter((x) => x.result.value! > 0).sort((a, b) => b.result.value! - a.result.value!);
     const split = byBu.length > 1 ? ` (${byBu.map((x) => `${x.group} ${n0(x.result.value!)}`).join(', ')})` : '';
     return `${n0(m.value!)} managers' teams meet the five-part retention-risk screen${split}. ${p1(r.value!)} of active employees ` +
-      `(${n0(r.numerator!)} of ${n0(r.denominator!)}) report to one of them. The screen is a reason to look, not a finding about the managers.`;
+      `(${n0(r.numerator!)} of ${n0(r.denominator!)}) report to one of them. A reason to look, not a finding about the managers.`;
   };
   const ms = filtered ? mgr(workforceFilters) : null;
   out.push(ms ? { id: 'F-MGR', scope: 'selection', title: 'Manager screening', text: ms }

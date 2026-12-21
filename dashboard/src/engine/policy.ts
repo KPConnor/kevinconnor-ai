@@ -27,3 +27,5 @@ export function problemArea(fn: FunctionKey, band: Band): boolean {
   if (fn === 'it_applications') return band !== 'Low';
   return band === 'High';
 }
+/** One-sentence summary of the frozen Table 8 problem-area policy (display text only). */
+export const POLICY_SUMMARY = 'Customer Service, IT operations (Technical Support, Infrastructure, Cybersecurity) and Sales when High; other IT (applications) when Medium or High; corporate functions never.';

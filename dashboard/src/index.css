@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-/* KPC design tokens (one source). Amber and red are reserved for approved thresholds (frozen Table 8 bands). */
+/* KPC design tokens (one source). Teal is the brand accent. Red and amber are reserved for approved thresholds
+   (frozen Table 8 band badges). */
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --color-navy-950: #0b1830;
@@ -9,21 +10,28 @@
   --color-navy-700: #284272;
   --color-navy-300: #a9b8d6;
   --color-navy-200: #cdd7ea;
-  --color-canvas: #f6f7f9;
+  --color-canvas: #f3f5f8;
   --color-surface: #ffffff;
-  --color-line: #e2e6ec;
-  --color-ink: #17202e;
-  --color-ink-2: #3c4859;
+  --color-line: #dfe4eb;
+  --color-ink: #121b2a;
+  --color-ink-2: #334155;
   --color-muted: #5b6676;
+  --color-teal-700: #0a5c59;
   --color-teal-600: #0d6f6b;
+  --color-teal-500: #13857f;
+  --color-teal-300: #5cc2b9;
+  --color-teal-100: #cdeae7;
   --color-teal-50: #e8f4f3;
-  --color-blue-600: #2459b8;
+  --color-tint: #e8f0fa;
+  --color-tint-line: #cfdcee;
+  --color-blue-600: #1f56b0;
   --color-band-high: #b42318;
-  --color-band-medium: #b45309;
-  --color-band-low: #8695aa;
+  --color-band-medium: #a8480a;
+  --color-band-low-bg: #e3e8ef;
+  --color-band-low: #475467;
   --color-focus: #2b7de9;
-  --radius-card: 0.5rem;
-  --shadow-card: 0 1px 2px rgb(16 33 63 / 0.06), 0 1px 1px rgb(16 33 63 / 0.04);
+  --radius-card: 0.625rem;
+  --shadow-card: 0 1px 3px rgb(16 33 63 / 0.08), 0 1px 2px rgb(16 33 63 / 0.05);
 }
 
 @layer base {
@@ -32,4 +40,11 @@
   :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .tnum { font-variant-numeric: tabular-nums; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+}
+
+/* Subtle decorative wave at the foot of the filter panel (V-2). Pure CSS, sits behind the controls. */
+.sidebar-wave {
+  background:
+    radial-gradient(120% 60% at 0% 100%, rgb(19 133 127 / 0.28), transparent 60%),
+    radial-gradient(90% 40% at 100% 100%, rgb(92 194 185 / 0.14), transparent 70%);
 }

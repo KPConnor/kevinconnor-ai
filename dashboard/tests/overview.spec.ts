@@ -120,3 +120,41 @@ test('methodology dialog', async ({ page }) => {
   await expect(page.getByRole('dialog')).toContainText('display rule only, not protection');
   await page.keyboard.press('Escape'); await expect(page.getByRole('dialog')).toHaveCount(0);
 });
+
+test('restyle: manager heading, band badges, searchable job code, flagged-manager filter', async ({ page }) => {
+  await ready(page);
+  await expect(kpi(page, 'KPI-MGR')).toContainText('Managers flagged for review');
+  await expect(kpi(page, 'KPI-MGR')).toContainText('5-part screen');
+  await kpi(page, 'KPI-MGR').getByRole('button', { name: /^About Managers flagged/ }).click();
+  await expect(kpi(page, 'KPI-MGR').getByRole('note')).toContainText('does not measure');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Show as table' }).click();
+  await expect(page.getByRole('row', { name: /Escalations/ })).toContainText('High');
+  await expect(page.getByRole('row', { name: /Escalations/ })).toContainText('problem area');
+  await page.getByRole('button', { name: /^Job code:/ }).click();
+  await page.getByRole('searchbox').fill('zzzz-no-such-title');
+  await expect(page.getByRole('group', { name: 'Job code' })).toContainText('No matches');
+  await page.getByRole('button', { name: /^Flagged manager:/ }).click();
+  await page.getByRole('group', { name: 'Flagged manager' }).getByLabel('Yes', { exact: true }).check();
+  await expect(page).toHaveURL(/Is_Flagged_Manager=Yes/);
+  await expect(kpi(page, 'KPI-MGR')).toContainText('429');
+  await expect(page.getByTestId('WF-HC')).toContainText('429');
+});
+
+test('status and termination filters: kept across views, not applicable on the overview', async ({ page }) => {
+  await page.goto('/#/turnover?Status=Terminated&BU_Name=IT'); await expect(page.getByTestId('view-pending')).toBeVisible();
+  await page.getByRole('link', { name: 'Executive Overview' }).click();
+  await expect(page).toHaveURL(/Status=Terminated/);
+  await expect(page.locator('[data-kind="na"]')).toContainText('Status: Terminated');
+  await expect(kpi(page, 'KPI-TO')).toContainText('13.0%');
+  await expect(page.getByRole('button', { name: /^Status:/ })).toHaveCount(0);
+});
+
+test('mobile: compact view menu', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await ready(page);
+  await expect(page.getByRole('navigation', { name: 'Views' })).toBeHidden();
+  await page.getByRole('button', { name: /View: Executive Overview/ }).click();
+  await page.getByRole('navigation', { name: 'Views menu' }).getByRole('link', { name: 'Turnover & Retention' }).click();
+  await expect(page.getByTestId('view-pending')).toBeVisible();
+});
