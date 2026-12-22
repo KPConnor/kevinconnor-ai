@@ -1,6 +1,6 @@
 # KPC Workforce Intelligence Dashboard: Specification
 
-Single authoritative spec. Owner: Kevin (final authority). Status: **draft**. Parts 4 and 5 drafted by Claude on 2026-12-18 and updated for OD-09 on 2026-12-21. Other parts are pending from ChatGPT or Kevin as marked.
+Single authoritative spec. Owner: Kevin (final authority). Status (2026-12-22): **independent analytical acceptance granted; analytical development frozen; final owner acceptance (UAT) pending.** See the acceptance record at the end of Part 1. Parts 4 and 5 drafted by Claude on 2026-12-18 and updated for OD-09 on 2026-12-21. Other parts are pending from ChatGPT or Kevin as marked.
 
 Frozen source: **KPC v9.3.2** (`capstone/v9_3_2_final/`, hashes in `v9_3_2_audit/MANIFEST_SHA256_v9_3_2_RELEASE.txt`), from 2026-12-21. v9.3.2 differs from v9.3.1 only in the title text of three job codes (200003 Senior Call Center Representative, 200031 Senior Escalations Specialist, 200038 Senior Support Specialist); every other value, the 429 flagged managers and all analytical results are unchanged. v9.3.1 remains an immutable release. This spec references the frozen File_Specifications_v9_3_2.xlsx and does not restate it.
 
@@ -32,6 +32,24 @@ Owner decisions already fixed (2026-12-18):
   - D-2: Market pay position = median FTE compa-ratio + % of actives below market P50. Neither alone establishes underpayment.
   - D-3: concentration finding by number of departments N with average headcount > 0 in the selection. N >= 7: top 6 vs the rest (a tie at the cut-off is stated and broken alphabetically). N 2-6: the highest-turnover department (all tied departments named), its share of separations vs its share of average headcount. N = 1: its rate vs the enterprise rate. N = 0: no selection-specific finding. No separations: stated; no concentration claim. Zero-denominator departments are excluded and counted. Implemented in `engine/findings.ts`, tested in `tests/findings.test.ts`.
   - D-4: methodology says the synthetic datasets are *intended to be published* as a downloadable resource.
+
+- **Views 2–4 decisions (Kevin, 2026-12-21):** D-T1 (termination filters narrow the numerator only on rates, are not applicable on active-population metrics; Status is not a user filter); D-T2 (no tenure-band rate: tenure shares plus FY26-hire exit rate); D-W1 (no gender or ethnicity pay chart); D-E1 (favorable % and eNPS deferred); D-M1 (flagged-team comparison captioned "partly by construction"); E-LOWEST ranks all 9 DS4 measures. Registry, clarifications C1–C9, A1 and C8-a: `docs/checkpoints/CLAUDE_VIEWS_2_4_REGISTRY_AND_RUNNER_v9_3_2_2026-12-22.md`.
+- **Reporting scope (Kevin, 2026-12-21, frozen):** Print / Save as PDF via a print stylesheet, and native .xlsx (write-excel-file 4.1.21, pinned). CSV dropped; no consolidated four-view report.
+- **v9.3.2 (Kevin, 2026-12-21; ChatGPT independent acceptance 2026-12-22):** title text on three job codes only. Frozen; no further dataset revisions without a material defect.
+- **C8-a (Kevin, 2026-12-22; ChatGPT concurs):** a mean or median from sufficient valid observations is `valid` even when it equals 0; `zero` applies to counts, rates and shares. Case IV2-098 amended on this basis (state only).
+
+**Acceptance record**
+| Item | Status | Date | Evidence |
+|---|---|---|---|
+| v9.3.2 dataset | Independently accepted (ChatGPT), owner frozen | 2026-12-22 | `capstone/v9_3_2_audit/` |
+| Analytical architecture (OD-09) | Accepted | 2026-12-21 | `docs/checkpoints/` architecture checkpoint |
+| Executive Overview (technical + visual) | Accepted (Kevin) | 2026-12-21 | Exec Overview checkpoints |
+| Independent analytical validation, 210 cases (91 + 119) | **Accepted and closed** (ChatGPT review, Kevin GO): 210/210 PASS | 2026-12-22 | `evidence/independent_results.json`; initial 209/210 run and original case file in `evidence/independent_views_2_4_initial/`; final in `evidence/independent_views_2_4_final/` |
+| Analytical development | **Frozen** (no new features, dataset revisions or test cycles unless owner UAT finds a material defect) | 2026-12-22 | Kevin |
+| Final owner acceptance (UAT) | **Pending** | — | `docs/checkpoints/CLAUDE_OWNER_UAT_CHECKLIST_2026-12-22.md` |
+| Publication / portfolio integration | Not started; not authorized | — | — |
+
+Independent analytical acceptance is not final owner acceptance.
 
 ## Part 2: Metric registry
 *Pending: ChatGPT drafts.*
@@ -244,7 +262,9 @@ Last run 2026-12-21: 9 files, 0 failures (`evidence/asset_scan.json`). A seeded 
 Limits: the scan finds known patterns only. "Non-synthetic content" can't be detected automatically. That check rests on the frozen release record and the release-package review.
 
 ## Part 6: Test plan
-*Pending: ChatGPT test requirements.* Developer tests in place:
+**Current totals (2026-12-22, commit e190241):** Vitest 918 (708 developer tests plus the 210 independent cases), all PASS; Playwright 33; export checker, join integrity 23/23, tamper 3/3, asset scan 0 failures. The detail below is from the 2026-12-21 architecture checkpoint.
+
+Developer tests in place (architecture checkpoint):
 - **Vitest (216 tests):**
   - Workforce: 94 tests against `prep/oracle_expected.py`.
   - Survey: 122 tests against `prep/oracle_survey.py`, which has 106 cases computed by pandas from the frozen CSVs joined by Employee_ID:
