@@ -7,6 +7,7 @@ import { evaluate, METRICS } from '../src/engine/metrics';
 import { parseSurvey, evaluateSurvey, type SurveyId, type SurveyMetric } from '../src/engine/survey';
 
 const FIX = new URL('./fixtures/independent_cases.json', import.meta.url);
+const FIX2 = new URL('./fixtures/independent_cases_views_2_4.json', import.meta.url); // ChatGPT, views 2-4 (v9.3.2)
 const load = (n: string) => JSON.parse(readFileSync(new URL(`../public/data/${n}.json`, import.meta.url), 'utf8'));
 
 function run(hr: any, sv: Record<string, any>, metric: string, filters: any) {
@@ -20,7 +21,7 @@ function run(hr: any, sv: Record<string, any>, metric: string, filters: any) {
 describe.skipIf(!existsSync(FIX))('independent expected values (ChatGPT)', () => {
   const raw = load('hr'); const hr = parseTable(raw);
   const sv = Object.fromEntries((['DS4', 'DS5', 'DS6'] as SurveyId[]).map((s) => [s, parseSurvey(load(`survey_rows_${s.toLowerCase()}`), hr, raw.build)]));
-  const cases = existsSync(FIX) ? JSON.parse(readFileSync(FIX, 'utf8')).cases : [];
+  const cases = [FIX, FIX2].filter((f) => existsSync(f)).flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).cases);
   const out: any[] = [];
   for (const c of cases) {
     it(`${c.id}: ${c.metric}`, () => {

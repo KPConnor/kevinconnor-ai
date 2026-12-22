@@ -1,0 +1,3633 @@
+[
+ {
+  "id": "IV-001",
+  "metric": "WF-HC",
+  "filters": {},
+  "expected_value": 48981,
+  "expected_state": null,
+  "actual_value": 48981,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-002",
+  "metric": "WF-SEP",
+  "filters": {},
+  "expected_value": 6092,
+  "expected_state": null,
+  "actual_value": 6092,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-003",
+  "metric": "WF-TO",
+  "filters": {},
+  "expected_value": 12.304212152732193,
+  "expected_state": null,
+  "actual_value": 12.304212152732193,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-004",
+  "metric": "WF-REG",
+  "filters": {},
+  "expected_value": 59.11197853134911,
+  "expected_state": null,
+  "actual_value": 59.11197853134911,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-005",
+  "metric": "MG-FLAG",
+  "filters": {},
+  "expected_value": 429,
+  "expected_state": null,
+  "actual_value": 429,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-006",
+  "metric": "MG-RPT",
+  "filters": {},
+  "expected_value": 9.830342377656642,
+  "expected_state": null,
+  "actual_value": 9.830342377656642,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-007",
+  "metric": "WF-HC",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 1340,
+  "expected_state": null,
+  "actual_value": 1340,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-008",
+  "metric": "WF-SEP",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 165,
+  "expected_state": null,
+  "actual_value": 165,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-009",
+  "metric": "WF-TO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 11.599297012302285,
+  "expected_state": null,
+  "actual_value": 11.599297012302285,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-010",
+  "metric": "WF-REG",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 100,
+  "expected_state": null,
+  "actual_value": 100,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-011",
+  "metric": "MG-FLAG",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 11,
+  "expected_state": null,
+  "actual_value": 11,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-012",
+  "metric": "MG-RPT",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 10.820895522388058,
+  "expected_state": null,
+  "actual_value": 10.82089552238806,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-013",
+  "metric": "WF-HC",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Gender": [
+    "Female"
+   ]
+  },
+  "expected_value": 7332,
+  "expected_state": null,
+  "actual_value": 7332,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-014",
+  "metric": "WF-SEP",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Gender": [
+    "Female"
+   ]
+  },
+  "expected_value": 1190,
+  "expected_state": null,
+  "actual_value": 1190,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-015",
+  "metric": "WF-TO",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Gender": [
+    "Female"
+   ]
+  },
+  "expected_value": 15.798207766345834,
+  "expected_state": null,
+  "actual_value": 15.798207766345834,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-016",
+  "metric": "WF-REG",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Gender": [
+    "Female"
+   ]
+  },
+  "expected_value": 39.620253164556964,
+  "expected_state": null,
+  "actual_value": 39.620253164556964,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-017",
+  "metric": "MG-FLAG",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Gender": [
+    "Female"
+   ]
+  },
+  "expected_value": 107,
+  "expected_state": null,
+  "actual_value": 107,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-018",
+  "metric": "MG-RPT",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Gender": [
+    "Female"
+   ]
+  },
+  "expected_value": 17.880523731587562,
+  "expected_state": null,
+  "actual_value": 17.880523731587562,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-019",
+  "metric": "WF-HC",
+  "filters": {
+   "BU_Name": [
+    "Sales"
+   ]
+  },
+  "expected_value": 10909,
+  "expected_state": null,
+  "actual_value": 10909,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-020",
+  "metric": "WF-SEP",
+  "filters": {
+   "BU_Name": [
+    "Sales"
+   ]
+  },
+  "expected_value": 1329,
+  "expected_state": null,
+  "actual_value": 1329,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-021",
+  "metric": "WF-TO",
+  "filters": {
+   "BU_Name": [
+    "Sales"
+   ]
+  },
+  "expected_value": 12.060985570378437,
+  "expected_state": null,
+  "actual_value": 12.060985570378437,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-022",
+  "metric": "WF-REG",
+  "filters": {
+   "BU_Name": [
+    "Sales"
+   ]
+  },
+  "expected_value": 82.80898876404494,
+  "expected_state": null,
+  "actual_value": 82.80898876404494,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-023",
+  "metric": "MG-FLAG",
+  "filters": {
+   "BU_Name": [
+    "Sales"
+   ]
+  },
+  "expected_value": 76,
+  "expected_state": null,
+  "actual_value": 76,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-024",
+  "metric": "MG-RPT",
+  "filters": {
+   "BU_Name": [
+    "Sales"
+   ]
+  },
+  "expected_value": 7.975066458887158,
+  "expected_state": null,
+  "actual_value": 7.975066458887158,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-025",
+  "metric": "SV-DS4-mean-Intent_to_Stay_12mo",
+  "filters": {},
+  "expected_value": 3.15728081078497,
+  "expected_state": null,
+  "actual_value": 3.15728081078497,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-026",
+  "metric": "SV-DS4-n-Intent_to_Stay_12mo",
+  "filters": {},
+  "expected_value": 31377,
+  "expected_state": null,
+  "actual_value": 31377,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-027",
+  "metric": "SV-DS4-lit_n",
+  "filters": {},
+  "expected_value": 8115,
+  "expected_state": null,
+  "actual_value": 8115,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-028",
+  "metric": "SV-DS4-lit_pct",
+  "filters": {},
+  "expected_value": 25.86289320202696,
+  "expected_state": null,
+  "actual_value": 25.862893202026964,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-029",
+  "metric": "SV-DS4-mean-Intent_to_Stay_12mo",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 3.1076923076923078,
+  "expected_state": null,
+  "actual_value": 3.1076923076923078,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-030",
+  "metric": "SV-DS4-n-Intent_to_Stay_12mo",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 910,
+  "expected_state": null,
+  "actual_value": 910,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-031",
+  "metric": "SV-DS4-lit_n",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 243,
+  "expected_state": null,
+  "actual_value": 243,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-032",
+  "metric": "SV-DS4-lit_pct",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 26.703296703296704,
+  "expected_state": null,
+  "actual_value": 26.703296703296704,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-033",
+  "metric": "SV-DS4-mean-Intent_to_Stay_12mo",
+  "filters": {
+   "Is_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 2.412811387900356,
+  "expected_state": null,
+  "actual_value": 2.412811387900356,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-034",
+  "metric": "SV-DS4-n-Intent_to_Stay_12mo",
+  "filters": {
+   "Is_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 281,
+  "expected_state": null,
+  "actual_value": 281,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-035",
+  "metric": "SV-DS4-lit_n",
+  "filters": {
+   "Is_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 152,
+  "expected_state": null,
+  "actual_value": 152,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-036",
+  "metric": "SV-DS4-lit_pct",
+  "filters": {
+   "Is_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 54.092526690391466,
+  "expected_state": null,
+  "actual_value": 54.09252669039146,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-037",
+  "metric": "SV-DS4-mean-Intent_to_Stay_12mo",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 2.3309239472030168,
+  "expected_state": null,
+  "actual_value": 2.3309239472030168,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-038",
+  "metric": "SV-DS4-n-Intent_to_Stay_12mo",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 3182,
+  "expected_state": null,
+  "actual_value": 3182,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-039",
+  "metric": "SV-DS4-lit_n",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 1905,
+  "expected_state": null,
+  "actual_value": 1905,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-040",
+  "metric": "SV-DS4-lit_pct",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 59.86800754242615,
+  "expected_state": null,
+  "actual_value": 59.86800754242615,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-041",
+  "metric": "SV-DS5-mean-First_Year_Intent_to_Stay",
+  "filters": {},
+  "expected_value": 3.9410134600158355,
+  "expected_state": null,
+  "actual_value": 3.9410134600158355,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-042",
+  "metric": "SV-DS5-n-First_Year_Intent_to_Stay",
+  "filters": {},
+  "expected_value": 5052,
+  "expected_state": null,
+  "actual_value": 5052,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-043",
+  "metric": "SV-DS5-lit_n",
+  "filters": {},
+  "expected_value": 286,
+  "expected_state": null,
+  "actual_value": 286,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-044",
+  "metric": "SV-DS5-lit_pct",
+  "filters": {},
+  "expected_value": 5.661124307205067,
+  "expected_state": null,
+  "actual_value": 5.661124307205068,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-045",
+  "metric": "SV-DS5-mean-First_Year_Intent_to_Stay",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "no_data",
+  "actual_value": null,
+  "actual_state": "no_data",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "No matching respondents."
+ },
+ {
+  "id": "IV-046",
+  "metric": "SV-DS5-n-First_Year_Intent_to_Stay",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "no_data",
+  "actual_value": null,
+  "actual_state": "no_data",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "No matching respondents."
+ },
+ {
+  "id": "IV-047",
+  "metric": "SV-DS5-lit_n",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "no_data",
+  "actual_value": null,
+  "actual_state": "no_data",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "No matching respondents."
+ },
+ {
+  "id": "IV-048",
+  "metric": "SV-DS5-lit_pct",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "no_data",
+  "actual_value": null,
+  "actual_state": "no_data",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "No matching respondents."
+ },
+ {
+  "id": "IV-049",
+  "metric": "SV-DS5-mean-First_Year_Intent_to_Stay",
+  "filters": {
+   "Is_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 4.05,
+  "expected_state": null,
+  "actual_value": 4.05,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-050",
+  "metric": "SV-DS5-n-First_Year_Intent_to_Stay",
+  "filters": {
+   "Is_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 20,
+  "expected_state": null,
+  "actual_value": 20,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-051",
+  "metric": "SV-DS5-lit_n",
+  "filters": {
+   "Is_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 0,
+  "expected_state": null,
+  "actual_value": 0,
+  "actual_state": "zero",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-052",
+  "metric": "SV-DS5-lit_pct",
+  "filters": {
+   "Is_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 0,
+  "expected_state": null,
+  "actual_value": 0,
+  "actual_state": "zero",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-053",
+  "metric": "SV-DS5-mean-First_Year_Intent_to_Stay",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 3.81781914893617,
+  "expected_state": null,
+  "actual_value": 3.81781914893617,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-054",
+  "metric": "SV-DS5-n-First_Year_Intent_to_Stay",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 752,
+  "expected_state": null,
+  "actual_value": 752,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-055",
+  "metric": "SV-DS5-lit_n",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 61,
+  "expected_state": null,
+  "actual_value": 61,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-056",
+  "metric": "SV-DS5-lit_pct",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 8.111702127659575,
+  "expected_state": null,
+  "actual_value": 8.111702127659575,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-057",
+  "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+  "filters": {},
+  "expected_value": 3.5802623360399752,
+  "expected_state": null,
+  "actual_value": 3.5802623360399752,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-058",
+  "metric": "SV-DS6-n-Likelihood_to_Recommend_Company",
+  "filters": {},
+  "expected_value": 1601,
+  "expected_state": null,
+  "actual_value": 1601,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-059",
+  "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 3.1875,
+  "expected_state": null,
+  "actual_value": 3.1875,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-060",
+  "metric": "SV-DS6-n-Likelihood_to_Recommend_Company",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 64,
+  "expected_state": null,
+  "actual_value": 64,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-061",
+  "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+  "filters": {
+   "Is_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "no_data",
+  "actual_value": null,
+  "actual_state": "no_data",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "No matching respondents."
+ },
+ {
+  "id": "IV-062",
+  "metric": "SV-DS6-n-Likelihood_to_Recommend_Company",
+  "filters": {
+   "Is_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "no_data",
+  "actual_value": null,
+  "actual_state": "no_data",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "No matching respondents."
+ },
+ {
+  "id": "IV-063",
+  "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 2.67481662591687,
+  "expected_state": null,
+  "actual_value": 2.67481662591687,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-064",
+  "metric": "SV-DS6-n-Likelihood_to_Recommend_Company",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 409,
+  "expected_state": null,
+  "actual_value": 409,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-065",
+  "metric": "SV-DS4-mean-Engagement_Score",
+  "filters": {
+   "Status": [
+    "Terminated"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "no_data",
+  "actual_value": null,
+  "actual_state": "no_data",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "No matching respondents."
+ },
+ {
+  "id": "IV-066",
+  "metric": "SV-DS4-n-Engagement_Score",
+  "filters": {
+   "Status": [
+    "Terminated"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "no_data",
+  "actual_value": null,
+  "actual_state": "no_data",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "No matching respondents."
+ },
+ {
+  "id": "IV-067",
+  "metric": "SV-DS6-mean-Recognition",
+  "filters": {
+   "Termination_Type": [
+    "Inv"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "no_data",
+  "actual_value": null,
+  "actual_state": "no_data",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "No matching respondents."
+ },
+ {
+  "id": "IV-068",
+  "metric": "SV-DS6-n-Recognition",
+  "filters": {
+   "Termination_Type": [
+    "Inv"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "no_data",
+  "actual_value": null,
+  "actual_state": "no_data",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "No matching respondents."
+ },
+ {
+  "id": "IV-069",
+  "metric": "SV-DS5-mean-Onboarding_Experience",
+  "filters": {
+   "Termination_Type": [
+    "Inv"
+   ]
+  },
+  "expected_value": 3.442724458204334,
+  "expected_state": null,
+  "actual_value": 3.442724458204334,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-070",
+  "metric": "SV-DS5-n-Onboarding_Experience",
+  "filters": {
+   "Termination_Type": [
+    "Inv"
+   ]
+  },
+  "expected_value": 323,
+  "expected_state": null,
+  "actual_value": 323,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-071",
+  "metric": "SV-DS5-mean-Role_Clarity",
+  "filters": {
+   "Status": [
+    "Active"
+   ]
+  },
+  "expected_value": 4.091538842157348,
+  "expected_state": null,
+  "actual_value": 4.091538842157348,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-072",
+  "metric": "SV-DS5-n-Role_Clarity",
+  "filters": {
+   "Status": [
+    "Active"
+   ]
+  },
+  "expected_value": 4042,
+  "expected_state": null,
+  "actual_value": 4042,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-073",
+  "metric": "SV-DS4-mean-Recognition",
+  "filters": {
+   "Termination_Type": [
+    "Vol"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "not_applicable",
+  "actual_value": null,
+  "actual_state": "not_applicable",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "Annual engagement survey (FY26) results don't use: Termination_Type. Active employees who responded to the annual survey (DS4). All 31,377 are FY-end actives."
+ },
+ {
+  "id": "IV-074",
+  "metric": "SV-DS4-mean-Pay_Benefits",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Job_Code": [
+    200011
+   ],
+   "Gender": [
+    "Other"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "suppressed",
+  "actual_value": null,
+  "actual_state": "suppressed",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters."
+ },
+ {
+  "id": "IV-075",
+  "metric": "SV-DS4-n-Pay_Benefits",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Job_Code": [
+    200011
+   ],
+   "Gender": [
+    "Other"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "suppressed",
+  "actual_value": null,
+  "actual_state": "suppressed",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters."
+ },
+ {
+  "id": "IV-076",
+  "metric": "SV-DS4-mean-Pay_Benefits",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Job_Code": [
+    200009
+   ],
+   "Gender": [
+    "Other"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "suppressed",
+  "actual_value": null,
+  "actual_state": "suppressed",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters."
+ },
+ {
+  "id": "IV-077",
+  "metric": "SV-DS4-n-Pay_Benefits",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Job_Code": [
+    200009
+   ],
+   "Gender": [
+    "Other"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "suppressed",
+  "actual_value": null,
+  "actual_state": "suppressed",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters."
+ },
+ {
+  "id": "IV-078",
+  "metric": "SV-DS4-mean-Pay_Benefits",
+  "filters": {
+   "BU_Name": [
+    "Human Resources"
+   ],
+   "Job_Code": [
+    100005
+   ],
+   "Gender": [
+    "Male"
+   ]
+  },
+  "expected_value": 4.4,
+  "expected_state": null,
+  "actual_value": 4.4,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-079",
+  "metric": "SV-DS4-n-Pay_Benefits",
+  "filters": {
+   "BU_Name": [
+    "Human Resources"
+   ],
+   "Job_Code": [
+    100005
+   ],
+   "Gender": [
+    "Male"
+   ]
+  },
+  "expected_value": 5,
+  "expected_state": null,
+  "actual_value": 5,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-080",
+  "metric": "SV-DS5-mean-Training_Quality",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Job_Code": [
+    200006
+   ],
+   "Gender": [
+    "Female"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "suppressed",
+  "actual_value": null,
+  "actual_state": "suppressed",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters."
+ },
+ {
+  "id": "IV-081",
+  "metric": "SV-DS5-n-Training_Quality",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Job_Code": [
+    200006
+   ],
+   "Gender": [
+    "Female"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "suppressed",
+  "actual_value": null,
+  "actual_state": "suppressed",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters."
+ },
+ {
+  "id": "IV-082",
+  "metric": "SV-DS5-mean-Training_Quality",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Job_Code": [
+    200025
+   ],
+   "Gender": [
+    "Male"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "suppressed",
+  "actual_value": null,
+  "actual_state": "suppressed",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters."
+ },
+ {
+  "id": "IV-083",
+  "metric": "SV-DS5-n-Training_Quality",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Job_Code": [
+    200025
+   ],
+   "Gender": [
+    "Male"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "suppressed",
+  "actual_value": null,
+  "actual_state": "suppressed",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters."
+ },
+ {
+  "id": "IV-084",
+  "metric": "SV-DS5-mean-Training_Quality",
+  "filters": {
+   "BU_Name": [
+    "Finance"
+   ],
+   "Job_Code": [
+    300016
+   ],
+   "Gender": [
+    "Male"
+   ]
+  },
+  "expected_value": 3.6,
+  "expected_state": null,
+  "actual_value": 3.6,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-085",
+  "metric": "SV-DS5-n-Training_Quality",
+  "filters": {
+   "BU_Name": [
+    "Finance"
+   ],
+   "Job_Code": [
+    300016
+   ],
+   "Gender": [
+    "Male"
+   ]
+  },
+  "expected_value": 5,
+  "expected_state": null,
+  "actual_value": 5,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-086",
+  "metric": "SV-DS6-mean-Recognition",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Job_Code": [
+    200002
+   ],
+   "Gender": [
+    "Other"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "suppressed",
+  "actual_value": null,
+  "actual_state": "suppressed",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters."
+ },
+ {
+  "id": "IV-087",
+  "metric": "SV-DS6-n-Recognition",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Job_Code": [
+    200002
+   ],
+   "Gender": [
+    "Other"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "suppressed",
+  "actual_value": null,
+  "actual_state": "suppressed",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters."
+ },
+ {
+  "id": "IV-088",
+  "metric": "SV-DS6-mean-Recognition",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Job_Code": [
+    200010
+   ],
+   "Gender": [
+    "Female"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "suppressed",
+  "actual_value": null,
+  "actual_state": "suppressed",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters."
+ },
+ {
+  "id": "IV-089",
+  "metric": "SV-DS6-n-Recognition",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Job_Code": [
+    200010
+   ],
+   "Gender": [
+    "Female"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "suppressed",
+  "actual_value": null,
+  "actual_state": "suppressed",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters."
+ },
+ {
+  "id": "IV-090",
+  "metric": "SV-DS6-mean-Recognition",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Job_Code": [
+    200005
+   ],
+   "Gender": [
+    "Female"
+   ]
+  },
+  "expected_value": 1,
+  "expected_state": null,
+  "actual_value": 1,
+  "actual_state": "valid",
+  "tolerance": 1e-8,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV-091",
+  "metric": "SV-DS6-n-Recognition",
+  "filters": {
+   "BU_Name": [
+    "Customer Service"
+   ],
+   "Job_Code": [
+    200005
+   ],
+   "Gender": [
+    "Female"
+   ]
+  },
+  "expected_value": 5,
+  "expected_state": null,
+  "actual_value": 5,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-001",
+  "metric": "T-VTO",
+  "filters": {},
+  "expected_value": 8.27888470355372,
+  "expected_state": "valid",
+  "actual_value": 8.27888470355372,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-002",
+  "metric": "T-VTO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ]
+  },
+  "expected_value": 8.543607112616426,
+  "expected_state": "valid",
+  "actual_value": 8.543607112616426,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-003",
+  "metric": "T-VTO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 9.279437609841828,
+  "expected_state": "valid",
+  "actual_value": 9.279437609841828,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-004",
+  "metric": "T-ITO",
+  "filters": {},
+  "expected_value": 4.025327449178474,
+  "expected_state": "valid",
+  "actual_value": 4.025327449178474,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-005",
+  "metric": "T-ITO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ]
+  },
+  "expected_value": 4.41151566469094,
+  "expected_state": "valid",
+  "actual_value": 4.41151566469094,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-006",
+  "metric": "T-ITO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 2.319859402460457,
+  "expected_state": "valid",
+  "actual_value": 2.319859402460457,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-007",
+  "metric": "T-RTO",
+  "filters": {},
+  "expected_value": 4.89381254859982,
+  "expected_state": "valid",
+  "actual_value": 4.89381254859982,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-008",
+  "metric": "T-RTO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ]
+  },
+  "expected_value": 6.6384419983065195,
+  "expected_state": "valid",
+  "actual_value": 6.6384419983065195,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-009",
+  "metric": "T-RTO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 9.279437609841828,
+  "expected_state": "valid",
+  "actual_value": 9.279437609841828,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-010",
+  "metric": "T-FYH-EXIT",
+  "filters": {},
+  "expected_value": 17.69032001590141,
+  "expected_state": "valid",
+  "actual_value": 17.69032001590141,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-011",
+  "metric": "T-FYH-EXIT",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ]
+  },
+  "expected_value": 18.646864686468646,
+  "expected_state": "valid",
+  "actual_value": 18.646864686468646,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-012",
+  "metric": "T-FYH-EXIT",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "undefined",
+  "actual_value": null,
+  "actual_state": "undefined",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": "Not calculable: the selected population has no qualifying denominator."
+ },
+ {
+  "id": "IV2-013",
+  "metric": "MG-FLAG-SHARE",
+  "filters": {},
+  "expected_value": 8.900414937759336,
+  "expected_state": "valid",
+  "actual_value": 8.900414937759336,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-014",
+  "metric": "MG-FLAG-SHARE",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ]
+  },
+  "expected_value": 10.926573426573427,
+  "expected_state": "valid",
+  "actual_value": 10.926573426573427,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-015",
+  "metric": "MG-FLAG-SHARE",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 14.666666666666666,
+  "expected_state": "valid",
+  "actual_value": 14.666666666666666,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-016",
+  "metric": "CP-FTE-MED",
+  "filters": {},
+  "expected_value": 67017,
+  "expected_state": "valid",
+  "actual_value": 67017,
+  "actual_state": "valid",
+  "tolerance": 1,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-017",
+  "metric": "CP-FTE-MED",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ]
+  },
+  "expected_value": 103954,
+  "expected_state": "valid",
+  "actual_value": 103954,
+  "actual_state": "valid",
+  "tolerance": 1,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-018",
+  "metric": "CP-FTE-MED",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 97645,
+  "expected_state": "valid",
+  "actual_value": 97645,
+  "actual_state": "valid",
+  "tolerance": 1,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-019",
+  "metric": "CP-INCR-MEAN",
+  "filters": {},
+  "expected_value": 2.535921888079051,
+  "expected_state": "valid",
+  "actual_value": 2.535921888079052,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-020",
+  "metric": "CP-INCR-MEAN",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ]
+  },
+  "expected_value": 2.5350956999399195,
+  "expected_state": "valid",
+  "actual_value": 2.5350956999399323,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-021",
+  "metric": "CP-INCR-MEAN",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 3.8704029850746267,
+  "expected_state": "valid",
+  "actual_value": 3.870402985074626,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-022",
+  "metric": "SV-DS4-RR",
+  "filters": {},
+  "expected_value": 64.05953328841795,
+  "expected_state": "valid",
+  "actual_value": 64.05953328841795,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-023",
+  "metric": "SV-DS4-RR",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ]
+  },
+  "expected_value": 68.27740108145224,
+  "expected_state": "valid",
+  "actual_value": 68.27740108145224,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-024",
+  "metric": "SV-DS4-RR",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 67.91044776119404,
+  "expected_state": "valid",
+  "actual_value": 67.91044776119404,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-025",
+  "metric": "T-VTO",
+  "filters": {
+   "Termination_Type": [
+    "Inv"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "not_applicable",
+  "actual_value": null,
+  "actual_state": "not_applicable",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": "This metric counts Termination_Type = Vol only; the selected Termination_Type excludes it."
+ },
+ {
+  "id": "IV2-026",
+  "metric": "T-ITO",
+  "filters": {
+   "Termination_Type": [
+    "Vol"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "not_applicable",
+  "actual_value": null,
+  "actual_state": "not_applicable",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": "This metric counts Termination_Type = Inv only; the selected Termination_Type excludes it."
+ },
+ {
+  "id": "IV2-027",
+  "metric": "T-RTO",
+  "filters": {
+   "Regrettable_Flag": [
+    "Non-Regrettable"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "not_applicable",
+  "actual_value": null,
+  "actual_state": "not_applicable",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": "This metric counts Regrettable_Flag = Regrettable only; the selected Regrettable_Flag excludes it."
+ },
+ {
+  "id": "IV2-028",
+  "metric": "WF-REG",
+  "filters": {
+   "Regrettable_Flag": [
+    "Regrettable"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "not_applicable",
+  "actual_value": null,
+  "actual_state": "not_applicable",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": "Regrettable_Flag is what this metric measures, so it can't also be a filter."
+ },
+ {
+  "id": "IV2-029",
+  "metric": "T-ITO",
+  "filters": {
+   "Termination_Reason": [
+    "Compensation"
+   ]
+  },
+  "expected_value": 0,
+  "expected_state": "zero",
+  "actual_value": 0,
+  "actual_state": "zero",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-030",
+  "metric": "WF-TO",
+  "filters": {
+   "Termination_Type": [
+    "Vol"
+   ]
+  },
+  "expected_value": 8.27888470355372,
+  "expected_state": "valid",
+  "actual_value": 8.27888470355372,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-031",
+  "metric": "T-VTO",
+  "filters": {
+   "Termination_Type": [
+    "Vol",
+    "Inv"
+   ]
+  },
+  "expected_value": 8.27888470355372,
+  "expected_state": "valid",
+  "actual_value": 8.27888470355372,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-032",
+  "metric": "T-FYH-EXIT",
+  "filters": {
+   "Termination_Type": [
+    "Vol"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "not_applicable",
+  "actual_value": null,
+  "actual_state": "not_applicable",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": "This metric covers the FY26-hire cohort; it doesn't use: Termination_Type."
+ },
+ {
+  "id": "IV2-033",
+  "metric": "MG-FLAG-SHARE",
+  "filters": {
+   "Is_Manager": [
+    "No"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "undefined",
+  "actual_value": null,
+  "actual_state": "undefined",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": "Not calculable: the selected population has no qualifying denominator."
+ },
+ {
+  "id": "IV2-034",
+  "metric": "CP-FTE-MED",
+  "filters": {
+   "Termination_Type": [
+    "Vol"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "not_applicable",
+  "actual_value": null,
+  "actual_state": "not_applicable",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": "This metric covers active employees; it doesn't use: Termination_Type."
+ },
+ {
+  "id": "IV2-035",
+  "metric": "CP-INCR-MEAN",
+  "filters": {
+   "Termination_Type": [
+    "Vol"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "not_applicable",
+  "actual_value": null,
+  "actual_state": "not_applicable",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": "This metric covers active employees; it doesn't use: Termination_Type."
+ },
+ {
+  "id": "IV2-036",
+  "metric": "SV-DS4-RR",
+  "filters": {
+   "Termination_Type": [
+    "Vol"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "not_applicable",
+  "actual_value": null,
+  "actual_state": "not_applicable",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": "Annual engagement survey (FY26) results don't use: Termination_Type. Active employees who responded to the annual survey (DS4). All 31,377 are FY-end actives."
+ },
+ {
+  "id": "IV2-037",
+  "metric": "WF-HC",
+  "filters": {
+   "Termination_Type": [
+    "Vol"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "not_applicable",
+  "actual_value": null,
+  "actual_state": "not_applicable",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": "This metric covers active employees; it doesn't use: Termination_Type."
+ },
+ {
+  "id": "IV2-038",
+  "metric": "WF-SEP",
+  "filters": {
+   "Termination_Type": [
+    "Inv"
+   ],
+   "Termination_Reason": [
+    "Compensation"
+   ]
+  },
+  "expected_value": 0,
+  "expected_state": "zero",
+  "actual_value": 0,
+  "actual_state": "zero",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-039",
+  "metric": "WF-SEP",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Dept_Name": [
+    "Call Center"
+   ],
+   "Termination_Type": [
+    "Vol"
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "no_data",
+  "actual_value": null,
+  "actual_state": "no_data",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": "No employees match the selected filters."
+ },
+ {
+  "id": "IV2-040",
+  "metric": "WF-SEP",
+  "filters": {
+   "Term_Month": [
+    "2025-07"
+   ]
+  },
+  "expected_value": 516,
+  "expected_state": "valid",
+  "actual_value": 516,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-041",
+  "metric": "WF-SEP",
+  "filters": {
+   "Term_Month": [
+    "2025-08"
+   ]
+  },
+  "expected_value": 525,
+  "expected_state": "valid",
+  "actual_value": 525,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-042",
+  "metric": "WF-SEP",
+  "filters": {
+   "Term_Month": [
+    "2025-09"
+   ]
+  },
+  "expected_value": 512,
+  "expected_state": "valid",
+  "actual_value": 512,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-043",
+  "metric": "WF-SEP",
+  "filters": {
+   "Term_Month": [
+    "2025-10"
+   ]
+  },
+  "expected_value": 517,
+  "expected_state": "valid",
+  "actual_value": 517,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-044",
+  "metric": "WF-SEP",
+  "filters": {
+   "Term_Month": [
+    "2025-11"
+   ]
+  },
+  "expected_value": 462,
+  "expected_state": "valid",
+  "actual_value": 462,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-045",
+  "metric": "WF-SEP",
+  "filters": {
+   "Term_Month": [
+    "2025-12"
+   ]
+  },
+  "expected_value": 537,
+  "expected_state": "valid",
+  "actual_value": 537,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-046",
+  "metric": "WF-SEP",
+  "filters": {
+   "Term_Month": [
+    "2026-01"
+   ]
+  },
+  "expected_value": 532,
+  "expected_state": "valid",
+  "actual_value": 532,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-047",
+  "metric": "WF-SEP",
+  "filters": {
+   "Term_Month": [
+    "2026-02"
+   ]
+  },
+  "expected_value": 483,
+  "expected_state": "valid",
+  "actual_value": 483,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-048",
+  "metric": "WF-SEP",
+  "filters": {
+   "Term_Month": [
+    "2026-03"
+   ]
+  },
+  "expected_value": 564,
+  "expected_state": "valid",
+  "actual_value": 564,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-049",
+  "metric": "WF-SEP",
+  "filters": {
+   "Term_Month": [
+    "2026-04"
+   ]
+  },
+  "expected_value": 498,
+  "expected_state": "valid",
+  "actual_value": 498,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-050",
+  "metric": "WF-SEP",
+  "filters": {
+   "Term_Month": [
+    "2026-05"
+   ]
+  },
+  "expected_value": 485,
+  "expected_state": "valid",
+  "actual_value": 485,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-051",
+  "metric": "WF-SEP",
+  "filters": {
+   "Term_Month": [
+    "2026-06"
+   ]
+  },
+  "expected_value": 461,
+  "expected_state": "valid",
+  "actual_value": 461,
+  "actual_state": "valid",
+  "tolerance": 0,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-052",
+  "metric": "T-SEP-SHARE-Termination_Reason",
+  "filters": {
+   "Termination_Reason": [
+    "Compensation"
+   ]
+  },
+  "expected_value": 6.155613919894944,
+  "expected_state": "valid",
+  "actual_value": 6.155613919894944,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-053",
+  "metric": "T-SEP-SHARE-Termination_Reason",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Termination_Type": [
+    "Vol"
+   ],
+   "Termination_Reason": [
+    "Compensation"
+   ]
+  },
+  "expected_value": 9.415262636273539,
+  "expected_state": "valid",
+  "actual_value": 9.415262636273539,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-054",
+  "metric": "T-SEP-SHARE-Termination_Reason",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ],
+   "Termination_Reason": [
+    "Compensation"
+   ]
+  },
+  "expected_value": 8.484848484848484,
+  "expected_state": "valid",
+  "actual_value": 8.484848484848484,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-055",
+  "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+  "filters": {
+   "Eligible_for_Rehire": [
+    "N"
+   ]
+  },
+  "expected_value": 28.562048588312543,
+  "expected_state": "valid",
+  "actual_value": 28.562048588312543,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-056",
+  "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Termination_Type": [
+    "Vol"
+   ],
+   "Eligible_for_Rehire": [
+    "N"
+   ]
+  },
+  "expected_value": 3.1714568880079286,
+  "expected_state": "valid",
+  "actual_value": 3.1714568880079286,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-057",
+  "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    4,
+    5
+   ],
+   "Tenure_Band": [
+    "2-<5"
+   ],
+   "Eligible_for_Rehire": [
+    "N"
+   ]
+  },
+  "expected_value": 10.303030303030303,
+  "expected_state": "valid",
+  "actual_value": 10.303030303030303,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-058",
+  "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+  "filters": {
+   "Eligible_for_Rehire": [
+    "Y"
+   ]
+  },
+  "expected_value": 71.43795141168746,
+  "expected_state": "valid",
+  "actual_value": 71.43795141168746,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-059",
+  "metric": "T-SEP-SHARE-Termination_Reason",
+  "filters": {},
+  "expected_value": null,
+  "expected_state": "not_applicable",
+  "actual_value": null,
+  "actual_state": "not_applicable",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": "No Termination_Reason group selected."
+ },
+ {
+  "id": "IV2-060",
+  "metric": "T-SEP-SHARE-Tenure_Band",
+  "filters": {
+   "Tenure_Band": [
+    "<1"
+   ]
+  },
+  "expected_value": 31.155613919894943,
+  "expected_state": "valid",
+  "actual_value": 31.155613919894943,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-061",
+  "metric": "T-SEP-SHARE-Tenure_Band",
+  "filters": {
+   "Tenure_Band": [
+    "1-<2"
+   ]
+  },
+  "expected_value": 21.175311884438607,
+  "expected_state": "valid",
+  "actual_value": 21.175311884438607,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-062",
+  "metric": "T-SEP-SHARE-Tenure_Band",
+  "filters": {
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 30.039395929087327,
+  "expected_state": "valid",
+  "actual_value": 30.039395929087327,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-063",
+  "metric": "T-SEP-SHARE-Tenure_Band",
+  "filters": {
+   "Tenure_Band": [
+    "5-<10"
+   ]
+  },
+  "expected_value": 10.128036769533814,
+  "expected_state": "valid",
+  "actual_value": 10.128036769533814,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-064",
+  "metric": "T-SEP-SHARE-Tenure_Band",
+  "filters": {
+   "Tenure_Band": [
+    "10+"
+   ]
+  },
+  "expected_value": 7.501641497045306,
+  "expected_state": "valid",
+  "actual_value": 7.501641497045306,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-065",
+  "metric": "T-SEP-SHARE-Tenure_Band",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Tenure_Band": [
+    "<1",
+    "1-<2"
+   ]
+  },
+  "expected_value": 52.287581699346404,
+  "expected_state": "valid",
+  "actual_value": 52.287581699346404,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-066",
+  "metric": "W-SHARE-Tenure_Band",
+  "filters": {
+   "Tenure_Band": [
+    "<1"
+   ]
+  },
+  "expected_value": 8.00718646005594,
+  "expected_state": "valid",
+  "actual_value": 8.00718646005594,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-067",
+  "metric": "W-SHARE-Tenure_Band",
+  "filters": {
+   "Tenure_Band": [
+    "1-<2"
+   ]
+  },
+  "expected_value": 13.448071701271921,
+  "expected_state": "valid",
+  "actual_value": 13.448071701271921,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-068",
+  "metric": "W-SHARE-Tenure_Band",
+  "filters": {
+   "Tenure_Band": [
+    "2-<5"
+   ]
+  },
+  "expected_value": 38.21890120659031,
+  "expected_state": "valid",
+  "actual_value": 38.21890120659031,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-069",
+  "metric": "W-SHARE-Tenure_Band",
+  "filters": {
+   "Tenure_Band": [
+    "5-<10"
+   ]
+  },
+  "expected_value": 28.166023560155978,
+  "expected_state": "valid",
+  "actual_value": 28.166023560155978,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-070",
+  "metric": "W-SHARE-Tenure_Band",
+  "filters": {
+   "Tenure_Band": [
+    "10+"
+   ]
+  },
+  "expected_value": 12.159817071925849,
+  "expected_state": "valid",
+  "actual_value": 12.159817071925849,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-071",
+  "metric": "W-SHARE-Tenure_Band",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Tenure_Band": [
+    "<1",
+    "1-<2"
+   ]
+  },
+  "expected_value": 21.52604926615741,
+  "expected_state": "valid",
+  "actual_value": 21.52604926615741,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-072",
+  "metric": "W-SHARE-Level_Band",
+  "filters": {
+   "Level_Band": [
+    1
+   ]
+  },
+  "expected_value": 36.09767052530573,
+  "expected_state": "valid",
+  "actual_value": 36.09767052530573,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-073",
+  "metric": "WF-TO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Level_Band": [
+    1
+   ]
+  },
+  "expected_value": 11.331512056063666,
+  "expected_state": "valid",
+  "actual_value": 11.331512056063666,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-074",
+  "metric": "W-SHARE-FT/PT",
+  "filters": {
+   "FT/PT": [
+    "FT"
+   ]
+  },
+  "expected_value": 83.82434005022355,
+  "expected_state": "valid",
+  "actual_value": 83.82434005022355,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-075",
+  "metric": "WF-TO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "FT/PT": [
+    "FT"
+   ]
+  },
+  "expected_value": 12.930378784037321,
+  "expected_state": "valid",
+  "actual_value": 12.930378784037321,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-076",
+  "metric": "W-SHARE-FLSA_Status",
+  "filters": {
+   "FLSA_Status": [
+    "Non-Exempt"
+   ]
+  },
+  "expected_value": 50.464465813274536,
+  "expected_state": "valid",
+  "actual_value": 50.464465813274536,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-077",
+  "metric": "WF-TO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "FLSA_Status": [
+    "Non-Exempt"
+   ]
+  },
+  "expected_value": 9.293680297397769,
+  "expected_state": "valid",
+  "actual_value": 9.293680297397769,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-078",
+  "metric": "W-SHARE-Location",
+  "filters": {
+   "Location": [
+    "Seattle"
+   ]
+  },
+  "expected_value": 3.446234254098528,
+  "expected_state": "valid",
+  "actual_value": 3.446234254098528,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-079",
+  "metric": "WF-TO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Location": [
+    "Seattle"
+   ]
+  },
+  "expected_value": 12.58023106546855,
+  "expected_state": "valid",
+  "actual_value": 12.58023106546855,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-080",
+  "metric": "W-SHARE-Gender",
+  "filters": {
+   "Gender": [
+    "Female"
+   ]
+  },
+  "expected_value": 50.05410261121659,
+  "expected_state": "valid",
+  "actual_value": 50.05410261121659,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-081",
+  "metric": "WF-TO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Gender": [
+    "Female"
+   ]
+  },
+  "expected_value": 12.449970195009794,
+  "expected_state": "valid",
+  "actual_value": 12.449970195009794,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-082",
+  "metric": "W-SHARE-Ethnic_Group",
+  "filters": {
+   "Ethnic_Group": [
+    "White"
+   ]
+  },
+  "expected_value": 64.0187011290092,
+  "expected_state": "valid",
+  "actual_value": 64.0187011290092,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-083",
+  "metric": "WF-TO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Ethnic_Group": [
+    "White"
+   ]
+  },
+  "expected_value": 12.576727177745854,
+  "expected_state": "valid",
+  "actual_value": 12.576727177745854,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-084",
+  "metric": "W-SHARE-Hire_Source",
+  "filters": {
+   "Hire_Source": [
+    "Job Board"
+   ]
+  },
+  "expected_value": 36.30387293031992,
+  "expected_state": "valid",
+  "actual_value": 36.30387293031992,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-085",
+  "metric": "WF-TO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Hire_Source": [
+    "Job Board"
+   ]
+  },
+  "expected_value": 12.95688847235239,
+  "expected_state": "valid",
+  "actual_value": 12.95688847235239,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-086",
+  "metric": "W-SHARE-Market_Position",
+  "filters": {
+   "Market_Position": [
+    "P25 <= Salary < P50"
+   ]
+  },
+  "expected_value": 33.63344970498765,
+  "expected_state": "valid",
+  "actual_value": 33.63344970498765,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-087",
+  "metric": "WF-TO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Market_Position": [
+    "P25 <= Salary < P50"
+   ]
+  },
+  "expected_value": 15.265104808877929,
+  "expected_state": "valid",
+  "actual_value": 15.265104808877929,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-088",
+  "metric": "W-SHARE-Last_Performance_Rating",
+  "filters": {
+   "Last_Performance_Rating": [
+    3
+   ]
+  },
+  "expected_value": 59.99469181927686,
+  "expected_state": "valid",
+  "actual_value": 59.99469181927686,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-089",
+  "metric": "WF-TO",
+  "filters": {
+   "BU_Name": [
+    "IT"
+   ],
+   "Last_Performance_Rating": [
+    3
+   ]
+  },
+  "expected_value": 8.8254194930382,
+  "expected_state": "valid",
+  "actual_value": 8.8254194930382,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-090",
+  "metric": "W-SHARE-Last_Performance_Rating",
+  "filters": {
+   "Last_Performance_Rating": [
+    1
+   ]
+  },
+  "expected_value": 1.9987342030583288,
+  "expected_state": "valid",
+  "actual_value": 1.9987342030583288,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-091",
+  "metric": "W-SHARE-Last_Performance_Rating",
+  "filters": {
+   "Last_Performance_Rating": [
+    2
+   ]
+  },
+  "expected_value": 7.99902002817419,
+  "expected_state": "valid",
+  "actual_value": 7.99902002817419,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-092",
+  "metric": "W-SHARE-Last_Performance_Rating",
+  "filters": {
+   "Last_Performance_Rating": [
+    3
+   ]
+  },
+  "expected_value": 59.99469181927686,
+  "expected_state": "valid",
+  "actual_value": 59.99469181927686,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-093",
+  "metric": "W-SHARE-Last_Performance_Rating",
+  "filters": {
+   "Last_Performance_Rating": [
+    4
+   ]
+  },
+  "expected_value": 20.005716502317224,
+  "expected_state": "valid",
+  "actual_value": 20.005716502317224,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-094",
+  "metric": "W-SHARE-Last_Performance_Rating",
+  "filters": {
+   "Last_Performance_Rating": [
+    5
+   ]
+  },
+  "expected_value": 10.001837447173394,
+  "expected_state": "valid",
+  "actual_value": 10.001837447173394,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-095",
+  "metric": "W-SHARE-Last_Performance_Rating",
+  "filters": {
+   "Last_Performance_Rating": [
+    4,
+    5
+   ]
+  },
+  "expected_value": 30.007553949490617,
+  "expected_state": "valid",
+  "actual_value": 30.007553949490617,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-096",
+  "metric": "W-SHARE-Gender",
+  "filters": {},
+  "expected_value": null,
+  "expected_state": "not_applicable",
+  "actual_value": null,
+  "actual_state": "not_applicable",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": "No Gender group selected."
+ },
+ {
+  "id": "IV2-097",
+  "metric": "WF-TO",
+  "filters": {
+   "Last_Performance_Rating": [
+    1
+   ]
+  },
+  "expected_value": 43.62680683311432,
+  "expected_state": "valid",
+  "actual_value": 43.62680683311432,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-098",
+  "metric": "CP-INCR-MEAN",
+  "filters": {
+   "Last_Performance_Rating": [
+    1
+   ]
+  },
+  "expected_value": 0,
+  "expected_state": "zero",
+  "actual_value": 0,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "FAIL",
+  "message": null
+ },
+ {
+  "id": "IV2-099",
+  "metric": "CP-CR-MED",
+  "filters": {
+   "Level_Band": [
+    3
+   ]
+  },
+  "expected_value": 0.98,
+  "expected_state": "valid",
+  "actual_value": 0.98,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-100",
+  "metric": "CP-CR-MED",
+  "filters": {
+   "Job_Code": [
+    200003
+   ]
+  },
+  "expected_value": 0.97,
+  "expected_state": "valid",
+  "actual_value": 0.97,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-101",
+  "metric": "CP-CR-MED",
+  "filters": {
+   "Last_Performance_Rating": [
+    5
+   ]
+  },
+  "expected_value": 0.98,
+  "expected_state": "valid",
+  "actual_value": 0.98,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-102",
+  "metric": "SV-DS5-mean-Onboarding_Experience",
+  "filters": {
+   "Status": [
+    "Active"
+   ]
+  },
+  "expected_value": 3.9623948540326572,
+  "expected_state": "valid",
+  "actual_value": 3.9623948540326572,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-103",
+  "metric": "SV-DS5-mean-Onboarding_Experience",
+  "filters": {
+   "Status": [
+    "Terminated"
+   ]
+  },
+  "expected_value": 3.4356435643564356,
+  "expected_state": "valid",
+  "actual_value": 3.4356435643564356,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-104",
+  "metric": "WF-TO",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 30.337293982368724,
+  "expected_state": "valid",
+  "actual_value": 30.337293982368724,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-105",
+  "metric": "SV-DS4-mean-Recognition",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 2.2605279698302954,
+  "expected_state": "valid",
+  "actual_value": 2.2605279698302954,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-106",
+  "metric": "SV-DS4-lit_pct",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "Yes"
+   ]
+  },
+  "expected_value": 59.86800754242615,
+  "expected_state": "valid",
+  "actual_value": 59.86800754242615,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-107",
+  "metric": "WF-TO",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "No"
+   ]
+  },
+  "expected_value": 10.179823224626638,
+  "expected_state": "valid",
+  "actual_value": 10.179823224626638,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-108",
+  "metric": "SV-DS4-mean-Recognition",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "No"
+   ]
+  },
+  "expected_value": 3.077673346338003,
+  "expected_state": "valid",
+  "actual_value": 3.077673346338003,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-109",
+  "metric": "SV-DS4-lit_pct",
+  "filters": {
+   "Reports_To_Flagged_Manager": [
+    "No"
+   ]
+  },
+  "expected_value": 22.025181769817344,
+  "expected_state": "valid",
+  "actual_value": 22.025181769817344,
+  "actual_state": "valid",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-110",
+  "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+  "filters": {
+   "Termination_Reason": [
+    "Manager"
+   ]
+  },
+  "expected_value": 3.2062350119904077,
+  "expected_state": "valid",
+  "actual_value": 3.2062350119904077,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-111",
+  "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+  "filters": {
+   "Termination_Reason": [
+    "Culture"
+   ]
+  },
+  "expected_value": 3.2459016393442623,
+  "expected_state": "valid",
+  "actual_value": 3.2459016393442623,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-112",
+  "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+  "filters": {
+   "Termination_Reason": [
+    "Career Change"
+   ]
+  },
+  "expected_value": 3.327683615819209,
+  "expected_state": "valid",
+  "actual_value": 3.327683615819209,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-113",
+  "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+  "filters": {
+   "Termination_Reason": [
+    "New Oppty"
+   ]
+  },
+  "expected_value": 3.1528662420382165,
+  "expected_state": "valid",
+  "actual_value": 3.1528662420382165,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-114",
+  "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+  "filters": {
+   "Termination_Reason": [
+    "Compensation"
+   ]
+  },
+  "expected_value": 3.0214285714285714,
+  "expected_state": "valid",
+  "actual_value": 3.0214285714285714,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-115",
+  "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+  "filters": {
+   "Termination_Reason": [
+    "Family"
+   ]
+  },
+  "expected_value": 3.347826086956522,
+  "expected_state": "valid",
+  "actual_value": 3.347826086956522,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-116",
+  "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+  "filters": {
+   "Termination_Reason": [
+    "Retirement"
+   ]
+  },
+  "expected_value": 7.604838709677419,
+  "expected_state": "valid",
+  "actual_value": 7.604838709677419,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-117",
+  "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+  "filters": {
+   "Termination_Reason": [
+    "Higher Educ"
+   ]
+  },
+  "expected_value": 3.4864864864864864,
+  "expected_state": "valid",
+  "actual_value": 3.4864864864864864,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-118",
+  "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+  "filters": {
+   "Termination_Reason": [
+    "Relocation"
+   ]
+  },
+  "expected_value": 3.4057971014492754,
+  "expected_state": "valid",
+  "actual_value": 3.4057971014492754,
+  "actual_state": "valid",
+  "tolerance": 0.005,
+  "result": "PASS",
+  "message": null
+ },
+ {
+  "id": "IV2-119",
+  "metric": "SV-DS6-mean-Recognition",
+  "filters": {
+   "Termination_Reason": [
+    "Career Change"
+   ],
+   "Job_Code": [
+    100003
+   ]
+  },
+  "expected_value": null,
+  "expected_state": "suppressed",
+  "actual_value": null,
+  "actual_state": "suppressed",
+  "tolerance": 0.05,
+  "result": "PASS",
+  "message": "Survey results are displayed only for groups of five or more respondents.\nWorkforce analytics remain available for your selected filters."
+ }
+]

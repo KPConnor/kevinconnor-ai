@@ -1,0 +1,1530 @@
+{
+  "source": "ChatGPT independent pandas calculation from SHA-256 verified frozen KPC v9.3.2 DS1, DS2, DS4, DS5, DS6; final registry 2026-12-22; no developer oracle used",
+  "cases": [
+    {
+      "id": "IV2-001",
+      "metric": "T-VTO",
+      "filters": {},
+      "expected_value": 8.27888470355372,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-002",
+      "metric": "T-VTO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ]
+      },
+      "expected_value": 8.543607112616426,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-003",
+      "metric": "T-VTO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Last_Performance_Rating": [
+          4,
+          5
+        ],
+        "Tenure_Band": [
+          "2-<5"
+        ]
+      },
+      "expected_value": 9.279437609841828,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-004",
+      "metric": "T-ITO",
+      "filters": {},
+      "expected_value": 4.025327449178474,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-005",
+      "metric": "T-ITO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ]
+      },
+      "expected_value": 4.41151566469094,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-006",
+      "metric": "T-ITO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Last_Performance_Rating": [
+          4,
+          5
+        ],
+        "Tenure_Band": [
+          "2-<5"
+        ]
+      },
+      "expected_value": 2.319859402460457,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-007",
+      "metric": "T-RTO",
+      "filters": {},
+      "expected_value": 4.89381254859982,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-008",
+      "metric": "T-RTO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ]
+      },
+      "expected_value": 6.6384419983065195,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-009",
+      "metric": "T-RTO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Last_Performance_Rating": [
+          4,
+          5
+        ],
+        "Tenure_Band": [
+          "2-<5"
+        ]
+      },
+      "expected_value": 9.279437609841828,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-010",
+      "metric": "T-FYH-EXIT",
+      "filters": {},
+      "expected_value": 17.69032001590141,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-011",
+      "metric": "T-FYH-EXIT",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ]
+      },
+      "expected_value": 18.646864686468646,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-012",
+      "metric": "T-FYH-EXIT",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Last_Performance_Rating": [
+          4,
+          5
+        ],
+        "Tenure_Band": [
+          "2-<5"
+        ]
+      },
+      "expected_value": null,
+      "expected_state": "undefined",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-013",
+      "metric": "MG-FLAG-SHARE",
+      "filters": {},
+      "expected_value": 8.900414937759336,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-014",
+      "metric": "MG-FLAG-SHARE",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ]
+      },
+      "expected_value": 10.926573426573427,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-015",
+      "metric": "MG-FLAG-SHARE",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Last_Performance_Rating": [
+          4,
+          5
+        ],
+        "Tenure_Band": [
+          "2-<5"
+        ]
+      },
+      "expected_value": 14.666666666666666,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-016",
+      "metric": "CP-FTE-MED",
+      "filters": {},
+      "expected_value": 67017.0,
+      "expected_state": "valid",
+      "tolerance": 1
+    },
+    {
+      "id": "IV2-017",
+      "metric": "CP-FTE-MED",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ]
+      },
+      "expected_value": 103954.0,
+      "expected_state": "valid",
+      "tolerance": 1
+    },
+    {
+      "id": "IV2-018",
+      "metric": "CP-FTE-MED",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Last_Performance_Rating": [
+          4,
+          5
+        ],
+        "Tenure_Band": [
+          "2-<5"
+        ]
+      },
+      "expected_value": 97645.0,
+      "expected_state": "valid",
+      "tolerance": 1
+    },
+    {
+      "id": "IV2-019",
+      "metric": "CP-INCR-MEAN",
+      "filters": {},
+      "expected_value": 2.535921888079051,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-020",
+      "metric": "CP-INCR-MEAN",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ]
+      },
+      "expected_value": 2.5350956999399195,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-021",
+      "metric": "CP-INCR-MEAN",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Last_Performance_Rating": [
+          4,
+          5
+        ],
+        "Tenure_Band": [
+          "2-<5"
+        ]
+      },
+      "expected_value": 3.8704029850746267,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-022",
+      "metric": "SV-DS4-RR",
+      "filters": {},
+      "expected_value": 64.05953328841795,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-023",
+      "metric": "SV-DS4-RR",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ]
+      },
+      "expected_value": 68.27740108145224,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-024",
+      "metric": "SV-DS4-RR",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Last_Performance_Rating": [
+          4,
+          5
+        ],
+        "Tenure_Band": [
+          "2-<5"
+        ]
+      },
+      "expected_value": 67.91044776119404,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-025",
+      "metric": "T-VTO",
+      "filters": {
+        "Termination_Type": [
+          "Inv"
+        ]
+      },
+      "expected_value": null,
+      "expected_state": "not_applicable",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-026",
+      "metric": "T-ITO",
+      "filters": {
+        "Termination_Type": [
+          "Vol"
+        ]
+      },
+      "expected_value": null,
+      "expected_state": "not_applicable",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-027",
+      "metric": "T-RTO",
+      "filters": {
+        "Regrettable_Flag": [
+          "Non-Regrettable"
+        ]
+      },
+      "expected_value": null,
+      "expected_state": "not_applicable",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-028",
+      "metric": "WF-REG",
+      "filters": {
+        "Regrettable_Flag": [
+          "Regrettable"
+        ]
+      },
+      "expected_value": null,
+      "expected_state": "not_applicable",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-029",
+      "metric": "T-ITO",
+      "filters": {
+        "Termination_Reason": [
+          "Compensation"
+        ]
+      },
+      "expected_value": 0.0,
+      "expected_state": "zero",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-030",
+      "metric": "WF-TO",
+      "filters": {
+        "Termination_Type": [
+          "Vol"
+        ]
+      },
+      "expected_value": 8.27888470355372,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-031",
+      "metric": "T-VTO",
+      "filters": {
+        "Termination_Type": [
+          "Vol",
+          "Inv"
+        ]
+      },
+      "expected_value": 8.27888470355372,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-032",
+      "metric": "T-FYH-EXIT",
+      "filters": {
+        "Termination_Type": [
+          "Vol"
+        ]
+      },
+      "expected_value": null,
+      "expected_state": "not_applicable",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-033",
+      "metric": "MG-FLAG-SHARE",
+      "filters": {
+        "Is_Manager": [
+          "No"
+        ]
+      },
+      "expected_value": null,
+      "expected_state": "undefined",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-034",
+      "metric": "CP-FTE-MED",
+      "filters": {
+        "Termination_Type": [
+          "Vol"
+        ]
+      },
+      "expected_value": null,
+      "expected_state": "not_applicable",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-035",
+      "metric": "CP-INCR-MEAN",
+      "filters": {
+        "Termination_Type": [
+          "Vol"
+        ]
+      },
+      "expected_value": null,
+      "expected_state": "not_applicable",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-036",
+      "metric": "SV-DS4-RR",
+      "filters": {
+        "Termination_Type": [
+          "Vol"
+        ]
+      },
+      "expected_value": null,
+      "expected_state": "not_applicable",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-037",
+      "metric": "WF-HC",
+      "filters": {
+        "Termination_Type": [
+          "Vol"
+        ]
+      },
+      "expected_value": null,
+      "expected_state": "not_applicable",
+      "tolerance": 0
+    },
+    {
+      "id": "IV2-038",
+      "metric": "WF-SEP",
+      "filters": {
+        "Termination_Type": [
+          "Inv"
+        ],
+        "Termination_Reason": [
+          "Compensation"
+        ]
+      },
+      "expected_value": 0.0,
+      "expected_state": "zero",
+      "tolerance": 0
+    },
+    {
+      "id": "IV2-039",
+      "metric": "WF-SEP",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Dept_Name": [
+          "Call Center"
+        ],
+        "Termination_Type": [
+          "Vol"
+        ]
+      },
+      "expected_value": null,
+      "expected_state": "no_data",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-040",
+      "metric": "WF-SEP",
+      "filters": {
+        "Term_Month": [
+          "2025-07"
+        ]
+      },
+      "expected_value": 516.0,
+      "expected_state": "valid",
+      "tolerance": 0
+    },
+    {
+      "id": "IV2-041",
+      "metric": "WF-SEP",
+      "filters": {
+        "Term_Month": [
+          "2025-08"
+        ]
+      },
+      "expected_value": 525.0,
+      "expected_state": "valid",
+      "tolerance": 0
+    },
+    {
+      "id": "IV2-042",
+      "metric": "WF-SEP",
+      "filters": {
+        "Term_Month": [
+          "2025-09"
+        ]
+      },
+      "expected_value": 512.0,
+      "expected_state": "valid",
+      "tolerance": 0
+    },
+    {
+      "id": "IV2-043",
+      "metric": "WF-SEP",
+      "filters": {
+        "Term_Month": [
+          "2025-10"
+        ]
+      },
+      "expected_value": 517.0,
+      "expected_state": "valid",
+      "tolerance": 0
+    },
+    {
+      "id": "IV2-044",
+      "metric": "WF-SEP",
+      "filters": {
+        "Term_Month": [
+          "2025-11"
+        ]
+      },
+      "expected_value": 462.0,
+      "expected_state": "valid",
+      "tolerance": 0
+    },
+    {
+      "id": "IV2-045",
+      "metric": "WF-SEP",
+      "filters": {
+        "Term_Month": [
+          "2025-12"
+        ]
+      },
+      "expected_value": 537.0,
+      "expected_state": "valid",
+      "tolerance": 0
+    },
+    {
+      "id": "IV2-046",
+      "metric": "WF-SEP",
+      "filters": {
+        "Term_Month": [
+          "2026-01"
+        ]
+      },
+      "expected_value": 532.0,
+      "expected_state": "valid",
+      "tolerance": 0
+    },
+    {
+      "id": "IV2-047",
+      "metric": "WF-SEP",
+      "filters": {
+        "Term_Month": [
+          "2026-02"
+        ]
+      },
+      "expected_value": 483.0,
+      "expected_state": "valid",
+      "tolerance": 0
+    },
+    {
+      "id": "IV2-048",
+      "metric": "WF-SEP",
+      "filters": {
+        "Term_Month": [
+          "2026-03"
+        ]
+      },
+      "expected_value": 564.0,
+      "expected_state": "valid",
+      "tolerance": 0
+    },
+    {
+      "id": "IV2-049",
+      "metric": "WF-SEP",
+      "filters": {
+        "Term_Month": [
+          "2026-04"
+        ]
+      },
+      "expected_value": 498.0,
+      "expected_state": "valid",
+      "tolerance": 0
+    },
+    {
+      "id": "IV2-050",
+      "metric": "WF-SEP",
+      "filters": {
+        "Term_Month": [
+          "2026-05"
+        ]
+      },
+      "expected_value": 485.0,
+      "expected_state": "valid",
+      "tolerance": 0
+    },
+    {
+      "id": "IV2-051",
+      "metric": "WF-SEP",
+      "filters": {
+        "Term_Month": [
+          "2026-06"
+        ]
+      },
+      "expected_value": 461.0,
+      "expected_state": "valid",
+      "tolerance": 0
+    },
+    {
+      "id": "IV2-052",
+      "metric": "T-SEP-SHARE-Termination_Reason",
+      "filters": {
+        "Termination_Reason": [
+          "Compensation"
+        ]
+      },
+      "expected_value": 6.155613919894944,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-053",
+      "metric": "T-SEP-SHARE-Termination_Reason",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Termination_Type": [
+          "Vol"
+        ],
+        "Termination_Reason": [
+          "Compensation"
+        ]
+      },
+      "expected_value": 9.415262636273539,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-054",
+      "metric": "T-SEP-SHARE-Termination_Reason",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Last_Performance_Rating": [
+          4,
+          5
+        ],
+        "Tenure_Band": [
+          "2-<5"
+        ],
+        "Termination_Reason": [
+          "Compensation"
+        ]
+      },
+      "expected_value": 8.484848484848484,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-055",
+      "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+      "filters": {
+        "Eligible_for_Rehire": [
+          "N"
+        ]
+      },
+      "expected_value": 28.562048588312543,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-056",
+      "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Termination_Type": [
+          "Vol"
+        ],
+        "Eligible_for_Rehire": [
+          "N"
+        ]
+      },
+      "expected_value": 3.1714568880079286,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-057",
+      "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Last_Performance_Rating": [
+          4,
+          5
+        ],
+        "Tenure_Band": [
+          "2-<5"
+        ],
+        "Eligible_for_Rehire": [
+          "N"
+        ]
+      },
+      "expected_value": 10.303030303030303,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-058",
+      "metric": "T-SEP-SHARE-Eligible_for_Rehire",
+      "filters": {
+        "Eligible_for_Rehire": [
+          "Y"
+        ]
+      },
+      "expected_value": 71.43795141168746,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-059",
+      "metric": "T-SEP-SHARE-Termination_Reason",
+      "filters": {},
+      "expected_value": null,
+      "expected_state": "not_applicable",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-060",
+      "metric": "T-SEP-SHARE-Tenure_Band",
+      "filters": {
+        "Tenure_Band": [
+          "<1"
+        ]
+      },
+      "expected_value": 31.155613919894943,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-061",
+      "metric": "T-SEP-SHARE-Tenure_Band",
+      "filters": {
+        "Tenure_Band": [
+          "1-<2"
+        ]
+      },
+      "expected_value": 21.175311884438607,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-062",
+      "metric": "T-SEP-SHARE-Tenure_Band",
+      "filters": {
+        "Tenure_Band": [
+          "2-<5"
+        ]
+      },
+      "expected_value": 30.039395929087327,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-063",
+      "metric": "T-SEP-SHARE-Tenure_Band",
+      "filters": {
+        "Tenure_Band": [
+          "5-<10"
+        ]
+      },
+      "expected_value": 10.128036769533814,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-064",
+      "metric": "T-SEP-SHARE-Tenure_Band",
+      "filters": {
+        "Tenure_Band": [
+          "10+"
+        ]
+      },
+      "expected_value": 7.501641497045306,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-065",
+      "metric": "T-SEP-SHARE-Tenure_Band",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Tenure_Band": [
+          "<1",
+          "1-<2"
+        ]
+      },
+      "expected_value": 52.287581699346404,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-066",
+      "metric": "W-SHARE-Tenure_Band",
+      "filters": {
+        "Tenure_Band": [
+          "<1"
+        ]
+      },
+      "expected_value": 8.00718646005594,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-067",
+      "metric": "W-SHARE-Tenure_Band",
+      "filters": {
+        "Tenure_Band": [
+          "1-<2"
+        ]
+      },
+      "expected_value": 13.448071701271921,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-068",
+      "metric": "W-SHARE-Tenure_Band",
+      "filters": {
+        "Tenure_Band": [
+          "2-<5"
+        ]
+      },
+      "expected_value": 38.21890120659031,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-069",
+      "metric": "W-SHARE-Tenure_Band",
+      "filters": {
+        "Tenure_Band": [
+          "5-<10"
+        ]
+      },
+      "expected_value": 28.166023560155978,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-070",
+      "metric": "W-SHARE-Tenure_Band",
+      "filters": {
+        "Tenure_Band": [
+          "10+"
+        ]
+      },
+      "expected_value": 12.159817071925849,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-071",
+      "metric": "W-SHARE-Tenure_Band",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Tenure_Band": [
+          "<1",
+          "1-<2"
+        ]
+      },
+      "expected_value": 21.52604926615741,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-072",
+      "metric": "W-SHARE-Level_Band",
+      "filters": {
+        "Level_Band": [
+          1
+        ]
+      },
+      "expected_value": 36.09767052530573,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-073",
+      "metric": "WF-TO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Level_Band": [
+          1
+        ]
+      },
+      "expected_value": 11.331512056063666,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-074",
+      "metric": "W-SHARE-FT/PT",
+      "filters": {
+        "FT/PT": [
+          "FT"
+        ]
+      },
+      "expected_value": 83.82434005022355,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-075",
+      "metric": "WF-TO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "FT/PT": [
+          "FT"
+        ]
+      },
+      "expected_value": 12.930378784037321,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-076",
+      "metric": "W-SHARE-FLSA_Status",
+      "filters": {
+        "FLSA_Status": [
+          "Non-Exempt"
+        ]
+      },
+      "expected_value": 50.464465813274536,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-077",
+      "metric": "WF-TO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "FLSA_Status": [
+          "Non-Exempt"
+        ]
+      },
+      "expected_value": 9.293680297397769,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-078",
+      "metric": "W-SHARE-Location",
+      "filters": {
+        "Location": [
+          "Seattle"
+        ]
+      },
+      "expected_value": 3.446234254098528,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-079",
+      "metric": "WF-TO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Location": [
+          "Seattle"
+        ]
+      },
+      "expected_value": 12.58023106546855,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-080",
+      "metric": "W-SHARE-Gender",
+      "filters": {
+        "Gender": [
+          "Female"
+        ]
+      },
+      "expected_value": 50.05410261121659,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-081",
+      "metric": "WF-TO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Gender": [
+          "Female"
+        ]
+      },
+      "expected_value": 12.449970195009794,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-082",
+      "metric": "W-SHARE-Ethnic_Group",
+      "filters": {
+        "Ethnic_Group": [
+          "White"
+        ]
+      },
+      "expected_value": 64.0187011290092,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-083",
+      "metric": "WF-TO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Ethnic_Group": [
+          "White"
+        ]
+      },
+      "expected_value": 12.576727177745854,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-084",
+      "metric": "W-SHARE-Hire_Source",
+      "filters": {
+        "Hire_Source": [
+          "Job Board"
+        ]
+      },
+      "expected_value": 36.30387293031992,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-085",
+      "metric": "WF-TO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Hire_Source": [
+          "Job Board"
+        ]
+      },
+      "expected_value": 12.95688847235239,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-086",
+      "metric": "W-SHARE-Market_Position",
+      "filters": {
+        "Market_Position": [
+          "P25 <= Salary < P50"
+        ]
+      },
+      "expected_value": 33.63344970498765,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-087",
+      "metric": "WF-TO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Market_Position": [
+          "P25 <= Salary < P50"
+        ]
+      },
+      "expected_value": 15.265104808877929,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-088",
+      "metric": "W-SHARE-Last_Performance_Rating",
+      "filters": {
+        "Last_Performance_Rating": [
+          3
+        ]
+      },
+      "expected_value": 59.99469181927686,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-089",
+      "metric": "WF-TO",
+      "filters": {
+        "BU_Name": [
+          "IT"
+        ],
+        "Last_Performance_Rating": [
+          3
+        ]
+      },
+      "expected_value": 8.8254194930382,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-090",
+      "metric": "W-SHARE-Last_Performance_Rating",
+      "filters": {
+        "Last_Performance_Rating": [
+          1
+        ]
+      },
+      "expected_value": 1.9987342030583288,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-091",
+      "metric": "W-SHARE-Last_Performance_Rating",
+      "filters": {
+        "Last_Performance_Rating": [
+          2
+        ]
+      },
+      "expected_value": 7.99902002817419,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-092",
+      "metric": "W-SHARE-Last_Performance_Rating",
+      "filters": {
+        "Last_Performance_Rating": [
+          3
+        ]
+      },
+      "expected_value": 59.99469181927686,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-093",
+      "metric": "W-SHARE-Last_Performance_Rating",
+      "filters": {
+        "Last_Performance_Rating": [
+          4
+        ]
+      },
+      "expected_value": 20.005716502317224,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-094",
+      "metric": "W-SHARE-Last_Performance_Rating",
+      "filters": {
+        "Last_Performance_Rating": [
+          5
+        ]
+      },
+      "expected_value": 10.001837447173394,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-095",
+      "metric": "W-SHARE-Last_Performance_Rating",
+      "filters": {
+        "Last_Performance_Rating": [
+          4,
+          5
+        ]
+      },
+      "expected_value": 30.007553949490617,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-096",
+      "metric": "W-SHARE-Gender",
+      "filters": {},
+      "expected_value": null,
+      "expected_state": "not_applicable",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-097",
+      "metric": "WF-TO",
+      "filters": {
+        "Last_Performance_Rating": [
+          1
+        ]
+      },
+      "expected_value": 43.62680683311432,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-098",
+      "metric": "CP-INCR-MEAN",
+      "filters": {
+        "Last_Performance_Rating": [
+          1
+        ]
+      },
+      "expected_value": 0.0,
+      "expected_state": "zero",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-099",
+      "metric": "CP-CR-MED",
+      "filters": {
+        "Level_Band": [
+          3
+        ]
+      },
+      "expected_value": 0.98,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-100",
+      "metric": "CP-CR-MED",
+      "filters": {
+        "Job_Code": [
+          200003
+        ]
+      },
+      "expected_value": 0.97,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-101",
+      "metric": "CP-CR-MED",
+      "filters": {
+        "Last_Performance_Rating": [
+          5
+        ]
+      },
+      "expected_value": 0.98,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-102",
+      "metric": "SV-DS5-mean-Onboarding_Experience",
+      "filters": {
+        "Status": [
+          "Active"
+        ]
+      },
+      "expected_value": 3.9623948540326572,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-103",
+      "metric": "SV-DS5-mean-Onboarding_Experience",
+      "filters": {
+        "Status": [
+          "Terminated"
+        ]
+      },
+      "expected_value": 3.4356435643564356,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-104",
+      "metric": "WF-TO",
+      "filters": {
+        "Reports_To_Flagged_Manager": [
+          "Yes"
+        ]
+      },
+      "expected_value": 30.337293982368724,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-105",
+      "metric": "SV-DS4-mean-Recognition",
+      "filters": {
+        "Reports_To_Flagged_Manager": [
+          "Yes"
+        ]
+      },
+      "expected_value": 2.2605279698302954,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-106",
+      "metric": "SV-DS4-lit_pct",
+      "filters": {
+        "Reports_To_Flagged_Manager": [
+          "Yes"
+        ]
+      },
+      "expected_value": 59.86800754242615,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-107",
+      "metric": "WF-TO",
+      "filters": {
+        "Reports_To_Flagged_Manager": [
+          "No"
+        ]
+      },
+      "expected_value": 10.179823224626638,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-108",
+      "metric": "SV-DS4-mean-Recognition",
+      "filters": {
+        "Reports_To_Flagged_Manager": [
+          "No"
+        ]
+      },
+      "expected_value": 3.077673346338003,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-109",
+      "metric": "SV-DS4-lit_pct",
+      "filters": {
+        "Reports_To_Flagged_Manager": [
+          "No"
+        ]
+      },
+      "expected_value": 22.025181769817344,
+      "expected_state": "valid",
+      "tolerance": 0.05
+    },
+    {
+      "id": "IV2-110",
+      "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+      "filters": {
+        "Termination_Reason": [
+          "Manager"
+        ]
+      },
+      "expected_value": 3.2062350119904077,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-111",
+      "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+      "filters": {
+        "Termination_Reason": [
+          "Culture"
+        ]
+      },
+      "expected_value": 3.2459016393442623,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-112",
+      "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+      "filters": {
+        "Termination_Reason": [
+          "Career Change"
+        ]
+      },
+      "expected_value": 3.327683615819209,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-113",
+      "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+      "filters": {
+        "Termination_Reason": [
+          "New Oppty"
+        ]
+      },
+      "expected_value": 3.1528662420382165,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-114",
+      "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+      "filters": {
+        "Termination_Reason": [
+          "Compensation"
+        ]
+      },
+      "expected_value": 3.0214285714285714,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-115",
+      "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+      "filters": {
+        "Termination_Reason": [
+          "Family"
+        ]
+      },
+      "expected_value": 3.347826086956522,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-116",
+      "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+      "filters": {
+        "Termination_Reason": [
+          "Retirement"
+        ]
+      },
+      "expected_value": 7.604838709677419,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-117",
+      "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+      "filters": {
+        "Termination_Reason": [
+          "Higher Educ"
+        ]
+      },
+      "expected_value": 3.4864864864864864,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-118",
+      "metric": "SV-DS6-mean-Likelihood_to_Recommend_Company",
+      "filters": {
+        "Termination_Reason": [
+          "Relocation"
+        ]
+      },
+      "expected_value": 3.4057971014492754,
+      "expected_state": "valid",
+      "tolerance": 0.005
+    },
+    {
+      "id": "IV2-119",
+      "metric": "SV-DS6-mean-Recognition",
+      "filters": {
+        "Termination_Reason": [
+          "Career Change"
+        ],
+        "Job_Code": [
+          100003
+        ]
+      },
+      "expected_value": null,
+      "expected_state": "suppressed",
+      "tolerance": 0.05
+    }
+  ]
+}
