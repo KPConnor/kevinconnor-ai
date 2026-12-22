@@ -73,6 +73,7 @@ Multi-select is OR within a field and AND across fields. A grouped display (by d
 4. `undefined`: rows exist, but the denominator is 0 or a statistic has n = 0. Examples: average HC 0; 0 separations for a share; 0 FY26 hires; 0 active managers; 0 actives for a median; 0 valid responses to a measure; 0 actives for SV-DS4-RR.
 5. `suppressed`: survey only, 1–4 valid respondents to the measure. This applies to means, valid counts (`n`) and low-intent counts and percentages. It does not apply to SV-DS4-RR, which is a participation ratio, not a score.
 6. `zero`: numerator 0 with a valid denominator, or a count of 0 with a non-empty population.
+   - **Clarification C8-a (Kevin, 2026-12-22; ChatGPT concurs):** `zero` applies to counts, rates and shares only. A mean or median calculated from a sufficient number of valid observations is `valid`, including when its value is exactly 0 (for example CP-INCR-MEAN for rating 1). Suppression, applicability and population rules still take precedence. Case IV2-098 was amended from `zero` to `valid` on this basis.
 7. `valid`.
 
 One known ordering difference in survey metrics: `not_applicable` (TERM on DS4) is checked before an unknown filter value is reported as `invalid`. Avoid cases that combine both.

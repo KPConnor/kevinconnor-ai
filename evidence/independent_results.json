@@ -3284,11 +3284,11 @@
    ]
   },
   "expected_value": 0,
-  "expected_state": "zero",
+  "expected_state": "valid",
   "actual_value": 0,
   "actual_state": "valid",
   "tolerance": 0.005,
-  "result": "FAIL",
+  "result": "PASS",
   "message": null
  },
  {
