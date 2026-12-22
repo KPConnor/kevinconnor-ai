@@ -1,5 +1,5 @@
 // Reusable dashboard components. Every figure they show is passed in from the engine; none are typed here.
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type PointerEvent as RPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import type { MetricResult } from '../engine/metrics';
 import { STATE_LABEL, shown } from './format';
@@ -10,8 +10,15 @@ import { IconInfo, IconChevronRight } from './icons';
  *  screen, and scrolls internally when the text is longer than the space available. Repositions on scroll and resize.
  *  Escape or a click outside closes it. */
 export function InfoTip({ label, children }: { label: string; children: ReactNode; align?: 'left' | 'right' }) {
-  const [open, setOpen] = useState(false); const id = useId();
+  // UAT-018: opens on hover (mouse) and closes when the pointer leaves the icon and the box; the pointer can move into the
+  // box to read or scroll it. Click or tap pins it open (a second click closes); Escape and an outside click close it.
+  const [open, setOpen] = useState(false); const [pinned, setPinned] = useState(false); const id = useId();
   const btn = useRef<HTMLButtonElement>(null); const pop = useRef<HTMLDivElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const hoverIn = (e: RPointerEvent<HTMLElement>) => { if (e.pointerType !== 'mouse') return; window.clearTimeout(timer.current); setOpen(true); };
+  const hoverOut = (e: RPointerEvent<HTMLElement>) => { if (e.pointerType !== 'mouse' || pinned) return; window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setOpen(false), 180); };
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => { if (!open) setPinned(false); }, [open]);
   const [pos, setPos] = useState<{ left: number; top: number; maxH: number; width: number } | null>(null);
   const place = useCallback(() => {
     const b = btn.current?.getBoundingClientRect(); if (!b) return;
@@ -39,10 +46,12 @@ export function InfoTip({ label, children }: { label: string; children: ReactNod
   }, [open, place]);
   return (
     <span className="relative inline-flex">
-      <button ref={btn} type="button" aria-label={`About ${label}`} aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen((o) => !o)}
+      <button ref={btn} type="button" aria-label={`About ${label}`} aria-expanded={open} aria-controls={open ? id : undefined}
+        onPointerEnter={hoverIn} onPointerLeave={hoverOut}
+        onClick={() => { window.clearTimeout(timer.current); if (open && !pinned) setPinned(true); else { setOpen(!open); setPinned(!open); } }}
         className="inline-flex h-5 w-5 items-center justify-center rounded-full text-muted hover:text-ink print:hidden"><IconInfo /></button>
       {open && createPortal(
-        <div ref={pop} id={id} role="note" data-testid="infotip" aria-label={label}
+        <div ref={pop} id={id} role="note" data-testid="infotip" aria-label={label} onPointerEnter={hoverIn} onPointerLeave={hoverOut}
           style={{ position: 'fixed', left: pos?.left ?? -9999, top: pos?.top ?? 0, width: pos?.width ?? 320, maxHeight: pos?.maxH }}
           className="z-[60] overflow-y-auto rounded-card border border-line bg-surface p-3 text-left text-xs font-normal leading-relaxed text-ink-2 shadow-lg print:hidden">
           {children}
@@ -117,15 +126,16 @@ export function ScopeBadge({ scope, filtered }: { scope: 'selection' | 'enterpri
 
 /** Modal dialog: focus moves to the close button, Escape closes. */
 export function Dialog({ title, children, onClose, closeLabel = 'OK', action }: { title: string; children: ReactNode; onClose: () => void; closeLabel?: string; action?: { label: string; onClick: () => void } }) {
-  const id = useId(); const btn = useRef<HTMLButtonElement>(null);
+  const id = useId(); const btn = useRef<HTMLButtonElement>(null); const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    btn.current?.focus();
+    // UAT-020: open at the top. Focusing the button at the bottom used to scroll long dialogs to the end.
+    btn.current?.focus({ preventScroll: true }); if (box.current) box.current.scrollTop = 0;
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k);
   }, [onClose]);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/40 p-4 print:hidden" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div role="dialog" aria-modal="true" aria-labelledby={id} className="max-h-[85vh] w-full max-w-lg overflow-auto rounded-card bg-surface p-5 shadow-xl">
+      <div ref={box} role="dialog" aria-modal="true" aria-labelledby={id} className="max-h-[85vh] w-full max-w-lg overflow-auto rounded-card bg-surface p-5 shadow-xl">
         <h2 id={id} className="mb-3 text-base font-semibold text-ink">{title}</h2>
         <div className="space-y-2 text-sm leading-relaxed text-ink-2">{children}</div>
         <div className="mt-4 flex justify-end gap-2">

@@ -73,12 +73,12 @@ export function keyFindings(t: Table, f: Filters, workforceFilters: Filters, low
     if (!(m.state === 'valid' || m.state === 'zero') || !(r.state === 'valid' || r.state === 'zero')) return null;
     const byBu = evaluateBy(t, 'MG-FLAG', ff, 'BU_Name').filter((x) => x.result.value! > 0).sort((a, b) => b.result.value! - a.result.value!);
     const split = byBu.length > 1 ? ` (${byBu.map((x) => `${x.group} ${n0(x.result.value!)}`).join(', ')})` : '';
-    return `${n0(m.value!)} managers are flagged for review because their teams combine high turnover with low stated intent to stay${split}. ${p1(r.value!)} of active employees ` +
+    return `${n0(m.value!)} managers are identified for review because their teams combine high turnover with low stated intent to stay${split}. ${p1(r.value!)} of active employees ` +
       `(${n0(r.numerator!)} of ${n0(r.denominator!)}) report to one of them. A prompt for review, not an assessment of the managers' performance.`;
   };
   const ms = filtered ? mgr(workforceFilters) : null;
-  out.push(ms ? { id: 'F-MGR', scope: 'selection', title: 'Managers flagged for review', text: ms }
-    : { id: 'F-MGR', scope: 'enterprise', title: 'Managers flagged for review', text: mgr({})! });
+  out.push(ms ? { id: 'F-MGR', scope: 'selection', title: 'Managers identified for review', text: ms }
+    : { id: 'F-MGR', scope: 'enterprise', title: 'Managers identified for review', text: mgr({})! });
   // 4. Stated intent to stay (survey; display threshold applies)
   out.push({ id: 'F-LIT', scope: lowIntent.scope, title: 'Stated intent to stay', text: lowIntent.text });
   void f;

@@ -16,11 +16,11 @@ export function functionOf(bu: string, dept: string): FunctionKey {
   return 'corporate_core';
 }
 export const POLICY_TEXT: Record<FunctionKey, string> = {
-  cs: 'Customer Service: problem area when High',
-  it_ops: 'IT Helpdesk / Infrastructure / Cybersecurity: problem area when High',
-  it_applications: 'IT Applications / Software: potential concern when Medium or High',
-  sales: 'Sales: problem area when High',
-  corporate_core: 'Corporate Core & HR: never flagged',
+  cs: 'Customer Service: designated problem area when High',
+  it_ops: 'IT operations (Technical Support, Infrastructure, Cybersecurity): designated problem area when High',
+  it_applications: 'IT applications and software: potential concern (flagged as a problem area) when Medium or High',
+  sales: 'Sales: designated problem area when High',
+  corporate_core: 'Corporate functions and HR: never designated a problem area',
 };
 export function problemArea(fn: FunctionKey, band: Band): boolean {
   if (fn === 'corporate_core') return false;

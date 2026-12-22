@@ -10,7 +10,7 @@ export const FIELD_LABEL: Record<string, string> = {
   FLSA_Status: 'FLSA status', Location: 'Location', Gender: 'Gender', Ethnic_Group: 'Ethnic group', Tenure_Band: 'Tenure (years)',
   Last_Performance_Rating: 'Performance rating', Market_Position: 'Pay vs market (FTE base)', Hire_Source: 'Hire source',
   Termination_Type: 'Termination type', Termination_Reason: 'Termination reason', Regrettable_Flag: 'Regrettable', Status: 'Status',
-  Job_Code: 'Job code', Is_Flagged_Manager: 'Flagged manager', Reports_To_Flagged_Manager: 'Reports to flagged manager',
+  Job_Code: 'Job code', Is_Flagged_Manager: 'Manager identified for review', Reports_To_Flagged_Manager: 'Reports to manager identified for review',
   Eligible_for_Rehire: 'Eligible for rehire', Market_Demand: 'Market demand', Geo_Tier: 'Geo tier', Is_Manager: 'People manager',
 };
 /** Employee attributes, in sidebar order. A view shows the ones it can use (V-4); others in the URL become chips. */
@@ -66,6 +66,18 @@ export function FilterSidebar({ t, filters, applicable, onChange, onReset }: {
     Dept_Name: optionsFor(t, 'Dept_Name', filters.Division_Name ? { Division_Name: filters.Division_Name } : filters.BU_Name ? { BU_Name: filters.BU_Name } : undefined),
   }), [t, filters.BU_Name, filters.Division_Name]);
   const attrs = useMemo(() => Object.fromEntries(ATTR_FIELDS.map((k) => [k, optionsFor(t, k)])), [t]);
+  // UAT-017/038: people assigned directly to a business unit (no division), e.g. the BU executive, count in the BU total
+  // but in no division; say so, so division totals reconcile.
+  const orgNote = useMemo(() => {
+    const bu = filters.BU_Name?.[0]; if (!bu || filters.Division_Name?.length) return null;
+    const b = t.columns.BU_Name, d = t.columns.Division_Name; if (b.type !== 'cat') return null; const code = b.dict.indexOf(String(bu)); let n = 0;
+    for (let i = 0; i < t.rows; i++) if (b.values[i] === code && d.values[i] < 0) n++;
+    if (!n) return null;
+    const who = n === 1 ? '1 person is' : `${n.toLocaleString('en-US')} people are`;
+    return org.Division_Name.length
+      ? `${who} assigned to ${bu} directly, with no division (business-unit leadership). They are in the ${bu} total but in no division.`
+      : `${bu} has no divisions. ${who} assigned to it directly.`;
+  }, [t, filters.BU_Name, filters.Division_Name, org.Division_Name]);
   const jobTitle = useMemo(() => jobTitles(t), [t]);
   const nAttr = ATTR_FIELDS.filter((k) => applicable.has(k) && filters[k]?.length).length;
   const nOrg = ORG_FIELDS.filter((k) => filters[k]?.length).length;
@@ -93,6 +105,7 @@ export function FilterSidebar({ t, filters, applicable, onChange, onReset }: {
                 <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-ink"><IconChevronDown /></span>
               </span>
             </label>))}
+          {orgNote && <p data-testid="org-note" className="text-[12px] leading-snug text-navy-200">{orgNote}</p>}
         </fieldset>
         <div className="border-t border-navy-700" />
         <fieldset>
@@ -122,8 +135,8 @@ function MultiSelect({ field, options, selected, onChange, searchable, labelOf }
     <div data-active={selected.length ? 'true' : undefined} className={selected.length ? '-mx-2 rounded-md border-l-4 border-teal-300 bg-teal-500/15 px-2' : ''}>
       <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} aria-label={`${FIELD_LABEL[field]}: ${summary}`}
         className="flex w-full items-center justify-between gap-2 py-2 text-left hover:text-white">
-        <span className="text-[14px] font-medium text-white">{FIELD_LABEL[field]}</span>
-        <span className="flex min-w-0 items-center gap-1">
+        <span className="min-w-0 text-[14px] font-medium leading-snug text-white">{FIELD_LABEL[field]}</span>
+        <span className="flex min-w-[2.5rem] max-w-[55%] shrink-0 items-center justify-end gap-1">
           <span className={`truncate text-xs ${selected.length ? 'rounded bg-teal-600 px-1.5 py-0.5 font-semibold text-white' : 'text-navy-300'}`}>{summary}</span>
           <span aria-hidden="true" className={`text-navy-200 transition-transform ${open ? 'rotate-180' : ''}`}><IconChevronDown /></span>
         </span>

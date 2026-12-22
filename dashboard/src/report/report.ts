@@ -71,6 +71,8 @@ export function sheetName(title: string, used: Set<string>): string {
   used.add(n.toLowerCase()); return n;
 }
 
+const XL_BAND: Record<string, { backgroundColor: string; color: string }> = {
+  High: { backgroundColor: '#B42318', color: '#FFFFFF' }, Medium: { backgroundColor: '#F2C230', color: '#10213F' }, Low: { backgroundColor: '#C9D5EA', color: '#10213F' } };
 type XCell = { value?: string | number; type?: unknown; format?: string; fontWeight?: 'bold'; wrap?: boolean; backgroundColor?: string; color?: string } | null;
 
 /** Workbook = About sheet (scope, period, dataset, disclosure, definitions) + one sheet per table. */
@@ -97,7 +99,9 @@ export function workbookSheets(scope: Scope, tables: ReportTable[], definitions:
     const data: XCell[][] = [[txt(t.title, true)], ...(t.note ? [[txt(t.note)]] : []), [null], t.columns.map((c) => hdr(c.label))];
     for (const r of t.rows) data.push(t.columns.map((c) => {
       const cell = r[c.key] ?? null; const f = fmtOf(c.fmt, cell); const v = f === 'text' ? null : cellValue(cell);
-      if (v === null) { const s = cellText(cell); return s ? { value: s, type: String } : null; }
+      if (v === null) { const s = cellText(cell); if (!s) return null;
+        const band = c.key === 'band' ? XL_BAND[s] : undefined;   // UAT-023: same colors as the dashboard badges
+        return band ? { value: s, type: String, fontWeight: 'bold' as const, ...band } : { value: s, type: String }; }
       return { value: toExcel(f, v), type: Number, format: f === 'count' && !Number.isInteger(v) ? '#,##0.0' : XL_FORMAT[f] };
     }));
     data.push([null], [txt(DISCLOSURE)]);

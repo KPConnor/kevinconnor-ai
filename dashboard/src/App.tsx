@@ -75,9 +75,26 @@ export default function App() {
   const valid = useMemo(() => Object.fromEntries(Object.entries(state.filters).filter(([k]) => !split.invalid.has(k))), [state.filters, split]);
   const setFilters = useCallback((f: Filters) => setState({ ...state, filters: f }), [state, setState]);
   const go = useCallback((v: ViewId) => setState({ ...state, view: v }), [state, setState]);
+  // UAT-030: chart drill-downs are undoable without the browser Back button. A view only sees the filters that apply to
+  // it, so a drill keeps every other filter (not applicable here or invalid) as it was. Each step records the filters
+  // before and after; Undo is offered only while the current filters are still the result of the last drill.
+  const [drills, setDrills] = useState<{ before: Filters; after: Filters; label: string }[]>([]);
+  const same = (a: Filters, b: Filters) => JSON.stringify(Object.entries(a).filter(([, v]) => v?.length).sort()) === JSON.stringify(Object.entries(b).filter(([, v]) => v?.length).sort());
+  const onDrill = useCallback((f: Filters) => {
+    const kept = Object.fromEntries(Object.entries(state.filters).filter(([k]) => !(k in split.applied)));
+    const after = { ...kept, ...f };
+    const changed = Object.keys(f).filter((k) => JSON.stringify(f[k]) !== JSON.stringify(split.applied[k]));
+    const label = changed.map((k) => `${FIELD_LABEL[k] ?? k}: ${filterText(k, f[k] ?? [], titles)}`).join(', ');
+    setDrills((d) => [...(d.length && same(d[d.length - 1].after, state.filters) ? d : []), { before: state.filters, after, label }]);
+    setState({ ...state, filters: after });
+  }, [state, setState, split, titles]);
+  const lastDrill = drills.length && same(drills[drills.length - 1].after, state.filters) ? drills[drills.length - 1] : null;
+  const undoDrill = useCallback(() => {
+    if (!lastDrill) return; setDrills((d) => d.slice(0, -1)); setState({ ...state, filters: lastDrill.before });
+  }, [lastDrill, state, setState]);
   const onSurveyState = useCallback((s: boolean) => { if (once.current.shouldShow(s)) setNotice(true); }, []);
 
-  const vp = { t: t!, sv: sv!, filters: split.applied, onFilters: setFilters, go, onSurveyState, report };
+  const vp = { t: t!, sv: sv!, filters: split.applied, onFilters: onDrill, go, onSurveyState, report };
   const scope = useMemo(() => {
     const on: string[] = [], na: string[] = [];
     for (const [k, v] of Object.entries(state.filters)) {
@@ -138,11 +155,13 @@ export default function App() {
           <p className="rounded-lg border border-tint-line bg-tint px-4 py-1.5 text-[13px] text-ink-2 print:hidden">
             <strong className="font-semibold text-ink">Synthetic data.</strong> KPC v9.3.2 · FY26 (1 Jul 2025 to 30 Jun 2026) · No real employees are represented.
           </p>
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-            <h1 className="flex items-center gap-3 text-[26px] font-bold leading-tight tracking-tight text-ink sm:text-[34px]">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 xl:flex-nowrap">
+            <h1 className="flex min-w-0 items-center gap-3 text-[26px] font-bold leading-tight tracking-tight text-ink sm:text-[34px]">
               <span className="text-teal-600 [&_svg]:h-9 [&_svg]:w-9 sm:[&_svg]:h-10 sm:[&_svg]:w-10">{VIEW_ICON[state.view]}</span>{VIEW_NAMES[state.view]}</h1>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-3">
               <OrgBreadcrumb filters={valid} onChange={setFilters} />
+              {lastDrill && <button type="button" data-testid="undo-drill" onClick={undoDrill} title={`Undo the last chart drill-down (${lastDrill.label})`}
+                className="rounded-md border border-navy-300 bg-surface px-3 py-1 text-[13px] font-semibold text-navy-800 hover:bg-tint print:hidden">↶ Undo drill-down<span className="sr-only">: {lastDrill.label}</span></button>}
               <div className="flex gap-2 print:hidden">
                 <button type="button" data-testid="export-xlsx" disabled={exporting} onClick={exportXlsx}
                   className="rounded-md border border-teal-600 bg-surface px-3 py-1 text-[13px] font-semibold text-teal-700 hover:bg-teal-50 disabled:opacity-60">{exporting ? 'Preparing…' : 'Export Excel'}</button>
@@ -164,7 +183,7 @@ export default function App() {
             </div>
           </section>
           <div className="print:hidden"><ActiveFilters filters={state.filters} applicable={VIEW_FIELDS[state.view]} invalid={split.invalid} onChange={setFilters} titles={titles} /></div>
-          {state.view === 'overview' && <Overview t={t} ds4={sv.DS4} filters={split.applied} onFilters={setFilters} go={go} onSurveyState={onSurveyState} report={report} />}
+          {state.view === 'overview' && <Overview t={t} ds4={sv.DS4} filters={split.applied} onFilters={onDrill} go={go} onSurveyState={onSurveyState} report={report} />}
           {state.view === 'turnover' && <Turnover {...vp} />}
           {state.view === 'experience' && <Experience {...vp} />}
           {state.view === 'workforce' && <Workforce {...vp} />}
@@ -174,17 +193,17 @@ export default function App() {
         <Dialog title="Print / Save as PDF" closeLabel="Cancel" onClose={() => setPrintHelp(false)}
           action={{ label: 'Open print dialog', onClick: () => { setPrintHelp(false); setTimeout(() => print(), 50); } }}>
           <p>The report prints this view with your current filters, in landscape.</p>
-          <p>For the cleanest PDF, in your browser's print dialog choose <b>Save as PDF</b>, turn <b>Headers and footers</b> off (otherwise the browser adds the file path and date) and turn <b>Background graphics</b> on (keeps the navy and teal colours). These are browser settings the dashboard cannot change.</p>
+          <p>For the cleanest PDF, in your browser's print dialog choose <b>Save as PDF</b>, turn <b>Headers and footers</b> off (otherwise the browser adds the file path and date) and turn <b>Background graphics</b> on (keeps the navy and teal colors). These are browser settings the dashboard cannot change.</p>
         </Dialog>)}
       {notice && <Dialog title={INSUFFICIENT_TITLE} onClose={() => setNotice(false)}>{INSUFFICIENT_MESSAGE.split('\n').map((l) => <p key={l}>{l}</p>)}</Dialog>}
       {about && (
         <Dialog title="Methodology" onClose={() => setAbout(false)} closeLabel="Close">
           <p>All workforce records in this application are synthetic and do not represent actual employees. Workforce analytics are intentionally available without minimum population thresholds to demonstrate unrestricted analytical exploration. In a production environment containing actual employee information, appropriate authorization, access controls and disclosure safeguards would be required.</p>
           <p>Survey results are shown only for groups of five or more respondents, which mirrors common enterprise HR practice. In this demonstration the threshold is a display rule only, not protection: the synthetic records are intended to be published as a downloadable resource. In a production system the threshold would be enforced server-side, with access controls and audit logging.</p>
-          <p><b>Turnover</b> = FY26 separations ÷ average headcount, where average headcount = (headcount on 1 Jul 2025 + headcount on 30 Jun 2026) ÷ 2. Voluntary, involuntary and regrettable rates use the same denominator. Separation filters narrow the leavers counted, never the headcount. Attributes that change over time use the last recorded value (owner decision OD-04).</p>
-          <p><b>Turnover classification</b>: {BAND_TEXT}, with designated problem areas by type of work, from KPC's turnover policy (specification Table 8, banding set Global_15pct_v1). The thresholds are author-set and illustrative, not industry benchmarks.</p>
+          <p><b>Turnover</b> = FY26 separations ÷ average headcount, where average headcount = (headcount on 1 Jul 2025 + headcount on 30 Jun 2026) ÷ 2. Voluntary, involuntary and regrettable rates use the same denominator. Separation filters narrow the leavers counted, never the headcount. Attributes that change over time use the last recorded value: at exit for leavers, and at 30 Jun 2026 for active employees (owner decision OD-04).</p>
+          <p><b>Turnover classification</b>: {BAND_TEXT}, with designated problem areas by type of work, from KPC's turnover policy (specification Table 8, banding set Global_15pct_v1). The thresholds apply to departments; the overall enterprise rate is not classified. They are author-set and illustrative, not industry benchmarks.</p>
           <p><b>Survey scales</b>: {SCALE_1_5} {SCALE_0_10}</p>
-          <p><b>Managers flagged for review</b>: {MANAGER_SCREEN} {MANAGER_CAVEAT}</p>
+          <p><b>Managers identified for review</b>: {MANAGER_SCREEN} {MANAGER_CAVEAT}</p>
           <p>Findings describe the synthetic data and are not causal conclusions. Full calculation rules, owner decisions and validation evidence are in the project specification (DASHBOARD_SPEC.md).</p>
         </Dialog>)}
     </div>);

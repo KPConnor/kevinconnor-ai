@@ -79,15 +79,15 @@ export function DataTable({ table, className = '' }: { table: ReportTable; class
     <div className={`overflow-x-auto ${className}`}>
       <table data-testid={`table-${table.id}`} className="w-full border-collapse text-[12px]">
         <caption className="sr-only">{table.title}</caption>
-        <thead><tr className="border-b border-line text-left text-ink-2">{table.columns.map((c) => <th key={c.key} scope="col" className={`py-1 pr-3 font-semibold ${c.fmt === 'text' ? '' : 'text-right'}`}>{c.label}</th>)}</tr></thead>
+        <thead><tr className="border-b border-line text-left text-ink-2">{table.columns.map((c) => <th key={c.key} scope="col" className={`py-1 pr-3 align-bottom font-semibold ${c.fmt === 'text' ? 'text-left' : 'text-right'}`}>{c.label}</th>)}</tr></thead>
         <tbody>
           {table.rows.map((r, i) => (
             <tr key={i} className="border-b border-line/60">
               {table.columns.map((c, j) => {
                 const cell = r[c.key] ?? null;
                 const text = displayText(c.fmt, cell);
-                return j === 0 ? <th key={c.key} scope="row" className="py-1 pr-3 text-left font-medium text-ink">{text}</th>
-                  : <td key={c.key} className={`tnum py-1 pr-3 ${c.fmt === 'text' ? '' : 'text-right'} ${cellValue(cell) === null && fmtOf(c.fmt, cell) !== 'text' ? 'italic text-ink-2' : 'text-ink'}`}>{text}</td>;
+                return j === 0 ? <th key={c.key} scope="row" className="py-1 pr-3 text-left align-top font-medium text-ink">{text}</th>
+                  : <td key={c.key} className={`tnum py-1 pr-3 align-top ${c.fmt === 'text' ? 'text-left' : 'text-right'} ${cellValue(cell) === null && fmtOf(c.fmt, cell) !== 'text' ? 'italic text-ink-2' : 'text-ink'}`}>{text}</td>;
               })}
             </tr>))}
         </tbody>

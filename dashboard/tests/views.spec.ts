@@ -30,7 +30,7 @@ test('turnover view: reason bar filters; months sum; tenure is shares not rates'
   await page.getByTestId('t-months').getByRole('button', { name: 'Show as table' }).click();
   const n = await page.getByTestId('t-months').getByTestId('table-months').first().locator('tbody td').allInnerTexts();
   expect(n.reduce((s, x) => s + Number(x.replace(/,/g, '')), 0)).toBe(6092);
-  await expect(page.getByTestId('t-tenure')).toContainText('Share of active employees');
+  await expect(page.getByTestId('t-tenure')).toContainText('Percentage of active employees');
 });
 
 test('experience view: survey KPIs, lowest-rated measure, termination filter not applicable', async ({ page }) => {

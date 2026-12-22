@@ -12,7 +12,7 @@ echarts.use([BarChart, GridComponent, TooltipComponent, MarkLineComponent, SVGRe
 export interface DeptRow { dept: string; bu: string; fn: FunctionKey; rate: number; sep: number; avg: number; }
 const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const BAND_BG: Record<Band, string> = { High: '--color-band-high', Medium: '--color-band-medium', Low: '--color-band-low-bg' };
-const BAND_FG: Record<Band, string> = { High: '#ffffff', Medium: '#ffffff', Low: 'var(--color-band-low)' };
+const BAND_FG: Record<Band, string> = { High: '#ffffff', Medium: 'var(--color-band-low)', Low: 'var(--color-band-low)' };
 export function BandBadge({ band }: { band: Band }) {
   return <span className="inline-block rounded px-1.5 py-px text-[11px] font-bold" style={{ background: `var(${BAND_BG[band]})`, color: BAND_FG[band] }}>{band}</span>;
 }
@@ -26,7 +26,7 @@ export function DeptChart({ rows, refRate, refLabel, selected, onPick }: {
     const ch = echarts.getInstanceByDom(el.current) ?? echarts.init(el.current, undefined, { renderer: 'svg' });
     const ink = css('--color-ink'), muted = css('--color-muted'), line = css('--color-line');
     const narrow = el.current.clientWidth < 520;
-    const band = (b: Band) => ({ backgroundColor: css(BAND_BG[b]), color: b === 'Low' ? css('--color-band-low') : '#ffffff', borderRadius: 3,
+    const band = (b: Band) => ({ backgroundColor: css(BAND_BG[b]), color: b === 'High' ? '#ffffff' : css('--color-band-low'), borderRadius: 3,
       padding: [3, 6, 2, 6], fontSize: 11, fontWeight: 'bold' as const });
     ch.setOption({
       animation: false, textStyle: { fontFamily: css('--font-sans') },
@@ -64,11 +64,11 @@ export function DeptChart({ rows, refRate, refLabel, selected, onPick }: {
       {asTable ? (
         <table className="tnum w-full text-left text-sm">
           <caption className="sr-only">{summary}</caption>
-          <thead className="text-xs text-muted"><tr><th className="py-1 font-medium">Department</th><th className="font-medium">Rate</th><th className="font-medium">Separations</th><th className="font-medium">Avg headcount</th><th className="font-medium">Classification</th></tr></thead>
+          <thead className="text-xs text-muted"><tr><th className="py-1 font-medium">Department</th><th className="pr-3 text-right font-medium">Turnover rate</th><th className="pr-3 text-right font-medium">Separations</th><th className="pr-3 text-right font-medium">Average headcount</th><th className="font-medium">Classification</th></tr></thead>
           <tbody>{rows.map((r) => { const b = bandOf(r.rate); return (
             <tr key={r.dept} className="border-t border-line">
-              <td className="py-1"><button type="button" onClick={() => onPick(r)} className="text-blue-600 hover:underline">{r.dept}</button></td>
-              <td>{fmtPct(r.rate)}</td><td>{fmtCount(r.sep)}</td><td>{fmtCount(r.avg)}</td><td><BandBadge band={b} />{problemArea(r.fn, b) ? <span className="ml-1.5 text-xs text-ink-2">⚑ designated problem area</span> : ''}</td>
+              <td className="py-1 pr-3 align-top"><button type="button" onClick={() => onPick(r)} className="text-left text-blue-600 hover:underline">{r.dept}</button></td>
+              <td className="pr-3 text-right">{fmtPct(r.rate)}</td><td className="pr-3 text-right">{fmtCount(r.sep)}</td><td className="pr-3 text-right">{fmtCount(r.avg)}</td><td><BandBadge band={b} />{problemArea(r.fn, b) ? <span className="ml-1.5 text-xs text-ink-2">⚑ designated problem area</span> : ''}</td>
             </tr>); })}</tbody>
         </table>
       ) : <div ref={el} role="img" aria-label={summary} data-testid="dept-chart" style={{ height: Math.max(170, rows.length * 32 + 40) }} />}

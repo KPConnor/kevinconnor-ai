@@ -66,9 +66,15 @@ export const MEASURE_LABEL: Record<string, string> = {
 };
 export const measureLabel = (m: string) => MEASURE_LABEL[m] ?? m.replace(/_/g, ' ');
 
-/** True when any of the results is suppressed (drives the once-per-load notice). */
+/** True when any of the results is suppressed. */
 export const anySuppressed = (rs: (MetricResult | string | number | null | undefined)[]) =>
   rs.some((r) => typeof r === 'object' && r !== null && r.state === 'suppressed');
+
+/** UAT-036: the once-per-load pop-up is reserved for when the selection has too few respondents for ANY of the view's
+ *  headline survey results: at least one is suppressed and none can be shown. Isolated suppression (one card, or cells in
+ *  a breakdown table) is shown inline only. */
+export const surveyNotice = (headline: MetricResult[]) =>
+  headline.some((r) => r.state === 'suppressed') && !headline.some((r) => r.state === 'valid' || r.state === 'zero');
 
 // ---- Report table builders shared by the four views (UAT remediation 2026-12-22) ----
 
@@ -77,7 +83,7 @@ export interface KpiItem { indicator: string; headline: Plain; hFmt: Fmt; unit: 
  *  column holds the card's secondary figure; detail repeats the card's sub-line in words. */
 export function kpiReport(id: string, title: string, description: string, items: KpiItem[]): ReportTable {
   return { id, title, description,
-    note: 'Headline = the figure shown large on the dashboard card. Supporting = the second figure on the card.',
+    note: 'Headline = the figure shown large on the dashboard card. Supporting = the smaller figure beneath it on the card.',
     columns: [{ key: 'group', label: 'Indicator', fmt: 'text', width: 40 }, { key: 'h', label: 'Headline (as on the dashboard)', fmt: 'ratio', width: 18 }, { key: 'hu', label: 'Headline unit', fmt: 'text', width: 26 },
       { key: 's', label: 'Supporting figure', fmt: 'ratio', width: 16 }, { key: 'su', label: 'Supporting unit', fmt: 'text', width: 30 }, { key: 'd', label: 'Detail', fmt: 'text', width: 70 }],
     rows: items.map((k) => ({ group: k.indicator, h: withFmt(k.hFmt, k.headline), hu: k.unit, s: k.support === undefined ? null : withFmt(k.sFmt ?? 'count', k.support), su: k.supportUnit ?? '', d: k.detail ?? '' })) };

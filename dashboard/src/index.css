@@ -25,10 +25,10 @@
   --color-tint: #e8f0fa;
   --color-tint-line: #cfdcee;
   --color-blue-600: #1f56b0;
-  --color-band-high: #b42318;
-  --color-band-medium: #a8480a;
-  --color-band-low-bg: #e3e8ef;
-  --color-band-low: #475467;
+  --color-band-high: #b42318;      /* High: red background, white text (6.6:1) */
+  --color-band-medium: #f2c230;    /* Medium: golden yellow background, navy text (UAT-023) */
+  --color-band-low-bg: #c9d5ea;    /* Low: light slate blue background, navy text */
+  --color-band-low: #10213f;       /* navy text on Medium and Low */
   --color-focus: #2b7de9;
   --radius-card: 0.625rem;
   --shadow-card: 0 1px 3px rgb(16 33 63 / 0.08), 0 1px 2px rgb(16 33 63 / 0.05);

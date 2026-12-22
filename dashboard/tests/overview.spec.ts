@@ -11,7 +11,7 @@ test('enterprise baseline, no external requests', async ({ page }) => {
   await ready(page);
   for (const [id, v] of [['WF-OBS', '55,073'], ['WF-BHC', '50,042'], ['WF-AHC', '49,511.5'], ['WF-HC', '48,981'], ['WF-SEP', '6,092']]) await expect(kpi(page, id)).toContainText(v);
   for (const [id, v] of [['KPI-LIT', '8,115'], ['KPI-TO', '12.3%'], ['KPI-REG', '59.1%'], ['KPI-MGR', '429'], ['KPI-ENG', '3.2'], ['KPI-PAY', '0.98']]) await expect(kpi(page, id)).toContainText(v);
-  await expect(kpi(page, 'KPI-LIT')).toContainText('25.9% of 31,377');
+  await expect(kpi(page, 'KPI-LIT')).toContainText('8,115 of 31,377 annual survey respondents');
   await expect(page.getByTestId('F-CONC')).toContainText('3,756 of 6,092');
   await expect(page.getByTestId('F-CONC')).toHaveAttribute('data-scope', 'enterprise');
   await expect(page.getByTestId('dept-chart')).toHaveAttribute('aria-label', /Escalations 25\.7%/);
@@ -124,10 +124,10 @@ test('methodology dialog', async ({ page }) => {
 
 test('restyle: manager heading, band badges, searchable job code, flagged-manager filter', async ({ page }) => {
   await ready(page);
-  await expect(kpi(page, 'KPI-MGR')).toContainText('Managers flagged for review');
+  await expect(kpi(page, 'KPI-MGR')).toContainText('Managers identified for review');
   await expect(kpi(page, 'KPI-MGR')).toContainText('High team turnover and low intent to stay');
   await expect(kpi(page, 'KPI-MGR')).not.toContainText('5-part');
-  await kpi(page, 'KPI-MGR').getByRole('button', { name: /^About Managers flagged/ }).click();
+  await kpi(page, 'KPI-MGR').getByRole('button', { name: /^About Managers identified/ }).click();
   await expect(page.getByTestId('infotip')).toContainText('not an assessment of the manager');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Show as table' }).click();
@@ -136,8 +136,8 @@ test('restyle: manager heading, band badges, searchable job code, flagged-manage
   await page.getByRole('button', { name: /^Job code:/ }).click();
   await page.getByRole('searchbox').fill('zzzz-no-such-title');
   await expect(page.getByRole('group', { name: 'Job code' })).toContainText('No matches');
-  await page.getByRole('button', { name: /^Flagged manager:/ }).click();
-  await page.getByRole('group', { name: 'Flagged manager' }).getByLabel('Yes', { exact: true }).check();
+  await page.getByRole('button', { name: /^Manager identified for review:/ }).click();
+  await page.getByRole('group', { name: 'Manager identified for review' }).getByLabel('Yes', { exact: true }).check();
   await expect(page).toHaveURL(/Is_Flagged_Manager=Yes/);
   await expect(kpi(page, 'KPI-MGR')).toContainText('429');
   await expect(page.getByTestId('WF-HC')).toContainText('429');

@@ -26,9 +26,9 @@ export interface SurveyDef {
 export const SURVEYS: Record<SurveyId, SurveyDef> = {
   DS4: { id: 'DS4', name: 'Annual engagement survey (FY26)', population: 'Active employees who responded to the annual survey (DS4). All 31,377 are FY-end actives.',
     inapplicable: TERMINATION_FIELDS, intentMeasure: 'Intent_to_Stay_12mo', scale: () => [1, 5] },
-  DS5: { id: 'DS5', name: 'New-hire survey', population: 'New hires who responded (DS5): 4,042 still active, 1,010 later left. Termination filters select the later leavers.',
+  DS5: { id: 'DS5', name: 'New hire survey', population: 'New hires who responded (DS5): 4,042 still active, 1,010 later left. Termination filters select the later leavers.',
     inapplicable: [], intentMeasure: 'First_Year_Intent_to_Stay', scale: () => [1, 5] },
-  DS6: { id: 'DS6', name: 'Exit survey', population: 'Voluntary leavers who responded (DS6). Attributes are as at exit (OD-04).',
+  DS6: { id: 'DS6', name: 'Exit survey', population: 'Voluntary leavers who responded (DS6). Attributes are as recorded at exit.',
     inapplicable: [], scale: (m) => (m === 'Likelihood_to_Recommend_Company' ? [0, 10] : [1, 5]) },
 };
 
