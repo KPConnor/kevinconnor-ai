@@ -1,6 +1,6 @@
 # KPC Workforce Intelligence Dashboard: Specification
 
-Single authoritative spec. Owner: Kevin (final authority). Status (2026-12-22): **independent analytical acceptance granted; analytical development frozen; UAT remediation pass delivered (2b785a3); final owner acceptance pending.** See the acceptance record at the end of Part 1. Parts 4 and 5 drafted by Claude on 2026-12-18 and updated for OD-09 on 2026-12-21. Other parts are pending from ChatGPT or Kevin as marked.
+Single authoritative spec. Owner: Kevin (final authority). Status (2026-12-22): **independent analytical acceptance granted; analytical development frozen; UAT remediation round 1 delivered (2b785a3); round 2 (UAT-017 to 038) delivered (4edfd07); independent statistical verification (ChatGPT) and final owner acceptance pending.** See the acceptance record at the end of Part 1. Parts 4 and 5 drafted by Claude on 2026-12-18 and updated for OD-09 on 2026-12-21. Other parts are pending from ChatGPT or Kevin as marked.
 
 Frozen source: **KPC v9.3.2** (`capstone/v9_3_2_final/`, hashes in `v9_3_2_audit/MANIFEST_SHA256_v9_3_2_RELEASE.txt`), from 2026-12-21. v9.3.2 differs from v9.3.1 only in the title text of three job codes (200003 Senior Call Center Representative, 200031 Senior Escalations Specialist, 200038 Senior Support Specialist); every other value, the 429 flagged managers and all analytical results are unchanged. v9.3.1 remains an immutable release. This spec references the frozen File_Specifications_v9_3_2.xlsx and does not restate it.
 
@@ -47,6 +47,9 @@ Owner decisions already fixed (2026-12-18):
 | Independent analytical validation, 210 cases (91 + 119) | **Accepted and closed** (ChatGPT review, Kevin GO): 210/210 PASS | 2026-12-22 | `evidence/independent_results.json`; initial 209/210 run and original case file in `evidence/independent_views_2_4_initial/`; final in `evidence/independent_views_2_4_final/` |
 | Analytical development | **Frozen** (no new features, dataset revisions or test cycles unless owner UAT finds a material defect) | 2026-12-22 | Kevin |
 | Owner UAT remediation pass (presentation, wording, info boxes, Excel, print; no analytical change) | Delivered for Kevin's review: 210/210, Vitest 918, Playwright 40 | 2026-12-22 | `docs/checkpoints/CLAUDE_UAT_REMEDIATION_CHECKPOINT_2026-12-22.md`, code `2b785a3`; feedback deck preserved in project files `dashboard/review/uat_2026-12-22/` |
+| UAT round 2 remediation, UAT-017 to UAT-038 (functional fixes A1 to A3, wording B and C, interaction D; no calculation, dataset or threshold change) | Delivered for Kevin's review: 210/210, Vitest 918, Playwright 52 (12 new) | 2026-12-22 | `docs/checkpoints/CLAUDE_UAT_ROUND2_CHECKPOINT_2026-12-22.md`, code `4edfd07`; statistical inventory and verification package in project files `dashboard/review/statistics_2026-12-22/` (ChatGPT verification pending, release gate) |
+| Owner-approved survey scale convention (UAT-021) | 1 Very unfavorable, 2 Unfavorable, 3 Neutral, 4 Favorable, 5 Very favorable. Interpretive convention for the synthetic survey, not the original response anchors; 0 to 10 recommendation scale unchanged | 2026-12-22 | Kevin, consolidated UAT instruction |
+| Manager terminology (UAT-035) | User-facing "Managers identified for review"; internal field names unchanged | 2026-12-22 | Kevin, consolidated UAT instruction |
 | Final owner acceptance (UAT) | **Pending** | — | `docs/checkpoints/CLAUDE_OWNER_UAT_CHECKLIST_2026-12-22.md` |
 | Publication / portfolio integration | Not started; not authorized | — | — |
 
