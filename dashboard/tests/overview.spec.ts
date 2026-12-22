@@ -72,9 +72,9 @@ test('department drill-down by clicking a bar', async ({ page }) => {
 test('drill-through keeps filters; info tip never navigates', async ({ page }) => {
   await ready(page, '#/overview?BU_Name=Sales');
   await kpi(page, 'KPI-TO').getByRole('button', { name: 'About Turnover rate (FY26)' }).click();
-  await expect(kpi(page, 'KPI-TO').getByRole('note')).toContainText('average headcount');
+  await expect(page.getByTestId('infotip')).toContainText('average headcount');
   await expect(page).toHaveURL(/#\/overview\?BU_Name=Sales$/);
-  await page.keyboard.press('Escape'); await expect(kpi(page, 'KPI-TO').getByRole('note')).toHaveCount(0);
+  await page.keyboard.press('Escape'); await expect(page.getByTestId('infotip')).toHaveCount(0);
   await kpi(page, 'KPI-TO').getByRole('button', { name: /Open Turnover rate/ }).click();
   await expect(page).toHaveURL(/#\/turnover\?BU_Name=Sales$/);
   await expect(kpi(page, 'KPI-T-TO')).toBeVisible();
@@ -125,9 +125,10 @@ test('methodology dialog', async ({ page }) => {
 test('restyle: manager heading, band badges, searchable job code, flagged-manager filter', async ({ page }) => {
   await ready(page);
   await expect(kpi(page, 'KPI-MGR')).toContainText('Managers flagged for review');
-  await expect(kpi(page, 'KPI-MGR')).toContainText('5-part screen');
+  await expect(kpi(page, 'KPI-MGR')).toContainText('High team turnover and low intent to stay');
+  await expect(kpi(page, 'KPI-MGR')).not.toContainText('5-part');
   await kpi(page, 'KPI-MGR').getByRole('button', { name: /^About Managers flagged/ }).click();
-  await expect(kpi(page, 'KPI-MGR').getByRole('note')).toContainText('does not measure');
+  await expect(page.getByTestId('infotip')).toContainText('not an assessment of the manager');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Show as table' }).click();
   await expect(page.getByRole('row', { name: /Escalations/ })).toContainText('High');
@@ -159,4 +160,35 @@ test('mobile: compact view menu', async ({ page }) => {
   await page.getByRole('button', { name: /View: Executive Overview/ }).click();
   await page.getByRole('navigation', { name: 'Views menu' }).getByRole('link', { name: 'Turnover & Retention' }).click();
   await expect(kpi(page, 'KPI-T-TO')).toBeVisible();
+});
+
+// UAT 12-22: info boxes stay inside the window at every width and zoom, near both edges
+// browser zoom = a smaller CSS viewport: 1280x800 at 150% is 853x533, at 200% is 640x400
+for (const [w, h, zoom] of [[1672, 941, 1], [1280, 800, 1], [1280, 800, 1.5], [1280, 800, 2], [390, 844, 1]] as const) {
+  test(`info box stays in the viewport (${w}x${h}, zoom ${zoom})`, async ({ page }) => {
+    const vw = Math.floor(w / zoom), vh = Math.floor(h / zoom);
+    await page.setViewportSize({ width: vw, height: vh });
+    await ready(page);
+    for (const id of ['KPI-PAY', 'KPI-LIT', 'KPI-MGR']) {
+      const btn = kpi(page, id).getByRole('button', { name: /^About / });
+      await btn.scrollIntoViewIfNeeded(); await btn.click();
+      const tip = page.getByTestId('infotip'); await expect(tip).toBeVisible();
+      const b = (await tip.boundingBox())!;
+      expect(b.x).toBeGreaterThanOrEqual(0); expect(b.y).toBeGreaterThanOrEqual(0);
+      expect(b.x + b.width).toBeLessThanOrEqual(vw + 0.5); expect(b.y + b.height).toBeLessThanOrEqual(vh + 0.5);
+      // long content scrolls inside the box rather than being clipped
+      expect(await tip.evaluate((e) => e.scrollHeight <= e.clientHeight + 1 || getComputedStyle(e).overflowY === 'auto')).toBe(true);
+      await page.keyboard.press('Escape'); await expect(tip).toHaveCount(0);
+      await expect(btn).toBeFocused();
+    }
+  });
+}
+
+test('print button opens guidance before the print dialog', async ({ page }) => {
+  await ready(page);
+  await page.evaluate(() => { (window as unknown as { __printed: number }).__printed = 0; window.print = () => { (window as unknown as { __printed: number }).__printed++; }; });
+  await page.getByTestId('print').click();
+  await expect(page.getByRole('dialog')).toContainText('Headers and footers');
+  await page.getByRole('button', { name: 'Open print dialog' }).click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __printed: number }).__printed)).toBe(1);
 });

@@ -98,3 +98,16 @@ for (const view of ['overview', 'turnover', 'experience', 'workforce']) {
     await page.pdf({ path: `${OUT}/${view}.pdf`, landscape: true, format: 'Letter', printBackground: true, preferCSSPageSize: true });
   });
 }
+
+// UAT 12-22: KPI labels follow the performance-rating and rehire-eligibility filters
+test('KPI labels follow rating and rehire filters', async ({ page }) => {
+  await page.goto('/#/workforce?Last_Performance_Rating=3');
+  await expect(page.getByTestId('KPI-W-HI')).toContainText('Rated 3');
+  await page.goto('/#/workforce?Last_Performance_Rating=4&Last_Performance_Rating=5'); await page.reload();
+  await expect(page.getByTestId('KPI-W-HI')).toContainText('Rated 4 or 5');
+  await page.goto('/#/turnover?Eligible_for_Rehire=Y'); await page.reload();
+  await expect(page.getByTestId('KPI-T-REHIRE')).toContainText('Leavers eligible for rehire');
+  await page.goto('/#/turnover?Eligible_for_Rehire=N'); await page.reload();
+  await expect(page.getByTestId('KPI-T-REHIRE')).toContainText('Leavers not eligible for rehire');
+});
+

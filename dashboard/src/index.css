@@ -49,14 +49,28 @@
     radial-gradient(90% 40% at 100% 100%, rgb(92 194 185 / 0.14), transparent 70%);
 }
 
-/* Print / Save as PDF (frozen reporting scope): landscape A4/Letter, no app chrome, cards kept whole, colours kept. */
+/* Print / Save as PDF: a landscape executive report of the current view. App chrome, controls and popovers are hidden;
+   the multi-column layout, charts and brand colours are kept; cards and panels are not split across pages. */
 @media print {
-  @page { size: landscape; margin: 10mm; }
+  @page { size: landscape; margin: 9mm 9mm 12mm;
+    @bottom-left { content: "KPC Workforce Intelligence · Synthetic data · KPC v9.3.2"; font: 8pt system-ui, sans-serif; color: #5b6676; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt system-ui, sans-serif; color: #5b6676; } }
   html, body { background: #fff !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  main { max-width: none !important; }
+  main { max-width: none !important; padding: 0 !important; }
   section, li, tr, [data-testid^="KPI"] { break-inside: avoid; }
   .shadow-card { box-shadow: none !important; }
-  h1 { font-size: 22px !important; }
-  [role="note"], [role="dialog"] { display: none !important; }
+  h1 { font-size: 20px !important; }
+  h1 svg { width: 24px !important; height: 24px !important; }
+  [data-testid^="KPI"] p.tnum.text-\[34px\] { font-size: 24px !important; }
+  [role="note"], [role="dialog"], select, button[aria-pressed] { display: none !important; }
+  [data-testid="dept-chart"] svg { position: static !important; width: 100% !important; height: auto !important; }
+  [data-testid="dept-chart"] { height: auto !important; }
+  [data-testid="dept-chart"] > div { width: 100% !important; height: auto !important; }
+  [data-print="hide"] { display: none !important; }
+  /* compact bar lists so a full row of panels fits a landscape page */
+  [data-testid^="bars-"] ul > li + li { margin-top: 1px !important; }
+  [data-testid^="bars-"] span.text-\[13px\] { font-size: 11px !important; line-height: 1.25; }
+  [data-testid^="bars-"] .h-3\.5 { height: 10px !important; }
+  section[aria-label] h2 { font-size: 15px !important; }
 }

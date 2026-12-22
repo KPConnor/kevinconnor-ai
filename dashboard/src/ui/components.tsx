@@ -1,28 +1,52 @@
 // Reusable dashboard components. Every figure they show is passed in from the engine; none are typed here.
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import type { MetricResult } from '../engine/metrics';
 import { STATE_LABEL, shown } from './format';
 import { IconInfo, IconChevronRight } from './icons';
 
-/** Explanation popover. Never navigates (the chevron does). */
-export function InfoTip({ label, children, align = 'left' }: { label: string; children: ReactNode; align?: 'left' | 'right' }) {
-  const [open, setOpen] = useState(false); const id = useId(); const ref = useRef<HTMLSpanElement>(null);
+/** Explanation popover. Never navigates (the chevron does). Rendered in a portal with fixed positioning and clamped to
+ *  the viewport: it opens below the button, flips above when there is more room there, shifts left/right to stay on
+ *  screen, and scrolls internally when the text is longer than the space available. Repositions on scroll and resize.
+ *  Escape or a click outside closes it. */
+export function InfoTip({ label, children }: { label: string; children: ReactNode; align?: 'left' | 'right' }) {
+  const [open, setOpen] = useState(false); const id = useId();
+  const btn = useRef<HTMLButtonElement>(null); const pop = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<{ left: number; top: number; maxH: number; width: number } | null>(null);
+  const place = useCallback(() => {
+    const b = btn.current?.getBoundingClientRect(); if (!b) return;
+    const M = 8, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const width = Math.min(320, vw - 2 * M);
+    const left = Math.max(M, Math.min(b.left, vw - width - M));
+    const h = pop.current?.scrollHeight ?? 0;
+    const below = vh - b.bottom - M - 6, above = b.top - M - 6;
+    const up = h > below && above > below;
+    const maxH = Math.max(80, up ? above : below);
+    const top = up ? Math.max(M, b.top - 6 - Math.min(h, maxH)) : b.bottom + 6;
+    setPos({ left, top, maxH, width });
+  }, []);
+  useLayoutEffect(() => { if (open) place(); else setPos(null); }, [open, place]);
   useEffect(() => {
     if (!open) return;
     const close = (e: MouseEvent | KeyboardEvent) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !ref.current?.contains(e.target as Node)) setOpen(false);
+      if (e instanceof KeyboardEvent) { if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); } return; }
+      const n = e.target as Node; if (!btn.current?.contains(n) && !pop.current?.contains(n)) setOpen(false);
     };
     document.addEventListener('mousedown', close); document.addEventListener('keydown', close);
-    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', close); };
-  }, [open]);
+    window.addEventListener('resize', place); window.addEventListener('scroll', place, true);
+    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', close);
+      window.removeEventListener('resize', place); window.removeEventListener('scroll', place, true); };
+  }, [open, place]);
   return (
-    <span ref={ref} className="relative inline-flex">
-      <button type="button" aria-label={`About ${label}`} aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-muted hover:text-ink"><IconInfo /></button>
-      {open && (
-        <span id={id} role="note" className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} top-6 z-30 w-72 rounded-card border border-line bg-surface p-3 text-left text-xs font-normal leading-relaxed text-ink-2 shadow-lg`}>
+    <span className="relative inline-flex">
+      <button ref={btn} type="button" aria-label={`About ${label}`} aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen((o) => !o)}
+        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-muted hover:text-ink print:hidden"><IconInfo /></button>
+      {open && createPortal(
+        <div ref={pop} id={id} role="note" data-testid="infotip" aria-label={label}
+          style={{ position: 'fixed', left: pos?.left ?? -9999, top: pos?.top ?? 0, width: pos?.width ?? 320, maxHeight: pos?.maxH }}
+          className="z-[60] overflow-y-auto rounded-card border border-line bg-surface p-3 text-left text-xs font-normal leading-relaxed text-ink-2 shadow-lg print:hidden">
           {children}
-        </span>)}
+        </div>, document.body)}
     </span>);
 }
 
@@ -30,7 +54,7 @@ export function InfoTip({ label, children, align = 'left' }: { label: string; ch
 export function DrillLink({ to, label, onGo }: { to: string; label: string; onGo: () => void }) {
   return (
     <button type="button" onClick={onGo} aria-label={`Open ${label} in ${to}`}
-      className="inline-flex items-center gap-1 text-[13px] font-semibold text-blue-600 hover:underline">
+      className="inline-flex items-center gap-1 text-[13px] font-semibold text-blue-600 hover:underline print:hidden">
       {to}<IconChevronRight />
     </button>);
 }
@@ -64,7 +88,7 @@ export function KpiCard({ id, title, result, value, sub, info, drill, note, icon
         </div>
         {shown(result) && sub && <p className="tnum text-[13px] leading-snug text-ink-2">{sub}</p>}
         {note && <p className="mt-0.5 text-[12px] leading-snug text-muted italic">{note}</p>}
-        {drill && <div className="mt-auto pt-1"><DrillLink to={drill.to} label={title} onGo={drill.onGo} /></div>}
+        {drill && <div className="mt-auto pt-1 print:hidden"><DrillLink to={drill.to} label={title} onGo={drill.onGo} /></div>}
       </div>
     </section>);
 }
@@ -92,7 +116,7 @@ export function ScopeBadge({ scope, filtered }: { scope: 'selection' | 'enterpri
 }
 
 /** Modal dialog: focus moves to the close button, Escape closes. */
-export function Dialog({ title, children, onClose, closeLabel = 'OK' }: { title: string; children: ReactNode; onClose: () => void; closeLabel?: string }) {
+export function Dialog({ title, children, onClose, closeLabel = 'OK', action }: { title: string; children: ReactNode; onClose: () => void; closeLabel?: string; action?: { label: string; onClick: () => void } }) {
   const id = useId(); const btn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     btn.current?.focus();
@@ -104,8 +128,9 @@ export function Dialog({ title, children, onClose, closeLabel = 'OK' }: { title:
       <div role="dialog" aria-modal="true" aria-labelledby={id} className="max-h-[85vh] w-full max-w-lg overflow-auto rounded-card bg-surface p-5 shadow-xl">
         <h2 id={id} className="mb-3 text-base font-semibold text-ink">{title}</h2>
         <div className="space-y-2 text-sm leading-relaxed text-ink-2">{children}</div>
-        <div className="mt-4 text-right">
-          <button ref={btn} type="button" onClick={onClose} className="rounded bg-navy-800 px-4 py-1.5 text-sm font-medium text-white hover:bg-navy-700">{closeLabel}</button>
+        <div className="mt-4 flex justify-end gap-2">
+          {action && <button type="button" onClick={action.onClick} className="rounded bg-teal-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-teal-700">{action.label}</button>}
+          <button ref={btn} type="button" onClick={onClose} className={action ? 'rounded border border-line px-4 py-1.5 text-sm font-medium text-ink hover:bg-tint' : 'rounded bg-navy-800 px-4 py-1.5 text-sm font-medium text-white hover:bg-navy-700'}>{closeLabel}</button>
         </div>
       </div>
     </div>);

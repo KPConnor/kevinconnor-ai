@@ -4,13 +4,14 @@ import type { Table } from '../engine/data';
 import type { Filters } from '../engine/filters';
 import { evaluate, evaluateBy, groupValues, type MetricResult } from '../engine/metrics';
 import { evaluateSurvey, type SurveyId, type SurveyMetric, type SurveyTable } from '../engine/survey';
-import { functionOf } from '../engine/policy';
-import type { ReportTable } from '../report/report';
+import { functionOf, bandOf, problemArea } from '../engine/policy';
+import { withFmt, type ReportTable, type Plain, type Fmt } from '../report/report';
+import { BAND_EXPLAIN, PROBLEM_AREA_EXPLAIN } from '../ui/copy';
 import type { DeptRow } from '../ui/DeptChart';
 import type { ViewId } from '../state/url';
 import { valueLabel, optionsFor } from '../ui/filters';
 
-export interface ReportData { tables: ReportTable[]; definitions: [string, string][] }
+export interface ReportData { tables: ReportTable[]; definitions: [string, string][]; population?: string }
 export interface ViewProps {
   t: Table; sv: Record<SurveyId, SurveyTable>; filters: Filters; onFilters: (f: Filters) => void; go: (v: ViewId) => void;
   onSurveyState: (anySuppressed: boolean) => void; report: MutableRefObject<ReportData | null>;
@@ -68,3 +69,28 @@ export const measureLabel = (m: string) => MEASURE_LABEL[m] ?? m.replace(/_/g, '
 /** True when any of the results is suppressed (drives the once-per-load notice). */
 export const anySuppressed = (rs: (MetricResult | string | number | null | undefined)[]) =>
   rs.some((r) => typeof r === 'object' && r !== null && r.state === 'suppressed');
+
+// ---- Report table builders shared by the four views (UAT remediation 2026-12-22) ----
+
+export interface KpiItem { indicator: string; headline: Plain; hFmt: Fmt; unit: string; support?: Plain; sFmt?: Fmt; supportUnit?: string; detail?: string }
+/** KPI sheet in dashboard card order: the headline column holds the figure shown large on the card; the supporting
+ *  column holds the card's secondary figure; detail repeats the card's sub-line in words. */
+export function kpiReport(id: string, title: string, description: string, items: KpiItem[]): ReportTable {
+  return { id, title, description,
+    note: 'Headline = the figure shown large on the dashboard card. Supporting = the second figure on the card.',
+    columns: [{ key: 'group', label: 'Indicator', fmt: 'text', width: 40 }, { key: 'h', label: 'Headline (as on the dashboard)', fmt: 'ratio', width: 18 }, { key: 'hu', label: 'Headline unit', fmt: 'text', width: 26 },
+      { key: 's', label: 'Supporting figure', fmt: 'ratio', width: 16 }, { key: 'su', label: 'Supporting unit', fmt: 'text', width: 30 }, { key: 'd', label: 'Detail', fmt: 'text', width: 70 }],
+    rows: items.map((k) => ({ group: k.indicator, h: withFmt(k.hFmt, k.headline), hu: k.unit, s: k.support === undefined ? null : withFmt(k.sFmt ?? 'count', k.support), su: k.supportUnit ?? '', d: k.detail ?? '' })) };
+}
+
+/** Department turnover sheet with the dashboard's interpretive context: rank, classification, designated problem area,
+ *  whether the department is in the dashboard's highest-turnover list, and the benchmark row. */
+export function deptReport(rows: DeptRow[], ref: MetricResult, refLabel: string, topN: number, description: string): ReportTable {
+  return { id: 'dept', title: 'Turnover by department', description,
+    note: `Ranked by turnover rate, highest first. ${BAND_EXPLAIN} ${PROBLEM_AREA_EXPLAIN} The last row is the ${refLabel.toLowerCase()} turnover rate across all departments, shown on the dashboard as the dashed reference line.`,
+    columns: [{ key: 'rank', label: 'Rank', fmt: 'count', width: 7 }, { key: 'group', label: 'Department', fmt: 'text', width: 30 }, { key: 'bu', label: 'Business unit', fmt: 'text', width: 22 },
+      { key: 'to', label: 'Turnover rate', fmt: 'pct' }, { key: 'band', label: 'Turnover classification', fmt: 'text', width: 14 }, { key: 'pa', label: 'Designated problem area', fmt: 'text', width: 14 },
+      { key: 'top', label: `In dashboard top ${topN}`, fmt: 'text', width: 14 }, { key: 'sep', label: 'Separations', fmt: 'count' }, { key: 'ahc', label: 'Average headcount', fmt: 'count' }],
+    rows: [...rows.map((d, i) => { const b = bandOf(d.rate); return { rank: i + 1, group: d.dept, bu: d.bu, to: d.rate, band: b, pa: problemArea(d.fn, b) ? 'Yes' : 'No', top: i < topN ? 'Yes' : 'No', sep: d.sep, ahc: d.avg }; }),
+      { rank: null, group: `${refLabel} turnover (benchmark, all departments)`, bu: '', to: ref, band: '', pa: '', top: '', sep: ref.state === 'valid' || ref.state === 'zero' ? ref.numerator ?? null : null, ahc: ref.state === 'valid' || ref.state === 'zero' ? ref.denominator ?? null : null }] };
+}

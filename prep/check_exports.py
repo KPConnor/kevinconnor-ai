@@ -10,6 +10,26 @@ for f in sorted(glob.glob(os.path.join(sys.argv[1], '*.xlsx'))):
     about = {row[0].value: row[1].value for row in wb['About'].iter_rows() if len(row) > 1 and row[0].value}
     for k in ('Dataset', 'Reporting period', 'Filters applied', 'Disclosure'): assert about.get(k), (f, k)
     assert 'Synthetic data' in about['Disclosure']
+    for k in ('Build', 'Population', 'What this workbook is'): assert about.get(k), (f, k)
+    # UAT 12-22: every Contents entry has a description; no internal codes in descriptions
+    rows = [[c.value for c in row] for row in wb['About'].iter_rows()]
+    ci = next(i for i, x in enumerate(rows) if x[0] == 'Sheet' and x[1] == 'Contents')
+    contents = []
+    for x in rows[ci + 1:]:
+        if not x[0]: break
+        contents.append(x)
+    assert [x[0] for x in contents] == wb.sheetnames[1:], (f, 'contents list')
+    for x in contents:
+        assert x[1] and str(x[1]).strip(), (f, 'blank contents description', x[0])
+    texts = [str(c.value) for ws in wb.worksheets for row in ws.iter_rows() for c in row if isinstance(c.value, str)]
+    assert not any(code in t for t in texts for code in ('OD-04', 'D-T1', 'D-T2', 'Global_15pct')), (f, 'internal code in workbook')
+    r['contents'] = len(contents)
+    dept = [ws for ws in wb.worksheets if ws.title.startswith('Turnover by department')]
+    if dept:
+        cells = [str(c.value) for row in dept[0].iter_rows() for c in row if c.value is not None]
+        for col in ('Rank', 'Turnover classification', 'Designated problem area', 'benchmark'):
+            assert any(col in v for v in cells), (f, 'dept column', col)
+        r['dept_rows'] = sum(1 for row in dept[0].iter_rows() if isinstance(row[0].value, int))
     for ws in wb.worksheets[1:]:
         assert len(ws.title) <= 31
         assert any('Synthetic data' in str(c.value) for row in ws.iter_rows() for c in row if c.value), (f, ws.title, 'disclosure')

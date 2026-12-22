@@ -14,6 +14,7 @@ import { Experience } from './views/Experience';
 import { Workforce } from './views/Workforce';
 import type { ReportData } from './views/common';
 import { downloadWorkbook, DATASET, PERIOD, DISCLOSURE } from './report/report';
+import { BAND_TEXT, SCALE_1_5, SCALE_0_10, MANAGER_SCREEN, MANAGER_CAVEAT } from './ui/copy';
 
 // __KPC_DATA: data inlined by prep/make_standalone.py for the single-file desktop copy (no fetch from file://).
 declare global { interface Window { __perf: { loadMs?: number; filterMs: number[] }; __KPC_DATA?: Record<string, any> } }
@@ -42,6 +43,8 @@ export default function App() {
   const [exporting, setExporting] = useState(false);
   const [exportErr, setExportErr] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [build, setBuild] = useState<string>('');
+  const [printHelp, setPrintHelp] = useState(false);
   const [state, setState] = useHashState();
   const [sidebar, setSidebar] = useState(() => matchMedia('(min-width: 1024px)').matches);
   const [about, setAbout] = useState(false);
@@ -52,7 +55,7 @@ export default function App() {
   useEffect(() => {
     const t0 = performance.now();
     Promise.all(['hr', 'survey_rows_ds4', 'survey_rows_ds5', 'survey_rows_ds6'].map((n) => window.__KPC_DATA?.[n] ? Promise.resolve(window.__KPC_DATA[n]) : fetch(`data/${n}.json`).then((r) => { if (!r.ok) throw new Error(`${n}: HTTP ${r.status}`); return r.json(); })))
-      .then(([hr, s4, s5, s6]) => { const ht = parseTable(hr); setSv({ DS4: parseSurvey(s4 as RawSurvey, ht, hr.build), DS5: parseSurvey(s5 as RawSurvey, ht, hr.build), DS6: parseSurvey(s6 as RawSurvey, ht, hr.build) }); setT(ht); window.__perf.loadMs = performance.now() - t0; })
+      .then(([hr, s4, s5, s6]) => { const ht = parseTable(hr); setBuild(String(hr.build ?? '')); setSv({ DS4: parseSurvey(s4 as RawSurvey, ht, hr.build), DS5: parseSurvey(s5 as RawSurvey, ht, hr.build), DS6: parseSurvey(s6 as RawSurvey, ht, hr.build) }); setT(ht); window.__perf.loadMs = performance.now() - t0; })
       .catch((e) => setErr(String(e)));
   }, []);
 
@@ -85,9 +88,9 @@ export default function App() {
   }, [state, split, titles]);
   const exportXlsx = useCallback(async () => {
     if (!report.current) return; setExporting(true); setExportErr(null);
-    try { await downloadWorkbook({ ...scope, generated: new Date().toLocaleString('en-US') }, report.current.tables, report.current.definitions); }
+    try { await downloadWorkbook({ ...scope, build, population: report.current.population, generated: new Date().toLocaleString('en-US') }, report.current.tables, report.current.definitions); }
     catch (e) { setExportErr(`Excel export failed: ${e}`); } finally { setExporting(false); }
-  }, [scope]);
+  }, [scope, build]);
 
   if (err) return <p role="alert" className="p-6 text-sm">Couldn't load the data: {err}</p>;
   if (!t || !sv) return <p className="p-6 text-sm text-muted" aria-live="polite">Loading synthetic workforce data…</p>;
@@ -143,17 +146,22 @@ export default function App() {
               <div className="flex gap-2 print:hidden">
                 <button type="button" data-testid="export-xlsx" disabled={exporting} onClick={exportXlsx}
                   className="rounded-md border border-teal-600 bg-surface px-3 py-1 text-[13px] font-semibold text-teal-700 hover:bg-teal-50 disabled:opacity-60">{exporting ? 'Preparing…' : 'Export Excel'}</button>
-                <button type="button" data-testid="print" onClick={() => print()}
+                <button type="button" data-testid="print" onClick={() => setPrintHelp(true)}
                   className="rounded-md border border-teal-600 bg-surface px-3 py-1 text-[13px] font-semibold text-teal-700 hover:bg-teal-50">Print / PDF</button>
               </div>
               {exportErr && <p role="alert" className="w-full text-right text-[12px] text-band-high">{exportErr}</p>}
             </div>
           </div>
-          <section aria-label="Report scope" data-testid="print-scope" className="hidden text-[11px] leading-snug text-ink-2 print:block">
-            <p className="text-[13px] font-bold text-ink">KPC Workforce Intelligence · <span className="text-teal-700">Human-Led. AI-Enabled.</span></p>
-            <p><b>Dataset:</b> {DATASET} · <b>Period:</b> {PERIOD} · <b>Generated:</b> {new Date().toLocaleString('en-US')}</p>
-            <p><b>Filters applied:</b> {scope.filters.length ? scope.filters.join('; ') : 'None (whole enterprise)'}{scope.notApplicable.length ? <> · <b>Not applicable on this view:</b> {scope.notApplicable.join('; ')}</> : null}</p>
-            <p>{DISCLOSURE}</p>
+          <section aria-label="Report scope" data-testid="print-scope" className="hidden break-inside-avoid overflow-hidden rounded-card border border-navy-800 print:block">
+            <div className="flex items-baseline justify-between gap-4 bg-navy-900 px-4 py-2 text-white">
+              <p className="text-[16px] font-bold">KPC Workforce Intelligence <span className="font-semibold text-teal-300">· Human-Led. AI-Enabled.</span></p>
+              <p className="text-[11px] text-navy-200">{VIEW_NAMES[state.view]} report · Generated {new Date().toLocaleString('en-US')}</p>
+            </div>
+            <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 bg-tint px-4 py-1.5 text-[10.5px] leading-snug text-ink-2">
+              <b className="text-ink">Filters</b><span>{scope.filters.length ? scope.filters.join('; ') : 'None (whole enterprise)'}{scope.notApplicable.length ? <> · <i>Not applicable on this view, not applied:</i> {scope.notApplicable.join('; ')}</> : null}</span>
+              <b className="text-ink">Period · dataset</b><span>{PERIOD} · {DATASET}{build ? ` · build ${build}` : ''}</span>
+              <b className="text-ink">Disclosure</b><span>{DISCLOSURE}</span>
+            </div>
           </section>
           <div className="print:hidden"><ActiveFilters filters={state.filters} applicable={VIEW_FIELDS[state.view]} invalid={split.invalid} onChange={setFilters} titles={titles} /></div>
           {state.view === 'overview' && <Overview t={t} ds4={sv.DS4} filters={split.applied} onFilters={setFilters} go={go} onSurveyState={onSurveyState} report={report} />}
@@ -162,13 +170,22 @@ export default function App() {
           {state.view === 'workforce' && <Workforce {...vp} />}
         </main>
       </div>
+      {printHelp && (
+        <Dialog title="Print / Save as PDF" closeLabel="Cancel" onClose={() => setPrintHelp(false)}
+          action={{ label: 'Open print dialog', onClick: () => { setPrintHelp(false); setTimeout(() => print(), 50); } }}>
+          <p>The report prints this view with your current filters, in landscape.</p>
+          <p>For the cleanest PDF, in your browser's print dialog choose <b>Save as PDF</b>, turn <b>Headers and footers</b> off (otherwise the browser adds the file path and date) and turn <b>Background graphics</b> on (keeps the navy and teal colours). These are browser settings the dashboard cannot change.</p>
+        </Dialog>)}
       {notice && <Dialog title={INSUFFICIENT_TITLE} onClose={() => setNotice(false)}>{INSUFFICIENT_MESSAGE.split('\n').map((l) => <p key={l}>{l}</p>)}</Dialog>}
       {about && (
         <Dialog title="Methodology" onClose={() => setAbout(false)} closeLabel="Close">
           <p>All workforce records in this application are synthetic and do not represent actual employees. Workforce analytics are intentionally available without minimum population thresholds to demonstrate unrestricted analytical exploration. In a production environment containing actual employee information, appropriate authorization, access controls and disclosure safeguards would be required.</p>
           <p>Survey results are shown only for groups of five or more respondents, which mirrors common enterprise HR practice. In this demonstration the threshold is a display rule only, not protection: the synthetic records are intended to be published as a downloadable resource. In a production system the threshold would be enforced server-side, with access controls and audit logging.</p>
-          <p>Turnover = FY26 separations ÷ average headcount, where average headcount = (beginning + ending) ÷ 2. Attributes that change over time use the last recorded value. Department badges use the frozen Table 8 bands (author-set and illustrative, not industry benchmarks).</p>
-          <p>Flagged managers are a fixed screening classification (429), never recomputed by filters: a reason to look, not a finding about the manager. Findings describe the synthetic data and are not causal conclusions.</p>
+          <p><b>Turnover</b> = FY26 separations ÷ average headcount, where average headcount = (headcount on 1 Jul 2025 + headcount on 30 Jun 2026) ÷ 2. Voluntary, involuntary and regrettable rates use the same denominator. Separation filters narrow the leavers counted, never the headcount. Attributes that change over time use the last recorded value (owner decision OD-04).</p>
+          <p><b>Turnover classification</b>: {BAND_TEXT}, with designated problem areas by type of work, from KPC's turnover policy (specification Table 8, banding set Global_15pct_v1). The thresholds are author-set and illustrative, not industry benchmarks.</p>
+          <p><b>Survey scales</b>: {SCALE_1_5} {SCALE_0_10}</p>
+          <p><b>Managers flagged for review</b>: {MANAGER_SCREEN} {MANAGER_CAVEAT}</p>
+          <p>Findings describe the synthetic data and are not causal conclusions. Full calculation rules, owner decisions and validation evidence are in the project specification (DASHBOARD_SPEC.md).</p>
         </Dialog>)}
     </div>);
 }

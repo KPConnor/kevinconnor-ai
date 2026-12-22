@@ -101,8 +101,7 @@ export function ChartOrTable({ table, children }: { table: ReportTable; children
   const [tbl, setTbl] = useState(false);
   return (
     <div>
-      <div className="print:hidden">{tbl ? <DataTable table={table} /> : children}</div>
-      <DataTable table={table} className="hidden print:block" />
+      <div>{tbl ? <DataTable table={table} /> : children}</div>
       <div className="mt-1.5 flex justify-end print:hidden">
         <button type="button" onClick={() => setTbl((s) => !s)} className="text-[12px] font-semibold text-blue-600 hover:underline" aria-pressed={tbl}>{tbl ? 'Show as chart' : 'Show as table'}</button>
       </div>

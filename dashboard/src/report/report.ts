@@ -17,11 +17,13 @@ const isFormatted = (c: Cell): c is Formatted => typeof c === 'object' && c !== 
 const unwrap = (c: Cell): Plain => (isFormatted(c) ? c.value : c);
 /** The format that applies to a cell: its own, else its column's. */
 export const fmtOf = (colFmt: Fmt, c: Cell): Fmt => (isFormatted(c) ? c.fmt : colFmt);
-export interface ReportTable { id: string; title: string; note?: string; columns: Column[]; rows: Record<string, Cell>[] }
-export interface Scope { view: string; filters: string[]; notApplicable: string[]; generated: string }
+/** `description` says what the sheet contains (About sheet contents list); `note` is interpretive context shown under the title. */
+export interface ReportTable { id: string; title: string; description?: string; note?: string; columns: Column[]; rows: Record<string, Cell>[] }
+export interface Scope { view: string; filters: string[]; notApplicable: string[]; generated: string; build?: string; population?: string }
 
 export const PERIOD = 'FY26: 1 Jul 2025 to 30 Jun 2026 (snapshot 30 Jun 2026)';
 export const DATASET = 'KPC v9.3.2 (frozen synthetic release)';
+export const STATE_NOTE = 'Cells that are not numbers explain why: "Fewer than 5 respondents" (survey result not displayed for groups under five), "Not applicable" (a filter or breakdown has no meaning for that measure), "No matching records" (nobody matches the selection) and "Not calculable" (no valid denominator).';
 export const DISCLOSURE = 'Synthetic data. All records are synthetic and do not represent actual employees. Survey results are displayed only for groups of five or more respondents.';
 
 const isResult = (c: Cell): c is MetricResult => typeof c === 'object' && c !== null && 'state' in c;
@@ -61,7 +63,9 @@ export function displayText(fmt: Fmt, c: Cell): string {
 
 /** Excel sheet names: max 31 chars, no []:*?/\ and unique. */
 export function sheetName(title: string, used: Set<string>): string {
-  const base = title.replace(/[[\]:*?/\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 31) || 'Sheet';
+  const clean = title.replace(/[[\]:*?/\\]/g, ' ').replace(/\s+/g, ' ').trim() || 'Sheet';
+  // cut long titles at a word boundary and mark the cut, rather than mid-word
+  const base = clean.length <= 31 ? clean : clean.slice(0, 30).replace(/\s+\S*$/, '').replace(/[\s,]+$/, '') + '…';
   let n = base, i = 2;
   while (used.has(n.toLowerCase())) { const s = ` (${i++})`; n = base.slice(0, 31 - s.length) + s; }
   used.add(n.toLowerCase()); return n;
@@ -72,20 +76,24 @@ type XCell = { value?: string | number; type?: unknown; format?: string; fontWei
 /** Workbook = About sheet (scope, period, dataset, disclosure, definitions) + one sheet per table. */
 export function workbookSheets(scope: Scope, tables: ReportTable[], definitions: [string, string][]) {
   const used = new Set<string>();
+  const aboutName = sheetName('About', used);
+  const names = tables.map((t) => sheetName(t.title, used));
   const hdr = (s: string): XCell => ({ value: s, type: String, fontWeight: 'bold', backgroundColor: '#E8F4F3', wrap: true });
   const txt = (s: string, bold = false): XCell => ({ value: s, type: String, wrap: true, ...(bold ? { fontWeight: 'bold' as const } : {}) });
   const about: XCell[][] = [
     [txt('KPC Workforce Intelligence', true)], [txt(scope.view, true)], [null],
-    [txt('Dataset', true), txt(DATASET)], [txt('Reporting period', true), txt(PERIOD)],
+    [txt('What this workbook is', true), txt('A report of the dashboard view as displayed, for the filters below. Every figure comes from the same analytical engine as the dashboard. It is an analytical summary, not an employee-level data extract.')],
+    [txt('Dataset', true), txt(DATASET)], ...(scope.build ? [[txt('Build', true), txt(scope.build)]] : []), [txt('Reporting period', true), txt(PERIOD)],
+    ...(scope.population ? [[txt('Population', true), txt(scope.population)]] : []),
     [txt('Filters applied', true), txt(scope.filters.length ? scope.filters.join('; ') : 'None (whole enterprise)')],
     ...(scope.notApplicable.length ? [[txt('Not applicable on this view (not applied)', true), txt(scope.notApplicable.join('; '))]] : []),
-    [txt('Generated', true), txt(scope.generated)], [txt('Disclosure', true), txt(DISCLOSURE)], [null],
+    [txt('Generated', true), txt(scope.generated)], [txt('Disclosure', true), txt(DISCLOSURE)], [txt('Result labels', true), txt(STATE_NOTE)], [null],
     [hdr('Sheet'), hdr('Contents')],
-    ...tables.map((t) => [txt(t.title), txt(t.note ?? '')]), [null],
-    ...(definitions.length ? [[hdr('Metric'), hdr('Definition')], ...definitions.map(([a, b]) => [txt(a), txt(b)])] : []),
+    ...tables.map((t, i) => { const d = t.description ?? t.note ?? t.title; return [txt(names[i]), txt(names[i] === t.title ? d : `${t.title}. ${d}`)]; }), [null],
+    ...(definitions.length ? [[hdr('Term'), hdr('Definition')], ...definitions.map(([a, b]) => [txt(a), txt(b)])] : []),
   ];
-  const sheets = [{ sheet: sheetName('About', used), data: about, columns: [{ width: 34 }, { width: 110 }] }];
-  for (const t of tables) {
+  const sheets = [{ sheet: aboutName, data: about, columns: [{ width: 34 }, { width: 110 }] }];
+  for (const [ti, t] of tables.entries()) {
     const data: XCell[][] = [[txt(t.title, true)], ...(t.note ? [[txt(t.note)]] : []), [null], t.columns.map((c) => hdr(c.label))];
     for (const r of t.rows) data.push(t.columns.map((c) => {
       const cell = r[c.key] ?? null; const f = fmtOf(c.fmt, cell); const v = f === 'text' ? null : cellValue(cell);
@@ -93,7 +101,7 @@ export function workbookSheets(scope: Scope, tables: ReportTable[], definitions:
       return { value: toExcel(f, v), type: Number, format: f === 'count' && !Number.isInteger(v) ? '#,##0.0' : XL_FORMAT[f] };
     }));
     data.push([null], [txt(DISCLOSURE)]);
-    sheets.push({ sheet: sheetName(t.title, used), data, columns: t.columns.map((c) => ({ width: c.width ?? (c.fmt === 'text' ? 34 : 16) })) });
+    sheets.push({ sheet: names[ti], data, columns: t.columns.map((c) => ({ width: c.width ?? (c.fmt === 'text' ? 34 : 16) })) });
   }
   return sheets;
 }

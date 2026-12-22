@@ -6,7 +6,7 @@ import { applyFilters } from '../engine/filters';
 import { evaluate, evaluateBy } from '../engine/metrics';
 import { evaluateSurvey, MIN_RESPONDENTS, type SurveyTable } from '../engine/survey';
 import { keyFindings, TOP_N } from '../engine/findings';
-import { functionOf, BAND_RULE, POLICY_SUMMARY } from '../engine/policy';
+import { functionOf } from '../engine/policy';
 import { KpiCard, Panel, ScopeBadge } from '../ui/components';
 import { IconUsers, IconTarget, IconExit, IconStar, IconCoins, IconBars, IconClipboard, IconSwap } from '../ui/icons';
 import { DeptChart, type DeptRow } from '../ui/DeptChart';
@@ -14,10 +14,15 @@ import { fmtCount, fmtMean, fmtPct, fmtRatio, shown } from '../ui/format';
 import type { ViewId } from '../state/url';
 import type { MutableRefObject } from 'react';
 import type { ReportData } from './common';
-import { DataTable } from '../ui/charts';
-import { withFmt, type ReportTable, type Fmt } from '../report/report';
+import type { ReportTable } from '../report/report';
+import { DEF, BAND_EXPLAIN, PROBLEM_AREA_EXPLAIN, BAND_TEXT, MANAGER_SCREEN, MANAGER_CAVEAT, SCALE_1_5, SURVEY_THRESHOLD, LAST_RECORDED } from '../ui/copy';
+import { kpiReport, deptReport } from './common';
 
 const isFiltered = (f: Filters) => Object.values(f).some((v) => v?.length);
+const popLabel: Record<string, string> = { 'WF-OBS': 'People observed in FY26', 'WF-BHC': 'Beginning headcount', 'WF-AHC': 'Average headcount', 'WF-HC': 'Ending active headcount', 'WF-SEP': 'FY26 separations' };
+const popIcon: Record<string, ReactNode> = { 'WF-OBS': <IconUsers />, 'WF-BHC': <IconUsers />, 'WF-AHC': <IconBars />, 'WF-HC': <IconUsers />, 'WF-SEP': <IconSwap /> };
+const popSub: Record<string, string> = { 'WF-OBS': 'active + separated', 'WF-BHC': '1 Jul 2025', 'WF-AHC': '(beginning + ending) ÷ 2', 'WF-HC': '30 Jun 2026', 'WF-SEP': 'voluntary + involuntary' };
+const POP_DEF: Record<string, string> = { 'WF-OBS': DEF.observed, 'WF-BHC': DEF.beginningHc, 'WF-AHC': DEF.averageHc, 'WF-HC': DEF.endingHc, 'WF-SEP': DEF.separations };
 
 export function Overview({ t, ds4, filters, onFilters, go, onSurveyState, report }: {
   t: Table; ds4: SurveyTable; filters: Filters; onFilters: (f: Filters) => void; go: (v: ViewId) => void;
@@ -56,26 +61,41 @@ export function Overview({ t, ds4, filters, onFilters, go, onSurveyState, report
   // report survey state to the shell, which owns the once-per-page-load notice
   useEffect(() => onSurveyState(anySuppressed), [anySuppressed, onSurveyState]);
 
+  const others = { ...filters }; delete others.Dept_Name;
+  const refLabel = isFiltered(others) ? 'Selection' : 'Enterprise';
   const tables = useMemo((): ReportTable[] => {
-    const row = (g: string, r: any, unit: string, f: Fmt) => ({ group: g, v: withFmt(f, r), unit, num: shown(r) ? r.numerator ?? null : null, den: shown(r) ? r.denominator ?? null : null });
+    const p = (r: any, k: 'numerator' | 'denominator') => (shown(r) ? r[k] ?? null : null);
+    const K = v.k;
     return [
-      { id: 'population', title: 'Population', columns: [{ key: 'group', label: 'Measure', fmt: 'text' }, { key: 'v', label: 'Value', fmt: 'count' }],
-        rows: v.pop.map(([id, r]) => ({ group: ({ 'WF-OBS': 'People observed in FY26', 'WF-BHC': 'Beginning headcount (1 Jul 2025)', 'WF-AHC': 'Average headcount', 'WF-HC': 'Ending active headcount (30 Jun 2026)', 'WF-SEP': 'FY26 separations' } as Record<string, string>)[id], v: r })) },
-      { id: 'kpis', title: 'Key indicators', columns: [{ key: 'group', label: 'Indicator', fmt: 'text' }, { key: 'v', label: 'Value', fmt: 'ratio' }, { key: 'unit', label: 'Unit', fmt: 'text' }, { key: 'num', label: 'Numerator', fmt: 'count' }, { key: 'den', label: 'Denominator', fmt: 'count' }],
-        rows: [row('Low stated intent to stay (DS4, %)', v.litP, '% of respondents', 'pct'), row('Turnover rate', v.k['WF-TO'], '%', 'pct'), row('Regrettable share of voluntary exits', v.k['WF-REG'], '%', 'pct'),
-          row('Managers flagged for review', v.k['MG-FLAG'], 'managers', 'count'), row('Employees reporting to a flagged manager', v.k['MG-RPT'], '% of active employees', 'pct'), row('Employee engagement (DS4 mean)', v.eng, '1 to 5 mean', 'mean'),
-          row('Median compa-ratio', v.k['CP-CR-MED'], 'ratio', 'ratio'), row('Paid below market P50', v.k['CP-BELOW-P50'], '% of active employees', 'pct')] },
-      { id: 'dept', title: 'Turnover by department', note: `Table 8 band: ${BAND_RULE}.`, columns: [{ key: 'group', label: 'Department', fmt: 'text' }, { key: 'bu', label: 'Business unit', fmt: 'text' }, { key: 'to', label: 'Turnover rate', fmt: 'pct' }, { key: 'sep', label: 'Separations', fmt: 'count' }, { key: 'ahc', label: 'Average headcount', fmt: 'count' }],
-        rows: v.rows.map((d) => ({ group: d.dept, bu: d.bu, to: d.rate, sep: d.sep, ahc: d.avg })) },
-      { id: 'findings', title: 'Key findings', columns: [{ key: 'group', label: 'Finding', fmt: 'text' }, { key: 'scope', label: 'Scope', fmt: 'text' }, { key: 'text', label: 'Text', fmt: 'text', width: 100 }],
-        rows: v.findings.map((f) => ({ group: f.title, scope: f.scope === 'selection' ? 'Your selection' : 'Enterprise', text: f.text })) },
+      { id: 'population', title: 'Population', description: 'The workforce behind every figure: people observed, beginning, average and ending headcount, and separations for the selection.',
+        columns: [{ key: 'group', label: 'Measure', fmt: 'text', width: 40 }, { key: 'v', label: 'Value', fmt: 'count' }, { key: 'd', label: 'Definition', fmt: 'text', width: 90 }],
+        rows: v.pop.map(([id, r]) => ({ group: popLabel[id] + (popSub[id] ? ` (${popSub[id]})` : ''), v: r, d: POP_DEF[id] })) },
+      kpiReport('kpis', 'Key indicators', 'The six dashboard indicator cards: headline figure, supporting figure and the base behind each.', [
+        { indicator: 'Low stated intent to stay', headline: v.litN, hFmt: 'count', unit: 'annual-survey respondents answering 1 or 2', support: v.litP, sFmt: 'pct', supportUnit: '% of respondents who answered',
+          detail: shown(v.litP) ? `${fmtCount(v.litP.numerator!)} of ${fmtCount(v.litP.denominator!)} respondents` : '' },
+        { indicator: 'Turnover rate (FY26)', headline: K['WF-TO'], hFmt: 'pct', unit: '% of average headcount', support: p(K['WF-TO'], 'numerator'), sFmt: 'count', supportUnit: 'separations',
+          detail: shown(K['WF-TO']) ? `${fmtCount(K['WF-TO'].numerator!)} separations ÷ ${fmtCount(K['WF-TO'].denominator!)} average headcount` : '' },
+        { indicator: 'Regrettable voluntary exits', headline: K['WF-REG'], hFmt: 'pct', unit: '% of voluntary separations', support: p(K['WF-REG'], 'numerator'), sFmt: 'count', supportUnit: 'regrettable voluntary separations',
+          detail: shown(K['WF-REG']) ? `${fmtCount(K['WF-REG'].numerator!)} of ${fmtCount(K['WF-REG'].denominator!)} voluntary separations` : '' },
+        { indicator: 'Managers flagged for review', headline: K['MG-FLAG'], hFmt: 'count', unit: 'managers', support: K['MG-RPT'], sFmt: 'pct', supportUnit: '% of active employees reporting to a flagged manager',
+          detail: 'Flagged because the team has high turnover and low stated intent to stay; a prompt for review, not a performance assessment.' },
+        { indicator: 'Employee engagement', headline: v.eng, hFmt: 'mean', unit: 'average score, 1 to 5 scale', support: p(v.eng, 'denominator'), sFmt: 'count', supportUnit: 'respondents' },
+        { indicator: 'Market pay position', headline: K['CP-CR-MED'], hFmt: 'ratio', unit: 'median compa-ratio (1.00 = market midpoint)', support: K['CP-BELOW-P50'], sFmt: 'pct', supportUnit: '% of active employees paid below market P50' },
+      ]),
+      deptReport(v.rows, v.ref, refLabel, TOP_N, `Turnover rate for every department in the selection (${v.rows.length}), with rank, classification, designated problem area and the benchmark the dashboard chart compares against.`),
+      { id: 'findings', title: 'Key findings', description: 'The four Key Findings as shown on the dashboard, each labelled as about your selection or enterprise context.',
+        note: 'Findings describe the synthetic data; they are not causal conclusions.',
+        columns: [{ key: 'group', label: 'Finding', fmt: 'text', width: 30 }, { key: 'scope', label: 'Scope', fmt: 'text', width: 22 }, { key: 'text', label: 'Text', fmt: 'text', width: 110 }],
+        rows: v.findings.map((f) => ({ group: f.title, scope: f.scope === 'selection' ? 'Your selection' : 'Enterprise context', text: f.text })) },
     ];
-  }, [v]);
-  useEffect(() => { if (report) report.current = { tables, definitions: [
-    ['Turnover rate', 'FY26 separations ÷ average headcount × 100; average headcount = (beginning + ending headcount) ÷ 2.'],
-    ['Low stated intent to stay', 'DS4 respondents answering 1 or 2 on intent to stay (12 months) ÷ valid respondents. Not a prediction of who will leave.'],
-    ['Managers flagged for review', 'Fixed classification (429) of managers whose teams meet the five-part retention-risk screen. Not a measure of managerial effectiveness.'],
-    ['Compa-ratio', 'FTE-equivalent base salary ÷ market P50 for the job.']] }; }, [tables, report]);
+  }, [v, refLabel]);
+  useEffect(() => { if (report) report.current = { tables, population: 'All people in KPC during FY26 matching the filters; survey figures use annual-survey respondents among them.', definitions: [
+    ['Beginning headcount', DEF.beginningHc], ['Ending headcount', DEF.endingHc], ['Average headcount', DEF.averageHc], ['People observed in FY26', DEF.observed],
+    ['Separations', DEF.separations], ['Turnover rate', DEF.turnover], ['Voluntary and involuntary turnover', `${DEF.voluntary} ${DEF.involuntary}`],
+    ['Regrettable voluntary exits', DEF.regrettableShare + ' ' + DEF.regrettable.replace('Regrettable turnover: ', 'Regrettable means ')], ['Low stated intent to stay', DEF.lowIntent],
+    ['Employee engagement', DEF.engagement], ['Survey scale', DEF.scale15], ['Survey display rule', DEF.threshold], ['Managers flagged for review', DEF.flagged], ['Employees reporting to flagged managers', DEF.reporting],
+    ['Compa-ratio', DEF.compa], ['FTE-equivalent salary', DEF.fte], ['Market P50', DEF.p50], ['Paid below market P50', DEF.belowP50],
+    ['Turnover classification (High / Medium / Low)', BAND_EXPLAIN], ['Designated problem area', PROBLEM_AREA_EXPLAIN], ['Employee attributes', DEF.attributes]] }; }, [tables, report]);
 
   const pick = useCallback((d: DeptRow) => {
     const div = (() => { const m = applyFilters(t, { Dept_Name: [d.dept] }); const c = t.columns.Division_Name;
@@ -86,20 +106,15 @@ export function Overview({ t, ds4, filters, onFilters, go, onSurveyState, report
   const sel = filters.Dept_Name?.length === 1 ? String(filters.Dept_Name[0]) : undefined;
   let bars = showAll ? v.rows : v.rows.slice(0, TOP_N);
   if (!showAll && sel && !bars.some((r) => r.dept === sel)) { const s = v.rows.find((r) => r.dept === sel); if (s) bars = [...bars, s]; }
-  const others = { ...filters }; delete others.Dept_Name;
-  const refLabel = isFiltered(others) ? 'Selection' : 'Enterprise';
   const K = v.k;
-  const popLabel: Record<string, string> = { 'WF-OBS': 'People observed in FY26', 'WF-BHC': 'Beginning headcount', 'WF-AHC': 'Average headcount', 'WF-HC': 'Ending active headcount', 'WF-SEP': 'FY26 separations' };
-  const popIcon: Record<string, ReactNode> = { 'WF-OBS': <IconUsers />, 'WF-BHC': <IconUsers />, 'WF-AHC': <IconBars />, 'WF-HC': <IconUsers />, 'WF-SEP': <IconSwap /> };
-  const popSub: Record<string, string> = { 'WF-OBS': 'active + separated', 'WF-BHC': '1 Jul 2025', 'WF-AHC': '(beginning + ending) ÷ 2', 'WF-HC': '30 Jun 2026', 'WF-SEP': 'voluntary + involuntary' };
   const attrFiltered = Object.keys(filters).some((k) => filters[k]?.length && !['BU_Name', 'Division_Name', 'Dept_Name'].includes(k));
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 print:space-y-2">
       {v.pop[0][1].state === 'no_data' && (
         <p role="status" data-testid="empty-selection" className="rounded-card border border-line bg-surface px-4 py-2 text-sm text-ink-2">
           No people match the selected filters. Remove a filter or use Reset to widen the selection.</p>)}
-      <section aria-label="Population" data-testid="population" className="grid grid-cols-2 gap-y-3 rounded-card border border-tint-line bg-tint px-2 py-3 sm:grid-cols-3 xl:grid-cols-5 xl:divide-x xl:divide-tint-line">
+      <section aria-label="Population" data-testid="population" className="grid grid-cols-2 gap-y-3 rounded-card border border-tint-line bg-tint px-2 py-3 sm:grid-cols-3 xl:grid-cols-5 xl:divide-x xl:divide-tint-line print:grid-cols-5 print:divide-x print:py-2">
         {v.pop.map(([id, r]) => (
           <div key={id} data-testid={id} data-state={r.state} className="flex items-start gap-3 px-3">
             <span className="mt-1 shrink-0 text-navy-700 [&_svg]:h-7 [&_svg]:w-7">{popIcon[id]}</span>
@@ -111,46 +126,44 @@ export function Overview({ t, ds4, filters, onFilters, go, onSurveyState, report
           </div>))}
       </section>
 
-      <section aria-label="Key indicators" className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+      <section aria-label="Key indicators" className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-2">
         <KpiCard id="KPI-LIT" icon={<IconUsers />} title="Low stated intent to stay" result={v.litN} value={fmtCount}
           sub={<>{fmtPct(v.litP.value ?? 0)} of {fmtCount(v.litP.denominator ?? 0)} annual-survey respondents</>}
-          info={<>Annual survey (DS4) respondents who answered 1 or 2 on "Intent to stay, next 12 months" (1 to 5 scale), out of all valid respondents in the selection. Respondents are active employees; 31,377 of 48,981 responded. Shown only for 5 or more respondents. Stated intent is an indicator for further analysis, not a prediction of who will leave.</>}
+          info={<>Annual-survey respondents who chose 1 or 2, the two least favourable points on the 1 to 5 scale, when asked about their intent to stay over the next 12 months. The percentage is of respondents in the selection who answered. A signal for follow-up, not a prediction of who will leave. {SURVEY_THRESHOLD}</>}
           drill={{ to: 'Employee Experience', onGo: () => go('experience') }} />
         <KpiCard id="KPI-TO" icon={<IconTarget />} title="Turnover rate (FY26)" result={K['WF-TO']} value={fmtPct}
           sub={<>{fmtCount(K['WF-TO'].numerator ?? 0)} separations ÷ {fmtCount(K['WF-TO'].denominator ?? 0)} avg. headcount</>}
-          info={<>All FY26 separations (voluntary and involuntary) divided by average headcount, (beginning + ending) ÷ 2. Beginning = hired before 1 Jul 2025; ending = active on 30 Jun 2026. Attributes that change over time use the last recorded value.</>}
+          info={<>Everyone who left during FY26, voluntarily or involuntarily, as a percentage of average headcount: (headcount on 1 Jul 2025 + headcount on 30 Jun 2026) ÷ 2. {LAST_RECORDED}</>}
           drill={{ to: 'Turnover & Retention', onGo: () => go('turnover') }} />
         <KpiCard id="KPI-REG" icon={<IconExit />} title="Regrettable voluntary exits" result={K['WF-REG']} value={fmtPct}
           sub={<>{fmtCount(K['WF-REG'].numerator ?? 0)} of {fmtCount(K['WF-REG'].denominator ?? 0)} voluntary separations</>}
-          info={<>Share of voluntary separations coded Regrettable in the termination record (DS2). Involuntary separations are excluded from both numerator and denominator.</>}
+          info={<>Of the employees who chose to leave, the share KPC would have wanted to keep: rated 4 or 5, or rated 3 in a high-demand job (retirements excluded). Involuntary exits are not counted.</>}
           drill={{ to: 'Turnover & Retention', onGo: () => go('turnover') }} />
         <KpiCard id="KPI-MGR" icon={<IconUsers />} title="Managers flagged for review" result={K['MG-FLAG']} value={fmtCount}
-          sub={<>Teams meet the 5-part screen{shown(K['MG-RPT']) ? <> · {fmtPct(K['MG-RPT'].value!)} of actives report to one</> : null}</>}
-          note={attrFiltered ? 'Counted on the managers’ own attributes; the screen is not recomputed for filtered teams.' : undefined}
-          info={<>Flagged for review because the manager's <b>team</b> meets all five parts of the approved retention-risk screen: active manager; at least 5 distinct direct reports in FY26; at least 5 annual-survey respondents on the team; team turnover above 20%; team mean intent to stay below 2.8. Fixed classification (429), never recomputed by filters.
-            <br /><br />Three different things: the managers whose teams meet the screen (the count); the active employees who report to them (the sub-line, out of active employees in the selection); and actual managerial effectiveness, which this screen does not measure. A flag is a reason to look, not evidence of poor management or a cause of turnover.</>}
+          sub={<>High team turnover and low intent to stay{shown(K['MG-RPT']) ? <> · {fmtPct(K['MG-RPT'].value!)} of active employees report to one</> : null}</>}
+          note={attrFiltered ? 'Counted on the managers’ own attributes; the review test is not re-run for filtered teams.' : undefined}
+          info={<>{MANAGER_SCREEN}<br /><br />{MANAGER_CAVEAT} The sub-line is the share of active employees in the selection whose manager is flagged.</>}
           drill={{ to: 'Employee Experience', onGo: () => go('experience') }} />
         <KpiCard id="KPI-ENG" icon={<IconStar />} title="Employee engagement" result={v.eng} value={fmtMean}
           sub={<>Mean on a 1 to 5 scale · {fmtCount(v.eng.denominator ?? 0)} respondents</>}
-          info={<>Mean of the annual survey (DS4) engagement score, 1 to 5, over valid respondents in the selection. Displayed to one decimal; calculated unrounded. Shown only for {MIN_RESPONDENTS} or more respondents.</>}
+          info={<>Average annual-survey engagement score for respondents in the selection. {SCALE_1_5} Shown to one decimal. Shown only for {MIN_RESPONDENTS} or more respondents.</>}
           drill={{ to: 'Employee Experience', onGo: () => go('experience') }} />
         <KpiCard id="KPI-PAY" icon={<IconCoins />} title="Market pay position" result={K['CP-CR-MED']} value={fmtRatio}
-          sub={shown(K['CP-BELOW-P50']) ? <>Median compa-ratio · {fmtPct(K['CP-BELOW-P50'].value!)} of actives below market P50</> : undefined}
-          info={<>Median compa-ratio of active employees: FTE-equivalent base salary ÷ market P50 for the job (DS1), so part-time pay is comparable. 1.00 = paid at the market midpoint. The second figure is the share of active employees whose FTE-equivalent base is below the market P50. Neither figure on its own shows underpayment. Descriptive only; not a pay-equity analysis.</>}
+          sub={shown(K['CP-BELOW-P50']) ? <>Median compa-ratio · {fmtPct(K['CP-BELOW-P50'].value!)} of active employees below market P50</> : undefined}
+          info={<>The middle compa-ratio of active employees: salary, restated as full-time so part-time pay compares, ÷ the market midpoint (P50) for the job. 1.00 means paid at the midpoint. The second figure is the share paid below the midpoint. Neither shows underpayment on its own; descriptive, not a pay-equity analysis.</>}
           drill={{ to: 'Workforce & Compensation', onGo: () => go('workforce') }} />
       </section>
 
-      <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
-        <div className="break-inside-avoid xl:col-span-6">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-12 print:grid-cols-12 print:gap-2">
+        <div className="break-inside-avoid xl:col-span-6 print:col-span-6">
           <Panel id="dept-panel" icon={<IconBars />} title={!v.rows.length ? 'Turnover by department' : showAll ? `Turnover by department: all ${v.rows.length}` : `Highest turnover: top ${Math.min(TOP_N, v.rows.length)} of ${v.rows.length} departments`}
-            info={<>Turnover = FY26 separations ÷ average headcount, per department, for the current selection. Badges show the frozen Table 8 band ({BAND_RULE}), applied to unrounded rates; bands are the author's illustrative policy, not industry benchmarks. The flag marks a Table 8 problem area: {POLICY_SUMMARY} Hover a bar, or use the table, for separations and average headcount. Click a bar to drill down.</>}
-            actions={v.rows.length > TOP_N ? <button type="button" onClick={() => setShowAll((s) => !s)} className="inline-flex items-center gap-1 text-[13px] font-semibold text-blue-600 hover:underline">{showAll ? `Show top ${TOP_N}` : `Show all ${v.rows.length}`} <span aria-hidden="true">›</span></button> : undefined}>
+            info={<>Turnover rate for each department in the selection. The badge is the department's turnover classification ({BAND_TEXT}); the ⚑ marks a designated problem area. {PROBLEM_AREA_EXPLAIN} The dashed line is the overall rate. Hover a bar for separations and average headcount; click it to drill down.</>}
+            actions={v.rows.length > TOP_N ? <button type="button" onClick={() => setShowAll((s) => !s)} className="inline-flex items-center gap-1 text-[13px] font-semibold text-blue-600 hover:underline print:hidden">{showAll ? `Show top ${TOP_N}` : `Show all ${v.rows.length}`} <span aria-hidden="true">›</span></button> : undefined}>
             {v.rows.length ? <DeptChart rows={bars} refRate={shown(v.ref) ? v.ref.value : null} refLabel={refLabel} selected={sel} onPick={pick} />
               : <p data-testid="state" data-state="no_data" className="py-8 text-center text-sm text-muted">No departments match the selected filters.</p>}
-            <DataTable table={tables[2]} className="hidden print:block" />
           </Panel>
         </div>
-        <div className="break-inside-avoid xl:col-span-6">
+        <div className="break-inside-avoid xl:col-span-6 print:col-span-6">
           <Panel id="findings" icon={<IconClipboard />} title="Key findings" actions={<span className="text-[11px] text-muted">Descriptive of the synthetic data; not causal conclusions</span>}>
             <ul className="divide-y divide-line">
               {v.findings.map((f) => (

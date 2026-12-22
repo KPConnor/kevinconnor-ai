@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { applyFilters } from '../engine/filters';
 import { evaluate } from '../engine/metrics';
 import { TOP_N } from '../engine/findings';
-import { BAND_RULE, POLICY_SUMMARY } from '../engine/policy';
+import { DEF, LAST_RECORDED, BAND_TEXT, BAND_EXPLAIN, PROBLEM_AREA_EXPLAIN } from '../ui/copy';
 import { KpiCard, Panel } from '../ui/components';
 import { DeptChart, type DeptRow } from '../ui/DeptChart';
 import { Bars, Columns, ChartOrTable } from '../ui/charts';
@@ -11,10 +11,10 @@ import { IconTarget, IconExit, IconSwap, IconUsers, IconBars, IconStar } from '.
 import { FIELD_LABEL } from '../ui/filters';
 import { fmtCount, fmtPct, shown } from '../ui/format';
 import type { ReportTable } from '../report/report';
-import { breakdown, deptRows, deptToBu, isFiltered, without, type ViewProps } from './common';
+import { breakdown, deptRows, deptToBu, isFiltered, without, kpiReport, deptReport, type ViewProps } from './common';
 
 const BY_FIELDS = ['Last_Performance_Rating', 'Level_Band', 'Market_Position', 'Location', 'Hire_Source', 'FT/PT', 'FLSA_Status', 'Gender', 'Ethnic_Group'] as const;
-const OD04 = 'Attributes are the last recorded value: at exit for leavers, at 30 Jun 2026 for actives (OD-04).';
+const OD04 = LAST_RECORDED;
 const MONTHS = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 
 export function Turnover({ t, filters, onFilters, report }: ViewProps) {
@@ -28,39 +28,50 @@ export function Turnover({ t, filters, onFilters, report }: ViewProps) {
     const k = Object.fromEntries(['WF-TO', 'T-VTO', 'T-ITO', 'T-RTO', 'T-FYH-EXIT', 'WF-SEP', 'WF-REG'].map((id) => [id, ev(id)]));
     const rehire = filters.Eligible_for_Rehire?.length ? ev('T-SEP-SHARE-Eligible_for_Rehire') : ev('T-SEP-SHARE-Eligible_for_Rehire', { ...filters, Eligible_for_Rehire: ['N'] });
     const dept = deptRows(t, filters, bu);
-    const reason: ReportTable = { id: 'reasons', title: 'Separations by reason', note: 'Share = separations with the reason ÷ all separations in the selection (other termination filters apply to both).',
+    const reason: ReportTable = { id: 'reasons', title: 'Separations by reason', description: 'Leavers by recorded reason for leaving: count and share of all leavers in the selection.', note: 'Share = leavers with the reason ÷ all leavers in the selection. Other separation filters apply to both. Describes who left, not how likely each group is to leave.',
       columns: [{ key: 'group', label: 'Reason', fmt: 'text' }, { key: 'n', label: 'Separations', fmt: 'count' }, { key: 'share', label: 'Share of separations', fmt: 'pct' }],
       rows: breakdown(t, 'Termination_Reason', filters, { n: 'WF-SEP', share: 'T-SEP-SHARE-Termination_Reason' })
         .sort((a, b) => ((b.n as any).value ?? 0) - ((a.n as any).value ?? 0)) };
-    const months: ReportTable = { id: 'months', title: 'Separations by month (FY26)', note: 'Counts only: there are no monthly headcount denominators, so no monthly rate is shown.',
+    const months: ReportTable = { id: 'months', title: 'Separations by month (FY26)', description: 'Number of leavers in each month of FY26.', note: 'Counts only. Headcount is recorded at the start and end of the year, not monthly, so no monthly rate is shown.',
       columns: [{ key: 'group', label: 'Month', fmt: 'text' }, { key: 'n', label: 'Separations', fmt: 'count' }],
       rows: (filters.Term_Month?.length ? filters.Term_Month.map(String) : (t.columns.Term_Month as any).dict as string[]).map((m) => {
         const r = ev('WF-SEP', { ...filters, Term_Month: [m] }); const [y, mo] = m.split('-');
         return { group: `${MONTHS[(+mo + 5) % 12]} ${y.slice(2)}`, n: r };
       }) };
-    const byTable: ReportTable = { id: 'by-attr', title: `Turnover rate by ${FIELD_LABEL[by].toLowerCase()}`, note: `Turnover = separations ÷ average headcount within each group. ${OD04}`,
+    const byLabel = FIELD_LABEL[by].toLowerCase();
+    const byTable: ReportTable = { id: 'by-attr', title: `Turnover rate by ${byLabel}`, description: `Turnover rate within each ${byLabel} group, with its separations and average headcount (the breakdown selected on the dashboard).`, note: `Turnover within each ${byLabel} group = that group's separations ÷ that group's average headcount. ${OD04} Descriptive, not causal.`,
       columns: [{ key: 'group', label: FIELD_LABEL[by], fmt: 'text' }, { key: 'to', label: 'Turnover rate', fmt: 'pct' }, { key: 'sep', label: 'Separations', fmt: 'count' }, { key: 'ahc', label: 'Average headcount', fmt: 'count' }],
       rows: breakdown(t, by, filters, { to: 'WF-TO', sep: 'WF-SEP', ahc: 'WF-AHC' }) };
-    const tenure: ReportTable = { id: 'tenure', title: 'Tenure mix: separations vs active employees', note: `Share of the selection's separations and of its active employees in each tenure band. Not a rate by band (D-T2). ${OD04}`,
+    const tenure: ReportTable = { id: 'tenure', title: 'Tenure mix: separations vs active employees', description: 'For each length-of-service band: its share of leavers and its share of active employees.', note: `Compares who left with who stayed: a band with a larger share of leavers than of active employees is over-represented among leavers. These are shares, not turnover rates. ${OD04}`,
       columns: [{ key: 'group', label: 'Tenure (years)', fmt: 'text' }, { key: 'sep', label: 'Share of separations', fmt: 'pct' }, { key: 'act', label: 'Share of active employees', fmt: 'pct' }, { key: 'n', label: 'Separations', fmt: 'count' }],
       rows: breakdown(t, 'Tenure_Band', filters, { sep: 'T-SEP-SHARE-Tenure_Band', act: 'W-SHARE-Tenure_Band', n: 'WF-SEP' }) };
-    const kpiTable: ReportTable = { id: 'kpis', title: 'Turnover indicators', columns: [{ key: 'group', label: 'Indicator', fmt: 'text' }, { key: 'v', label: 'Value', fmt: 'pct' }, { key: 'num', label: 'Numerator', fmt: 'count' }, { key: 'den', label: 'Denominator', fmt: 'count' }],
-      rows: [['Turnover rate', k['WF-TO']], ['Voluntary turnover rate', k['T-VTO']], ['Involuntary turnover rate', k['T-ITO']], ['Regrettable turnover rate', k['T-RTO']], ['FY26-hire exit rate', k['T-FYH-EXIT']], ['Regrettable share of voluntary exits', k['WF-REG']], ['Leavers not eligible for rehire', rehire]]
-        .map(([g, r]: any) => ({ group: g, v: r, num: shown(r) ? r.numerator ?? null : null, den: shown(r) ? r.denominator ?? null : null })) };
-    const deptTable: ReportTable = { id: 'dept', title: 'Turnover by department', note: `Table 8 band: ${BAND_RULE}.`,
-      columns: [{ key: 'group', label: 'Department', fmt: 'text' }, { key: 'bu', label: 'Business unit', fmt: 'text' }, { key: 'to', label: 'Turnover rate', fmt: 'pct' }, { key: 'sep', label: 'Separations', fmt: 'count' }, { key: 'ahc', label: 'Average headcount', fmt: 'count' }],
-      rows: dept.rows.map((d) => ({ group: d.dept, bu: d.bu, to: d.rate, sep: d.sep, ahc: d.avg })) };
+    const rv = (filters.Eligible_for_Rehire ?? []).map(String);
+    const rehireTitle = rv.length === 1 && rv[0] === 'Y' ? 'Leavers eligible for rehire' : rv.length === 2 ? 'Leavers, selected rehire eligibility' : 'Leavers not eligible for rehire';
+    const pnd = (r: any) => (shown(r) ? `${fmtCount(r.numerator)} ÷ ${fmtCount(r.denominator)} average headcount` : '');
+    const sepOf = (r: any) => (shown(r) ? r.numerator ?? null : null);
+    const kpiTable = kpiReport('kpis', 'Turnover indicators', 'The six indicator cards on this view: headline rate, supporting count and the base behind each.', [
+      { indicator: 'Turnover rate (FY26)', headline: k['WF-TO'], hFmt: 'pct', unit: '% of average headcount', support: sepOf(k['WF-TO']), supportUnit: 'separations', detail: pnd(k['WF-TO']) },
+      { indicator: 'Voluntary turnover rate', headline: k['T-VTO'], hFmt: 'pct', unit: '% of average headcount', support: sepOf(k['T-VTO']), supportUnit: 'voluntary separations', detail: pnd(k['T-VTO']) },
+      { indicator: 'Involuntary turnover rate', headline: k['T-ITO'], hFmt: 'pct', unit: '% of average headcount', support: sepOf(k['T-ITO']), supportUnit: 'involuntary separations', detail: pnd(k['T-ITO']) },
+      { indicator: 'Regrettable turnover rate', headline: k['T-RTO'], hFmt: 'pct', unit: '% of average headcount', support: k['WF-REG'], sFmt: 'pct', supportUnit: '% of voluntary exits that were regrettable', detail: pnd(k['T-RTO']) },
+      { indicator: 'First-year exit rate (FY26 hires)', headline: k['T-FYH-EXIT'], hFmt: 'pct', unit: '% of FY26 hires', support: sepOf(k['T-FYH-EXIT']), supportUnit: 'FY26 hires who left',
+        detail: shown(k['T-FYH-EXIT']) ? `${fmtCount(k['T-FYH-EXIT'].numerator!)} of ${fmtCount(k['T-FYH-EXIT'].denominator!)} FY26 hires left in FY26` : '' },
+      { indicator: rehireTitle, headline: rehire, hFmt: 'pct', unit: '% of leavers', support: sepOf(rehire), supportUnit: 'leavers', detail: shown(rehire) ? `${fmtCount(rehire.numerator!)} of ${fmtCount(rehire.denominator!)} separations` : '' },
+    ]);
+    const refLabel = isFiltered(without(filters, 'Dept_Name')) ? 'Selection' : 'Enterprise';
+    const deptTable = deptReport(dept.rows, dept.ref, refLabel, TOP_N, `Turnover rate for every department in the selection (${dept.rows.length}), with rank, classification, designated problem area and benchmark.`);
     window.__perf.filterMs.push(performance.now() - t0);
-    return { k, rehire, dept, reason, months, byTable, tenure, kpiTable, deptTable };
+    return { k, rehire, rehireTitle, dept, reason, months, byTable, tenure, kpiTable, deptTable };
   }, [t, filters, bu, by]);
 
   useEffect(() => {
-    report.current = { tables: [v.kpiTable, v.deptTable, v.reason, v.months, v.byTable, v.tenure], definitions: [
-      ['Turnover rate', 'FY26 separations ÷ average headcount × 100; average headcount = (beginning + ending headcount) ÷ 2. Termination filters narrow the separations only (D-T1).'],
-      ['Voluntary / involuntary / regrettable turnover', 'Separations of that type ÷ average headcount × 100.'],
-      ['FY26-hire exit rate', 'FY26 hires (hired on or after 1 Jul 2025) who separated in FY26 ÷ all FY26 hires. Termination filters do not apply.'],
-      ['Share of separations', 'Separations in the group ÷ all separations in the selection.'],
-      ['Attributes', OD04]] };
+    report.current = { tables: [v.kpiTable, v.deptTable, v.reason, v.months, v.byTable, v.tenure],
+      population: 'All people in KPC during FY26 matching the filters. Separation filters (type, reason, regrettable, rehire, month) narrow the leavers counted; rates keep the whole selection’s average headcount as the denominator.',
+      definitions: [
+      ['Average headcount', DEF.averageHc], ['Separations', DEF.separations], ['Turnover rate', DEF.turnover], ['Voluntary turnover rate', DEF.voluntary], ['Involuntary turnover rate', DEF.involuntary],
+      ['Regrettable turnover rate', DEF.regrettable], ['Regrettable voluntary exits', DEF.regrettableShare], ['First-year exit rate', DEF.fyHire], ['Not eligible for rehire', DEF.rehire],
+      ['Share of separations', DEF.sepShare], ['Separation filters', 'Termination type, reason, regrettable status, rehire eligibility and month narrow the leavers counted. Turnover rates keep the average headcount of the whole selection as the denominator; shares of separations apply them to both parts. Active-employee measures do not use them.'],
+      ['Turnover classification (High / Medium / Low)', BAND_EXPLAIN], ['Designated problem area', PROBLEM_AREA_EXPLAIN], ['Employee attributes', DEF.attributes]] };
   }, [v, report]);
 
   const K = v.k;
@@ -76,55 +87,55 @@ export function Turnover({ t, filters, onFilters, report }: ViewProps) {
   const termOn = ['Termination_Type', 'Termination_Reason', 'Regrettable_Flag', 'Eligible_for_Rehire', 'Term_Month'].some((x) => filters[x]?.length);
 
   return (
-    <div className="space-y-4">
-      {termOn && <p className="rounded-card border border-line bg-surface px-4 py-2 text-[13px] text-ink-2">Termination filters narrow the <b>separations</b> counted; rates keep the whole selection's average headcount as the denominator.</p>}
-      <section aria-label="Turnover indicators" className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+    <div className="space-y-4 print:space-y-2">
+      {termOn && <p className="rounded-card border border-line bg-surface px-4 py-2 text-[13px] text-ink-2">Separation filters narrow the <b>leavers</b> counted; turnover rates keep the whole selection's average headcount as the denominator.</p>}
+      <section aria-label="Turnover indicators" className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-2">
         <KpiCard id="KPI-T-TO" icon={<IconTarget />} title="Turnover rate (FY26)" result={K['WF-TO']} value={fmtPct} sub={rateSub(K['WF-TO'])}
-          info={<>FY26 separations ÷ average headcount, (beginning + ending) ÷ 2. Termination filters narrow the separations only.</>} />
+          info={<>{DEF.turnover.replace('Turnover rate: ', '')} Average headcount = (headcount on 1 Jul 2025 + headcount on 30 Jun 2026) ÷ 2. Separation filters narrow the leavers counted, not the headcount.</>} />
         <KpiCard id="KPI-T-VTO" icon={<IconExit />} title="Voluntary turnover rate" result={K['T-VTO']} value={fmtPct} sub={rateSub(K['T-VTO'])}
-          info={<>Voluntary separations ÷ average headcount. Not applicable when the termination type filter excludes voluntary exits.</>} />
+          info={<>{DEF.voluntary.replace('Voluntary turnover: ', 'Employees ')} Not applicable when the termination type filter excludes voluntary exits.</>} />
         <KpiCard id="KPI-T-ITO" icon={<IconSwap />} title="Involuntary turnover rate" result={K['T-ITO']} value={fmtPct} sub={rateSub(K['T-ITO'])}
-          info={<>Involuntary separations ÷ average headcount. Not applicable when the termination type filter excludes involuntary exits.</>} />
+          info={<>{DEF.involuntary.replace('Involuntary turnover: ', 'Employees ')} Not applicable when the termination type filter excludes involuntary exits.</>} />
         <KpiCard id="KPI-T-RTO" icon={<IconStar />} title="Regrettable turnover rate" result={K['T-RTO']} value={fmtPct}
           sub={<>{rateSub(K['T-RTO'])}{shown(K['WF-REG']) ? <> · {fmtPct(K['WF-REG'].value!)} of voluntary exits</> : null}</>}
-          info={<>Voluntary separations coded Regrettable ÷ average headcount. The second figure is the regrettable share of voluntary separations.</>} />
-        <KpiCard id="KPI-T-FYH" icon={<IconUsers />} title="FY26-hire exit rate" result={K['T-FYH-EXIT']} value={fmtPct}
+          info={<>Voluntary leavers KPC would have wanted to keep (rated 4 or 5, or 3 in a high-demand job; retirements excluded) ÷ average headcount. The second figure is their share of all voluntary exits.</>} />
+        <KpiCard id="KPI-T-FYH" icon={<IconUsers />} title="First-year exit rate (FY26 hires)" result={K['T-FYH-EXIT']} value={fmtPct}
           sub={<>{fmtCount(K['T-FYH-EXIT'].numerator ?? 0)} of {fmtCount(K['T-FYH-EXIT'].denominator ?? 0)} FY26 hires left in FY26</>}
-          info={<>Early attrition: people hired on or after 1 Jul 2025 who separated by 30 Jun 2026, out of all FY26 hires. A cohort measure, so termination filters don't apply.</>} />
-        <KpiCard id="KPI-T-REHIRE" icon={<IconExit />} title="Leavers not eligible for rehire" result={v.rehire} value={fmtPct}
+          info={<>Early attrition: of the people hired during FY26 (on or after 1 Jul 2025), the share who left by 30 Jun 2026. Separation filters don't apply, because the base is a hiring group, not the leavers.</>} />
+        <KpiCard id="KPI-T-REHIRE" icon={<IconExit />} title={v.rehireTitle} result={v.rehire} value={fmtPct}
           sub={<>{fmtCount(v.rehire.numerator ?? 0)} of {fmtCount(v.rehire.denominator ?? 0)} separations</>}
-          info={<>Share of separations coded not eligible for rehire (rating 2 or below, or exit for attendance, misconduct or performance). With a rehire filter, the share is for the selected value.</>} />
+          info={<>Leavers are not eligible for rehire if rated 1 or 2, or separated involuntarily for attendance, misconduct or performance. Without a rehire filter this shows the not-eligible share; with one, the share for the value you selected.</>} />
       </section>
 
-      <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
-        <div className="break-inside-avoid xl:col-span-7">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-12 print:grid-cols-12 print:gap-2">
+        <div className="break-inside-avoid xl:col-span-7 print:col-span-7">
           <Panel id="t-dept" icon={<IconBars />} title={!v.dept.rows.length ? 'Turnover by department' : showAll ? `Turnover by department: all ${v.dept.rows.length}` : `Highest turnover: top ${Math.min(TOP_N, v.dept.rows.length)} of ${v.dept.rows.length} departments`}
-            info={<>Turnover per department for the selection. Badges: frozen Table 8 band ({BAND_RULE}); flag = Table 8 problem area: {POLICY_SUMMARY} Click a bar to drill down.</>}
+            info={<>Turnover rate for each department in the selection. The badge is the turnover classification ({BAND_TEXT}); ⚑ marks a designated problem area. {PROBLEM_AREA_EXPLAIN} Click a bar to drill down.</>}
             actions={v.dept.rows.length > TOP_N ? <button type="button" onClick={() => setShowAll((s) => !s)} className="text-[13px] font-semibold text-blue-600 hover:underline print:hidden">{showAll ? `Show top ${TOP_N}` : `Show all ${v.dept.rows.length}`} ›</button> : undefined}>
             {v.dept.rows.length ? <DeptChart rows={bars} refRate={shown(v.dept.ref) ? v.dept.ref.value : null} refLabel={isFiltered(without(filters, 'Dept_Name')) ? 'Selection' : 'Enterprise'} selected={sel} onPick={pick} />
               : <p data-testid="state" data-state="no_data" className="py-8 text-center text-sm text-muted">No departments match the selected filters.</p>}
           </Panel>
         </div>
-        <div className="break-inside-avoid xl:col-span-5">
+        <div className="break-inside-avoid xl:col-span-5 print:col-span-5">
           <Panel id="t-reasons" icon={<IconExit />} title="Separations by reason" info={<>{v.reason.note}</>}>
             <ChartOrTable table={v.reason}><Bars table={v.reason} label="group" bars={['share']} onPick={(r) => onFilters({ ...filters, Termination_Reason: [String(r.group)] })} /></ChartOrTable>
           </Panel>
         </div>
-        <div className="break-inside-avoid xl:col-span-6">
+        <div className="break-inside-avoid xl:col-span-6 print:col-span-6">
           <Panel id="t-by" icon={<IconTarget />} title={v.byTable.title} info={<>{v.byTable.note}</>}
             actions={<label className="text-[13px] print:hidden"><span className="sr-only">Group by</span>
               <select value={by} onChange={(e) => setBy(e.target.value as typeof by)} className="rounded-md border border-line bg-surface px-2 py-1 text-[13px]">
                 {BY_FIELDS.map((f) => <option key={f} value={f}>{FIELD_LABEL[f]}</option>)}</select></label>}>
             <ChartOrTable table={v.byTable}><Bars table={v.byTable} label="group" bars={['to']} refValue={shown(K['WF-TO']) ? K['WF-TO'].value : null} refLabel={isFiltered(filters) ? 'Selection' : 'Enterprise'} /></ChartOrTable>
-            <p className="mt-1 text-[11px] text-ink-2 print:hidden">{OD04} Descriptive, not causal.</p>
+            <p className="mt-1 text-[11px] text-ink-2">{OD04} Descriptive, not causal.</p>
           </Panel>
         </div>
-        <div className="break-inside-avoid xl:col-span-6">
+        <div className="break-inside-avoid xl:col-span-6 print:col-span-6">
           <Panel id="t-tenure" icon={<IconUsers />} title={v.tenure.title} info={<>{v.tenure.note}</>}>
             <ChartOrTable table={v.tenure}><Bars table={v.tenure} label="group" bars={['sep', 'act']} /></ChartOrTable>
           </Panel>
         </div>
-        <div className="break-inside-avoid xl:col-span-12">
+        <div className="break-inside-avoid xl:col-span-12 print:col-span-12">
           <Panel id="t-months" icon={<IconBars />} title={v.months.title} info={<>{v.months.note}</>}>
             <ChartOrTable table={v.months}><Columns table={v.months} label="group" value="n" /></ChartOrTable>
             <p className="mt-1 text-[11px] text-ink-2 print:hidden">{v.months.note}</p>
